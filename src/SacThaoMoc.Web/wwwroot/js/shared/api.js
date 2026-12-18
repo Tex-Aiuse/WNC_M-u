@@ -9,7 +9,7 @@ export class ApiError extends Error {
 }
 
 export async function apiRequest(url, options = {}) {
-  const { method = 'GET', body = undefined, timeoutMs = 10000, signal = undefined } = options;
+  const { method = 'GET', body = undefined, headers: extraHeaders = undefined, timeoutMs = 10000, signal = undefined } = options;
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), timeoutMs);
 
@@ -20,7 +20,7 @@ export async function apiRequest(url, options = {}) {
   }
 
   try {
-    const headers = { Accept: 'application/json' };
+    const headers = { Accept: 'application/json', ...(extraHeaders || {}) };
     const fetchOpts = {
       method,
       credentials: 'same-origin',

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -26,19 +27,80 @@ builder.Services.AddScoped<IMauTheoSoiRepository, MauTheoSoiRepository>();
 builder.Services.AddScoped<ISoTayRepository, SoTayRepository>();
 builder.Services.AddScoped<IMauThuNghiemRepository, MauThuNghiemRepository>();
 builder.Services.AddScoped<IMoHinhMlRepository, MoHinhMlRepository>();
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
 builder.Services.AddSingleton<MlModelHolder>();
+builder.Services.AddSingleton<AdminRetrainTracker>();
+builder.Services.AddSingleton(_ => new WriteRateLimitStore(maxRequests: 10, window: TimeSpan.FromMinutes(1)));
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
 builder.Services.AddScoped<MauTheoSoiService>();
 builder.Services.AddScoped<SoTayService>();
 builder.Services.AddScoped<MauThuNghiemService>();
-builder.Services.AddSingleton(_ => new WriteRateLimitStore(maxRequests: 10, window: TimeSpan.FromMinutes(1)));
 builder.Services.AddScoped<MlTrainingService>();
 builder.Services.AddScoped<PredictionService>();
 builder.Services.AddScoped<IPredictionService>(sp => sp.GetRequiredService<PredictionService>());
 builder.Services.AddScoped<SoSanhService>();
+builder.Services.AddScoped<AdminAuthService>();
+builder.Services.AddScoped<AdminDataService>();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "stm_admin";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnRedirectToLogin = ctx =>
+            {
+                if (ctx.Request.Path.StartsWithSegments("/api"))
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                    ctx.Response.ContentType = "application/problem+json";
+                    return ctx.Response.WriteAsJsonAsync(new ProblemDetails
+                    {
+                        Type = "unauthorized",
+                        Title = "Chưa xác thực",
+                        Status = StatusCodes.Status401Unauthorized,
+                        Detail = "Vui lòng đăng nhập quản trị để truy cập tài nguyên này.",
+                    });
+                }
+                ctx.Response.Redirect("/quan-tri");
+                return Task.CompletedTask;
+            },
+            OnRedirectToAccessDenied = ctx =>
+            {
+                if (ctx.Request.Path.StartsWithSegments("/api"))
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    ctx.Response.ContentType = "application/problem+json";
+                    return ctx.Response.WriteAsJsonAsync(new ProblemDetails
+                    {
+                        Type = "forbidden",
+                        Title = "Không đủ quyền",
+                        Status = StatusCodes.Status403Forbidden,
+                        Detail = "Tài khoản không có quyền quản trị.",
+                    });
+                }
+                ctx.Response.Redirect("/quan-tri");
+                return Task.CompletedTask;
+            },
+        };
+    });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("QuanTri", policy => policy.RequireRole("quan_tri"));
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.Name = "stm_csrf";
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
+>>>>>>> feature/admin
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {
@@ -144,7 +206,11 @@ app.UseRouting();
 
 app.UseCors("DevCors");
 app.UseMiddleware<AnonIdMiddleware>();
+<<<<<<< HEAD
 app.UseMiddleware<WriteRateLimitMiddleware>();
+=======
+app.UseAuthentication();
+>>>>>>> feature/admin
 app.UseAuthorization();
 
 app.MapControllers();
