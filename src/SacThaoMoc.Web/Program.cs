@@ -100,7 +100,6 @@ builder.Services.AddAntiforgery(options =>
     options.Cookie.Name = "stm_csrf";
     options.Cookie.SameSite = SameSiteMode.Lax;
 });
->>>>>>> feature/admin
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {
@@ -206,11 +205,8 @@ app.UseRouting();
 
 app.UseCors("DevCors");
 app.UseMiddleware<AnonIdMiddleware>();
-<<<<<<< HEAD
 app.UseMiddleware<WriteRateLimitMiddleware>();
-=======
 app.UseAuthentication();
->>>>>>> feature/admin
 app.UseAuthorization();
 
 app.MapControllers();
