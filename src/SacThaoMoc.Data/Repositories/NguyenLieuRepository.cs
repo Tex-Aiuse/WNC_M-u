@@ -13,7 +13,6 @@ public class NguyenLieuRepository(AppDbContext db) : INguyenLieuRepository
     {
         var q = db.NguyenLieus
             .AsNoTracking()
-            .Include(x => x.NhomMau)
             .Where(x => !x.DaXoa);
 
         if (!string.IsNullOrWhiteSpace(query.NhomMau))
@@ -54,9 +53,18 @@ public class NguyenLieuRepository(AppDbContext db) : INguyenLieuRepository
             .Select(x => new
             {
                 Entity = x,
+                NhomMauMa = x.NhomMau != null ? x.NhomMau.Ma : string.Empty,
                 SoCongThuc = x.MauThuNghiems.Count(m => m.TrangThai == "da_duyet"),
             })
             .ToListAsync(ct);
+
+        foreach (var r in rows)
+        {
+            if (r.Entity.NhomMau is null && !string.IsNullOrEmpty(r.NhomMauMa))
+            {
+                r.Entity.NhomMau = new NhomMau { Ma = r.NhomMauMa };
+            }
+        }
 
         return (rows.Select(r => (r.Entity, r.SoCongThuc)).ToList(), tongSo);
     }
