@@ -121,10 +121,10 @@ export function taoBoPhaMau(container, { nguyenLieus = [], onChange = () => {} }
     container.innerHTML = `
       <div class="mix-head">
         <span class="field__label" style="margin:0;">Chế độ nhuộm</span>
-        <div class="mode-switch" role="group" aria-label="Chọn chế độ phối nguyên liệu">
-          <button type="button" class="${state.cheDo === 'don' ? 'is-active' : ''}" data-mix-mode="don">Một loại</button>
-          <button type="button" class="${state.cheDo === 'tron' ? 'is-active' : ''}" data-mix-mode="tron">Trộn chung</button>
-          <button type="button" class="${state.cheDo === 'chong_lop' ? 'is-active' : ''}" data-mix-mode="chong_lop">Chồng lớp</button>
+        <div class="vai-controls" role="group" aria-label="Chọn chế độ phối nguyên liệu">
+          <button type="button" class="toggle-pill ${state.cheDo === 'don' ? 'is-active' : ''}" data-mix-mode="don">Một loại</button>
+          <button type="button" class="toggle-pill ${state.cheDo === 'tron' ? 'is-active' : ''}" data-mix-mode="tron">Trộn chung</button>
+          <button type="button" class="toggle-pill ${state.cheDo === 'chong_lop' ? 'is-active' : ''}" data-mix-mode="chong_lop">Chồng lớp</button>
         </div>
       </div>
 
