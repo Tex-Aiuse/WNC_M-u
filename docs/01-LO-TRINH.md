@@ -30,12 +30,12 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-101 | Tạo project Supabase, lấy connection string (pooler), bật SSL | _(ngoài repo)_ | _(không commit)_ | Kết nối được bằng `psql`/DBeaver | S | ☐ |
-| T-102 | Chạy `01-schema.sql`: 10 bảng, khóa ngoại, CHECK, chỉ mục | `db/01-schema.sql` | `feat(db): tạo 10 bảng, khóa ngoại và chỉ mục` | Chạy lại từ đầu không lỗi; có ERD khớp bảng | M | ☐ |
-| T-103 | Bật RLS cho mọi bảng (không policy), ghi chú: backend dùng role `postgres` | `db/01-schema.sql` | `feat(db): bật RLS chặn truy cập trực tiếp bằng anon key` | Gọi REST Supabase bằng anon key không đọc được dữ liệu | S | ☐ |
-| T-104 | Seed bảng tra cứu: `nhom_mau` (4), `loai_soi` (4), `chat_cam_mau` (4) | `db/02-seed-lookup.sql` | `feat(db): thêm dữ liệu nhóm màu, loại sợi, chất cầm màu` | Số dòng đúng, hệ số lấy từ `botanicalDyes.ts` của prototype | S | ☐ |
-| T-105 | Seed 12–15 nguyên liệu (mở rộng từ prototype): đủ 4 nhóm màu, mỗi nhóm ≥ 3, có `ten_khoa_hoc`, `thang_thu_hai`, `inaturalist_taxon_id` | `db/03-seed-nguyen-lieu.sql` | `feat(db): thêm dữ liệu mẫu 12–15 nguyên liệu nhuộm` | Mỗi nguyên liệu có đủ trường bắt buộc | M | ☐ |
-| T-106 | Viết `tools/SinhDuLieuMau` sinh ~400 dòng `mau_thu_nghiem` (xem `05-ML-SPEC.md` §2) + nhập tay ≥ 30 mẫu thực từ tài liệu | `tools/SinhDuLieuMau/*`, `db/04-seed-mau-thu-nghiem.sql` | `feat(db): thêm dữ liệu huấn luyện mẫu thử nghiệm` | ≥ 400 dòng; 3 mức bền đều ≥ 15% | L | ☐ |
+| T-101 | Tạo project Supabase, lấy connection string (pooler), bật SSL | _(ngoài repo)_ | _(không commit)_ | Kết nối được bằng `psql`/DBeaver | S | ☑ |
+| T-102 | Chạy `01-schema.sql`: 10 bảng, khóa ngoại, CHECK, chỉ mục | `db/01-schema.sql` | `feat(db): tạo 10 bảng, khóa ngoại và chỉ mục` | Chạy lại từ đầu không lỗi; có ERD khớp bảng | M | ☑ |
+| T-103 | Bật RLS cho mọi bảng (không policy), ghi chú: backend dùng role `postgres` | `db/01-schema.sql` | `feat(db): bật RLS chặn truy cập trực tiếp bằng anon key` | Gọi REST Supabase bằng anon key không đọc được dữ liệu | S | ☑ |
+| T-104 | Seed bảng tra cứu: `nhom_mau` (4), `loai_soi` (4), `chat_cam_mau` (4) | `db/02-seed-lookup.sql` | `feat(db): thêm dữ liệu nhóm màu, loại sợi, chất cầm màu` | Số dòng đúng, hệ số lấy từ `botanicalDyes.ts` của prototype | S | ☑ |
+| T-105 | Seed 12–15 nguyên liệu (mở rộng từ prototype): đủ 4 nhóm màu, mỗi nhóm ≥ 3, có `ten_khoa_hoc`, `thang_thu_hai`, `inaturalist_taxon_id` | `db/03-seed-nguyen-lieu.sql` | `feat(db): thêm dữ liệu mẫu 12–15 nguyên liệu nhuộm` | Mỗi nguyên liệu có đủ trường bắt buộc | M | ☑ |
+| T-106 | Viết `tools/SinhDuLieuMau` sinh ~400 dòng `mau_thu_nghiem` (xem `05-ML-SPEC.md` §2) + nhập tay ≥ 30 mẫu thực từ tài liệu | `tools/SinhDuLieuMau/*`, `db/04-seed-mau-thu-nghiem.sql` | `feat(db): thêm dữ liệu huấn luyện mẫu thử nghiệm` | ≥ 400 dòng; 3 mức bền đều ≥ 15% | L | ☑ |
 | T-107 | Vẽ ERD (dbdiagram.io hoặc Mermaid), lưu ảnh vào `docs/` | `docs/erd.png` hoặc trong `02-DATABASE.md` | `docs(db): thêm sơ đồ ERD` | ERD khớp schema | S | ☐ |
 
 ---
@@ -46,13 +46,13 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-201 | Entity + `AppDbContext` + ánh xạ snake_case, mảng `thang_thu_hai`, `jsonb` | `Core/Entities/*`, `Data/AppDbContext.cs` | `feat(data): thêm entity và AppDbContext kết nối Supabase` | `dotnet run` đọc được `nhom_mau` | M | ☐ |
-| T-202 | Repository + service cho lookup (`nhom-mau`, `loai-soi`, `chat-cam-mau`) | `Data/Repositories/*`, `Core/Services/*`, `Web/Controllers/Api/LookupController.cs` | `feat(api): thêm endpoint nhóm màu, loại sợi, chất cầm màu` | 3 endpoint GET trả JSON đúng hợp đồng | M | ☐ |
-| T-203 | Endpoint nguyên liệu: list (lọc/tìm/phân trang) + detail theo slug | `Web/Controllers/Api/NguyenLieuController.cs`, `Core/Dtos/NguyenLieu*.cs` | `feat(api): thêm endpoint danh sách và chi tiết nguyên liệu` | Swagger thử được, lọc `nhomMau`, `mua`, `q` chạy đúng | M | ☐ |
-| T-204 | Cấu hình Swagger, ProblemDetails, CORS, middleware cookie `stm_anon` | `Web/Program.cs`, `Web/Middleware/AnonIdMiddleware.cs` | `feat(api): thêm Swagger, xử lý lỗi chung và cookie ẩn danh` | Lỗi trả đúng `ProblemDetails`; cookie được set | M | ☐ |
-| T-205 | Proxy API ngoài (Color API, iNaturalist) + cache `cache_api_ngoai` + dữ liệu dự phòng khi lỗi | `Core/Services/ApiNgoaiService.cs`, `Web/Controllers/Api/NgoaiController.cs` | `feat(api): thêm proxy The Color API và iNaturalist có cache` | Rút mạng vẫn trả dữ liệu dự phòng, không 500 | M | ☐ |
-| T-206 | **Stub** các endpoint của GĐ5: `du-doan`, `so-sanh`, `so-tay`, `mau-thu-nghiem`, `admin/*` trả JSON giả đúng DTO | `Web/Controllers/Api/*Stub*.cs` | `feat(api): thêm endpoint stub cho các nhóm trang` | Mọi endpoint ở `03-API-CONTRACT.md` đều gọi được | M | ☐ |
-| T-207 | **Đóng băng hợp đồng**: rà `03-API-CONTRACT.md` khớp Swagger, tag `api-contract-v1` | `docs/03-API-CONTRACT.md` | `docs(api): chốt hợp đồng DTO và endpoint v1` | Swagger = tài liệu; cả nhóm đã đọc | S | ☐ |
+| T-201 | Entity + `AppDbContext` + ánh xạ snake_case, mảng `thang_thu_hai`, `jsonb` | `Core/Entities/*`, `Data/AppDbContext.cs` | `feat(data): thêm entity và AppDbContext kết nối Supabase` | `dotnet run` đọc được `nhom_mau` | M | ☑ |
+| T-202 | Repository + service cho lookup (`nhom-mau`, `loai-soi`, `chat-cam-mau`) | `Data/Repositories/*`, `Core/Services/*`, `Web/Controllers/Api/LookupController.cs` | `feat(api): thêm endpoint nhóm màu, loại sợi, chất cầm màu` | 3 endpoint GET trả JSON đúng hợp đồng | M | ☑ |
+| T-203 | Endpoint nguyên liệu: list (lọc/tìm/phân trang) + detail theo slug | `Web/Controllers/Api/NguyenLieuController.cs`, `Core/Dtos/NguyenLieu*.cs` | `feat(api): thêm endpoint danh sách và chi tiết nguyên liệu` | Swagger thử được, lọc `nhomMau`, `mua`, `q` chạy đúng | M | ☑ |
+| T-204 | Cấu hình Swagger, ProblemDetails, CORS, middleware cookie `stm_anon` | `Web/Program.cs`, `Web/Middleware/AnonIdMiddleware.cs` | `feat(api): thêm Swagger, xử lý lỗi chung và cookie ẩn danh` | Lỗi trả đúng `ProblemDetails`; cookie được set | M | ☑ |
+| T-205 | Proxy API ngoài (Color API, iNaturalist) + cache `cache_api_ngoai` + dữ liệu dự phòng khi lỗi | `Core/Services/ApiNgoaiService.cs`, `Web/Controllers/Api/NgoaiController.cs` | `feat(api): thêm proxy The Color API và iNaturalist có cache` | Rút mạng vẫn trả dữ liệu dự phòng, không 500 | M | ☑ |
+| T-206 | **Stub** các endpoint của GĐ5: `du-doan`, `so-sanh`, `so-tay`, `mau-thu-nghiem`, `admin/*` trả JSON giả đúng DTO | `Web/Controllers/Api/*Stub*.cs` | `feat(api): thêm endpoint stub cho các nhóm trang` | Mọi endpoint ở `03-API-CONTRACT.md` đều gọi được | M | ☑ |
+| T-207 | **Đóng băng hợp đồng**: rà `03-API-CONTRACT.md` khớp Swagger, tag `api-contract-v1` | `docs/03-API-CONTRACT.md` | `docs(api): chốt hợp đồng DTO và endpoint v1` | Swagger = tài liệu; cả nhóm đã đọc | S | ☑ |
 
 ---
 
@@ -62,18 +62,18 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-301 | Design tokens + base CSS (màu, font, khoảng cách, bóng, chuyển động, `prefers-reduced-motion`) | `wwwroot/css/tokens.css`, `base.css` | `feat(ui): thêm design token màu sắc, chữ và chuyển động` | Trang demo token hiển thị đúng | M | ☐ |
-| T-302 | `_Layout`, header điều hướng, footer, partial thông báo/trạng thái rỗng/lỗi/loading | `Views/Shared/*`, `css/components.css` | `feat(ui): thêm layout chung, header điều hướng và thành phần dùng chung` | Điều hướng 6 trang, responsive 360px | M | ☐ |
-| T-303 | JS dùng chung: `api.js` (fetch + lỗi), `toast.js`, `color.js` (hex↔hsl), `anon.js` | `wwwroot/js/shared/*` | `feat(ui): thêm module JS dùng chung gọi API và xử lý lỗi` | Gọi được `/api/nhom-mau` và hiện toast khi lỗi | M | ☐ |
-| T-304 | Port tấm vải Canvas: nhận `{hex, fiber, light}`; có fallback CSS | `wwwroot/js/shared/cloth.js`, `css/pages/cloth.css` | `feat(ui): dựng tấm vải tương tác bằng Canvas có fallback` | 60fps desktop, mobile không giật; tắt JS vẫn thấy màu | L | ☐ |
-| T-305 | Trang chủ `/` | `Views/Home/Index.cshtml`, `css/pages/home.css`, `js/pages/home.js` | `feat(ui): dựng trang chủ với tấm vải và lối vào các chức năng` | Hero + 3 khối giá trị + nguyên liệu nổi bật | M | ☐ |
-| T-306 | Trang `/nguyen-lieu-nhuom` (thanh lọc + lưới thẻ + phân trang) | `Views/NguyenLieu/Index.cshtml`, `css/pages/nguyen-lieu.css`, `js/pages/nguyen-lieu.js` | `feat(ui): dựng giao diện tĩnh trang danh mục nguyên liệu` | Đủ 4 trạng thái: loading/rỗng/lỗi/có dữ liệu | M | ☐ |
-| T-307 | Trang `/chi-tiet/{slug}` | `Views/ChiTiet/Index.cshtml`, `css/pages/chi-tiet.css`, `js/pages/chi-tiet.js` | `feat(ui): dựng giao diện tĩnh trang chi tiết nguyên liệu` | Tab Quy trình / Sắc độ theo sợi / Nguồn gốc | M | ☐ |
-| T-308 | Trang `/du-doan-len-mau` (bảng điều khiển + tấm vải + kết quả + biểu đồ ảnh hưởng) | `Views/DuDoan/Index.cshtml`, `css/pages/du-doan.css`, `js/pages/du-doan.js` | `feat(ui): dựng giao diện tĩnh trang dự đoán lên màu` | Kéo thanh trượt đổi giao diện ngay (dùng stub) | L | ☐ |
-| T-309 | Trang `/so-sanh` (2 tấm vải cạnh nhau + bảng chênh lệch) | `Views/SoSanh/Index.cshtml`, `css/pages/so-sanh.css`, `js/pages/so-sanh.js` | `feat(ui): dựng giao diện tĩnh trang so sánh hai loại sợi` | Mobile xếp dọc | M | ☐ |
-| T-310 | Trang `/so-tay-nhuom` (danh sách + modal thêm mẫu) | `Views/SoTay/Index.cshtml`, `css/pages/so-tay.css`, `js/pages/so-tay.js` | `feat(ui): dựng giao diện tĩnh trang sổ tay và modal thêm mẫu` | Modal mở/đóng, focus trap, Esc | M | ☐ |
-| T-311 | Trang `/quan-tri` (đăng nhập + bảng điều khiển: mô hình, dữ liệu, duyệt mẫu) | `Views/QuanTri/*`, `css/pages/quan-tri.css`, `js/pages/quan-tri.js` | `feat(ui): dựng giao diện tĩnh khu quản trị` | Có form đăng nhập và 3 tab | M | ☐ |
-| T-312 | Rà chung: a11y (tương phản, tab, aria), Lighthouse ≥ 85, ảnh tối ưu | nhiều file CSS/View | `fix(ui): rà soát khả năng truy cập và hiệu năng` | Lighthouse Performance/A11y ≥ 85 | M | ☐ |
+| T-301 | Design tokens + base CSS (màu, font, khoảng cách, bóng, chuyển động, `prefers-reduced-motion`) | `wwwroot/css/tokens.css`, `base.css` | `feat(ui): thêm design token màu sắc, chữ và chuyển động` | Trang demo token hiển thị đúng | M | ☑ |
+| T-302 | `_Layout`, header điều hướng, footer, partial thông báo/trạng thái rỗng/lỗi/loading | `Views/Shared/*`, `css/components.css` | `feat(ui): thêm layout chung, header điều hướng và thành phần dùng chung` | Điều hướng 6 trang, responsive 360px | M | ☑ |
+| T-303 | JS dùng chung: `api.js` (fetch + lỗi), `toast.js`, `color.js` (hex↔hsl), `anon.js` | `wwwroot/js/shared/*` | `feat(ui): thêm module JS dùng chung gọi API và xử lý lỗi` | Gọi được `/api/nhom-mau` và hiện toast khi lỗi | M | ☑ |
+| T-304 | Port tấm vải Canvas: nhận `{hex, fiber, light}`; có fallback CSS | `wwwroot/js/shared/cloth.js`, `css/pages/cloth.css` | `feat(ui): dựng tấm vải tương tác bằng Canvas có fallback` | 60fps desktop, mobile không giật; tắt JS vẫn thấy màu | L | ☑ |
+| T-305 | Trang chủ `/` | `Views/Home/Index.cshtml`, `css/pages/home.css`, `js/pages/home.js` | `feat(ui): dựng trang chủ với tấm vải và lối vào các chức năng` | Hero + 3 khối giá trị + nguyên liệu nổi bật | M | ☑ |
+| T-306 | Trang `/nguyen-lieu-nhuom` (thanh lọc + lưới thẻ + phân trang) | `Views/NguyenLieu/Index.cshtml`, `css/pages/nguyen-lieu.css`, `js/pages/nguyen-lieu.js` | `feat(ui): dựng giao diện tĩnh trang danh mục nguyên liệu` | Đủ 4 trạng thái: loading/rỗng/lỗi/có dữ liệu | M | ☑ |
+| T-307 | Trang `/chi-tiet/{slug}` | `Views/ChiTiet/Index.cshtml`, `css/pages/chi-tiet.css`, `js/pages/chi-tiet.js` | `feat(ui): dựng giao diện tĩnh trang chi tiết nguyên liệu` | Tab Quy trình / Sắc độ theo sợi / Nguồn gốc | M | ☑ |
+| T-308 | Trang `/du-doan-len-mau` (bảng điều khiển + tấm vải + kết quả + biểu đồ ảnh hưởng) | `Views/DuDoan/Index.cshtml`, `css/pages/du-doan.css`, `js/pages/du-doan.js` | `feat(ui): dựng giao diện tĩnh trang dự đoán lên màu` | Kéo thanh trượt đổi giao diện ngay (dùng stub) | L | ☑ |
+| T-309 | Trang `/so-sanh` (2 tấm vải cạnh nhau + bảng chênh lệch) | `Views/SoSanh/Index.cshtml`, `css/pages/so-sanh.css`, `js/pages/so-sanh.js` | `feat(ui): dựng giao diện tĩnh trang so sánh hai loại sợi` | Mobile xếp dọc | M | ☑ |
+| T-310 | Trang `/so-tay-nhuom` (danh sách + modal thêm mẫu) | `Views/SoTay/Index.cshtml`, `css/pages/so-tay.css`, `js/pages/so-tay.js` | `feat(ui): dựng giao diện tĩnh trang sổ tay và modal thêm mẫu` | Modal mở/đóng, focus trap, Esc | M | ☑ |
+| T-311 | Trang `/quan-tri` (đăng nhập + bảng điều khiển: mô hình, dữ liệu, duyệt mẫu) | `Views/QuanTri/*`, `css/pages/quan-tri.css`, `js/pages/quan-tri.js` | `feat(ui): dựng giao diện tĩnh khu quản trị` | Có form đăng nhập và 3 tab | M | ☑ |
+| T-312 | Rà chung: a11y (tương phản, tab, aria), Lighthouse ≥ 85, ảnh tối ưu | nhiều file CSS/View | `fix(ui): rà soát khả năng truy cập và hiệu năng` | Lighthouse Performance/A11y ≥ 85 | M | ◐ |
 
 ---
 
@@ -81,9 +81,9 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | Commit | Xong khi | TT |
 |---|---|---|---|---|
-| T-401 | README: cách chạy, biến môi trường, quy trình nhánh/PR | `docs(readme): thêm hướng dẫn chạy và quy trình làm việc` | Thành viên mới chạy được trong ≤ 15 phút | ☐ |
+| T-401 | README: cách chạy, biến môi trường, quy trình nhánh/PR | `docs(readme): thêm hướng dẫn chạy và quy trình làm việc` | Thành viên mới chạy được trong ≤ 15 phút | ☑ |
 | T-402 | Tạo issue/board cho từng task GĐ5, gán người, gắn nhãn nhánh | _(không commit)_ | Mỗi người thấy đúng danh sách việc của mình | ☐ |
-| T-403 | Gộp `ui-shell`, `api-core`, `database` vào `develop`; tag `v0.1-khung` | `chore(release): gắn tag v0.1-khung` | `develop` chạy được toàn bộ 6 trang bằng stub | ☐ |
+| T-403 | Gộp `ui-shell`, `api-core`, `database` vào `develop`; tag `v0.1-khung` | `chore(release): gắn tag v0.1-khung` | `develop` chạy được toàn bộ 6 trang bằng stub | ☑ |
 | T-404 | Gửi nhóm: link repo + `docs/00-AI-CONTEXT.md` + bảng phân nhánh dưới đây | _(không commit)_ | Cả nhóm xác nhận đã clone và chạy được | ☐ |
 
 ---

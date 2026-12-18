@@ -1,0 +1,266 @@
+// TODO(M3): thay phản hồi stub bằng PredictionService thật (T-525)
+import { apiGet, apiPost } from '../shared/api.js';
+import { TamVai } from '../shared/cloth.js';
+import { escapeHtml, hexToHsl, hexToRgb, mucBenLabel } from '../shared/color.js';
+import { taoModal } from '../shared/modal.js';
+import { showToast } from '../shared/toast.js';
+
+const nlSelect = document.getElementById('ctrl-nl');
+const soiBtns = [...document.querySelectorAll('#ctrl-soi .option-btn')];
+const cmBtns = [...document.querySelectorAll('#ctrl-cm .option-btn')];
+const ngamInput = document.getElementById('ctrl-ngam');
+const nhungInput = document.getElementById('ctrl-nhung');
+const phoiInput = document.getElementById('ctrl-phoi');
+const lightBtns = [...document.querySelectorAll('[data-light]')];
+const windBtn = document.getElementById('toggle-wind');
+const fadeBtn = document.getElementById('toggle-fade');
+const modeBtns = [...document.querySelectorAll('.mode-switch button')];
+const resultCard = document.getElementById('result-card');
+const modalSave = taoModal(document.getElementById('modal-save'));
+
+const state = {
+  nguyenLieu: 'cham-tu-nhien',
+  loaiSoi: 'lua',
+  chatCamMau: 'phen-chua',
+  gioNgam: 6,
+  soLanNhung: 3,
+  mucPhoiSang: 3,
+  anhSang: 'ban-ngay',
+  gio: false,
+  phai: false,
+  lastResult: null,
+};
+
+const vai = TamVai.gan(document.getElementById('predict-cloth'), {
+  maHex: '#2A4F8A',
+  maHexPhai: '#5B7BA8',
+  loaiSoi: state.loaiSoi,
+  anhSang: state.anhSang,
+  gio: false,
+  phai: false,
+});
+
+function docUrl() {
+  const sp = new URLSearchParams(window.location.search);
+  if (sp.get('nl')) state.nguyenLieu = sp.get('nl');
+  if (sp.get('soi')) state.loaiSoi = sp.get('soi');
+  if (sp.get('cm')) state.chatCamMau = sp.get('cm');
+  if (sp.get('ngam')) state.gioNgam = Number(sp.get('ngam')) || 6;
+  if (sp.get('nhung')) state.soLanNhung = Number(sp.get('nhung')) || 3;
+  if (sp.get('phoi')) state.mucPhoiSang = Number(sp.get('phoi')) || 3;
+
+  ngamInput.value = String(state.gioNgam);
+  nhungInput.value = String(state.soLanNhung);
+  phoiInput.value = String(state.mucPhoiSang);
+  soiBtns.forEach(b => b.classList.toggle('is-active', b.dataset.soi === state.loaiSoi));
+  cmBtns.forEach(b => b.classList.toggle('is-active', b.dataset.cm === state.chatCamMau));
+  capNhatNhanSlider();
+}
+
+function ghiUrl() {
+  const sp = new URLSearchParams({
+    nl: state.nguyenLieu,
+    soi: state.loaiSoi,
+    cm: state.chatCamMau,
+    ngam: String(state.gioNgam),
+    nhung: String(state.soLanNhung),
+    phoi: String(state.mucPhoiSang),
+  });
+  window.history.replaceState(null, '', `?${sp.toString()}`);
+  document.getElementById('btn-compare-link').href = `/so-sanh?${sp.toString()}`;
+}
+
+function capNhatNhanSlider() {
+  document.getElementById('val-ngam').textContent = `${state.gioNgam} giờ`;
+  document.getElementById('val-nhung').textContent = `${state.soLanNhung} lần`;
+  document.getElementById('val-phoi').textContent = `${state.mucPhoiSang} / 5`;
+}
+
+function renderKetQua(res) {
+  state.lastResult = res;
+  const displayHex = state.phai ? res.maHexPhaiMau : res.maHex;
+  const rgb = hexToRgb(displayHex);
+  const hsl = hexToHsl(displayHex);
+
+  vai.capNhat({
+    maHex: res.maHex,
+    maHexPhai: res.maHexPhaiMau,
+    loaiSoi: state.loaiSoi,
+    anhSang: state.anhSang,
+    gio: state.gio,
+    phai: state.phai,
+  });
+
+  document.getElementById('readout-box').style.background = displayHex;
+  document.getElementById('readout-name').textContent = res.tenSacDo;
+  document.getElementById('readout-codes').textContent =
+    `${displayHex} · RGB(${rgb.r}, ${rgb.g}, ${rgb.b}) · HSL(${hsl.h}°, ${hsl.s}%, ${hsl.l}%)`;
+  document.getElementById('readout-visual').textContent = res.moTaThiGiac || '';
+
+  document.getElementById('res-diem').textContent = String(res.diemBen);
+  const mucEl = document.getElementById('res-muc');
+  mucEl.className = `badge badge--${res.mucBen}`;
+  mucEl.textContent = mucBenLabel(res.mucBen);
+
+  const barWrap = document.getElementById('res-bar-wrap');
+  barWrap.className = `thanh-ben thanh-ben--${res.mucBen}`;
+  document.getElementById('res-giu').textContent = `${res.tiLeGiuMauPhanTram}%`;
+  document.getElementById('res-bar').style.width = `${res.diemBen}%`;
+
+  const probs = res.xacSuatBen || {};
+  document.getElementById('res-probs').innerHTML = `
+    <div class="prob-item"><span>Bền cao</span><strong>${Math.round((probs.cao || 0) * 100)}%</strong></div>
+    <div class="prob-item"><span>Bền vừa</span><strong>${Math.round((probs.vua || 0) * 100)}%</strong></div>
+    <div class="prob-item"><span>Nhạy cảm</span><strong>${Math.round((probs.nhay_cam || 0) * 100)}%</strong></div>`;
+  document.getElementById('res-model-meta').textContent =
+    `Mô hình: ${res.moHinh} · Đặc tính sợi: ${res.vatLySoi?.doRu || '—'}, ${res.vatLySoi?.doBong || '—'}`;
+
+  document.getElementById('res-anh-huong').innerHTML = (res.anhHuong || []).map(item => `
+    <div class="anh-huong-row">
+      <div class="anh-huong-row__top">
+        <span>${escapeHtml(item.yeuTo)}</span>
+        <span class="mono">${item.phanTram}%</span>
+      </div>
+      <div class="anh-huong-row__track">
+        <div class="anh-huong-row__fill" style="width:${item.phanTram}%;"></div>
+      </div>
+      <p class="anh-huong-row__desc">${escapeHtml(item.giaiThich)}</p>
+    </div>`).join('');
+
+  document.getElementById('res-care').textContent = res.loiKhuyenChamSoc || '';
+}
+
+let debounceTimer = 0;
+function lenLichDuDoan() {
+  ghiUrl();
+  clearTimeout(debounceTimer);
+  debounceTimer = window.setTimeout(goiDuDoan, 250);
+}
+
+async function goiDuDoan() {
+  resultCard.classList.add('mo-tam');
+  try {
+    const res = await apiPost('/api/du-doan', {
+      nguyenLieu: state.nguyenLieu,
+      loaiSoi: state.loaiSoi,
+      chatCamMau: state.chatCamMau,
+      gioNgam: state.gioNgam,
+      soLanNhung: state.soLanNhung,
+      mucPhoiSang: state.mucPhoiSang,
+    });
+    renderKetQua(res);
+  } catch (err) {
+    showToast(err.message, 'error');
+  } finally {
+    resultCard.classList.remove('mo-tam');
+  }
+}
+
+async function taiNguyenLieu() {
+  try {
+    const data = await apiGet('/api/nguyen-lieu?kichThuoc=50');
+    const items = data?.items || [];
+    nlSelect.innerHTML = items.map(nl =>
+      `<option value="${escapeHtml(nl.slug)}">${escapeHtml(nl.ten)} (${escapeHtml(nl.maHexGoc)})</option>`
+    ).join('');
+    if (items.some(i => i.slug === state.nguyenLieu)) {
+      nlSelect.value = state.nguyenLieu;
+    } else if (items.length > 0) {
+      state.nguyenLieu = items[0].slug;
+      nlSelect.value = state.nguyenLieu;
+    }
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+  goiDuDoan();
+}
+
+nlSelect?.addEventListener('change', () => {
+  state.nguyenLieu = nlSelect.value;
+  lenLichDuDoan();
+});
+
+soiBtns.forEach(btn => btn.addEventListener('click', () => {
+  state.loaiSoi = btn.dataset.soi;
+  soiBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+  lenLichDuDoan();
+}));
+
+cmBtns.forEach(btn => btn.addEventListener('click', () => {
+  state.chatCamMau = btn.dataset.cm;
+  cmBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+  lenLichDuDoan();
+}));
+
+[ngamInput, nhungInput, phoiInput].forEach(input => input?.addEventListener('input', () => {
+  state.gioNgam = Number(ngamInput.value);
+  state.soLanNhung = Number(nhungInput.value);
+  state.mucPhoiSang = Number(phoiInput.value);
+  capNhatNhanSlider();
+  lenLichDuDoan();
+}));
+
+lightBtns.forEach(btn => btn.addEventListener('click', () => {
+  state.anhSang = btn.dataset.light;
+  lightBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+  vai.capNhat({ anhSang: state.anhSang });
+}));
+
+windBtn?.addEventListener('click', () => {
+  state.gio = !state.gio;
+  windBtn.classList.toggle('is-active', state.gio);
+  windBtn.setAttribute('aria-pressed', String(state.gio));
+  vai.capNhat({ gio: state.gio });
+});
+
+fadeBtn?.addEventListener('click', () => {
+  state.phai = !state.phai;
+  fadeBtn.classList.toggle('is-active', state.phai);
+  fadeBtn.setAttribute('aria-pressed', String(state.phai));
+  if (state.lastResult) renderKetQua(state.lastResult);
+  else vai.capNhat({ phai: state.phai });
+});
+
+modeBtns.forEach(btn => btn.addEventListener('click', () => {
+  modeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
+  document.getElementById('detail-extra')?.classList.toggle('an-tam', btn.dataset.mode !== 'detail');
+}));
+
+document.getElementById('btn-save-notebook')?.addEventListener('click', (e) => {
+  const titleInput = document.getElementById('save-title');
+  const nlText = nlSelect.options[nlSelect.selectedIndex]?.text?.split(' (')[0] || state.nguyenLieu;
+  titleInput.value = `${nlText} – ${state.loaiSoi}`;
+  modalSave?.mo(e.currentTarget);
+});
+
+document.getElementById('form-save')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const title = document.getElementById('save-title').value.trim();
+  const errEl = document.getElementById('err-save-title');
+  if (!title) {
+    errEl.textContent = 'Vui lòng nhập tiêu đề công thức';
+    return;
+  }
+  errEl.textContent = '';
+
+  try {
+    await apiPost('/api/so-tay', {
+      tieuDe: title,
+      nguyenLieu: state.nguyenLieu,
+      loaiSoi: state.loaiSoi,
+      chatCamMau: state.chatCamMau,
+      gioNgam: state.gioNgam,
+      soLanNhung: state.soLanNhung,
+      mucPhoiSang: state.mucPhoiSang,
+      ketQuaDuDoanId: state.lastResult?.id || null,
+      ghiChuCaNhan: document.getElementById('save-note').value.trim() || null,
+    });
+    modalSave?.dong();
+    showToast('Đã lưu công thức vào sổ tay!', 'success');
+  } catch (err) {
+    showToast(err.message, 'error');
+  }
+});
+
+docUrl();
+taiNguyenLieu();

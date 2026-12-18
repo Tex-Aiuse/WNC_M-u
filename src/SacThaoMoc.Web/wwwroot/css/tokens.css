@@ -1,0 +1,77 @@
+:root {
+  /* Nền & chữ */
+  --nen: #F6F1E7;
+  --nen-noi: #FBF8F1;
+  --nen-chim: #EFE8D9;
+  --muc: #2B2A26;
+  --muc-nhat: #5E5A50;
+  --vien: #E3DCCB;
+  --vien-dam: #CEC3AC;
+
+  /* Màu nhấn theo nhóm nhuộm */
+  --cham: #2F4A6D;
+  --cham-nen: #E7EDF4;
+  --nghe: #D9A441;
+  --nghe-dam: #8F6415;
+  --nghe-nen: #F7EED8;
+  --dat: #8B5E3C;
+  --dat-nen: #F0E6DC;
+  --hong: #B76E79;
+  --hong-dam: #8E4752;
+  --hong-nen: #F6E6E9;
+  --xanh-la: #4A6A3D;
+  --xanh-la-nen: #E6EFE2;
+  --canh-bao: #B44A24;
+  --canh-bao-nen: #F8E6DF;
+  --trang: #FFFCF6;
+
+  /* Chữ */
+  --font-tieu-de: "Fraunces", "Playfair Display", Georgia, serif;
+  --font-noi-dung: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  --co-tieu-de: clamp(1.85rem, 4.2vw, 3rem);
+  --co-h2: clamp(1.45rem, 2.8vw, 2rem);
+  --co-h3: 1.18rem;
+  --co-chu: 1rem;
+  --co-nho: 0.875rem;
+  --co-chu-thich: 0.8125rem;
+
+  /* Khoảng cách / bo góc / bóng */
+  --kc-1: 0.25rem;
+  --kc-2: 0.5rem;
+  --kc-3: 0.75rem;
+  --kc-4: 1rem;
+  --kc-5: 1.25rem;
+  --kc-6: 1.5rem;
+  --kc-8: 2rem;
+  --kc-10: 2.5rem;
+  --kc-12: 3rem;
+  --kc-16: 4rem;
+
+  --bo-goc-nho: 10px;
+  --bo-goc: 14px;
+  --bo-goc-lon: 22px;
+  --bo-tron: 999px;
+
+  --bong-nhe: 0 1px 2px rgba(43, 42, 38, 0.06), 0 4px 14px rgba(43, 42, 38, 0.06);
+  --bong-noi: 0 10px 30px rgba(43, 42, 38, 0.14);
+
+  /* Chuyển động */
+  --ease-vai: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-nhanh: 160ms;
+  --t-vua: 320ms;
+  --t-cham: 640ms;
+
+  /* Bố cục */
+  --rong-toi-da: 1200px;
+  --chieu-cao-header: 68px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --t-nhanh: 0ms;
+    --t-vua: 0ms;
+    --t-cham: 0ms;
+  }
+}

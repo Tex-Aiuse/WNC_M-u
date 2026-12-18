@@ -1,0 +1,105 @@
+.vai-canvas {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--bo-goc-lon);
+  overflow: hidden;
+  border: 1px solid var(--vien-dam);
+  box-shadow: var(--bong-nhe);
+  background: var(--cham);
+  isolation: isolate;
+}
+
+.vai-canvas--sm {
+  aspect-ratio: 16 / 10;
+  border-radius: var(--bo-goc);
+}
+
+.vai-canvas__fallback {
+  position: absolute;
+  inset: 0;
+  background-color: var(--vai-mau, var(--cham));
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.05) 0px,
+      rgba(255, 255, 255, 0.05) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0, 0, 0, 0.07) 0px,
+      rgba(0, 0, 0, 0.07) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      rgba(255, 255, 255, 0.02) 38%,
+      rgba(0, 0, 0, 0.16) 72%,
+      rgba(255, 255, 255, 0.08) 100%
+    );
+  transition: background-color var(--t-vua) var(--ease-vai), filter var(--t-vua) var(--ease-vai);
+}
+
+.vai-canvas[data-anh-sang="sang-som"] .vai-canvas__fallback {
+  filter: sepia(0.14) brightness(1.06);
+}
+
+.vai-canvas[data-anh-sang="den-vang"] .vai-canvas__fallback {
+  filter: sepia(0.32) saturate(1.1) brightness(0.96);
+}
+
+.vai-canvas__el {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.vai-canvas__badge {
+  position: absolute;
+  left: var(--kc-3);
+  bottom: var(--kc-3);
+  z-index: 2;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--bo-tron);
+  background: rgba(43, 42, 38, 0.66);
+  color: var(--trang);
+  font-size: 0.75rem;
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+  pointer-events: none;
+}
+
+.vai-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-2);
+  align-items: center;
+  margin-top: var(--kc-3);
+}
+
+.toggle-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-1);
+  min-height: 36px;
+  padding: 0 var(--kc-3);
+  border-radius: var(--bo-tron);
+  border: 1px solid var(--vien-dam);
+  background: var(--nen-noi);
+  color: var(--muc);
+  font-size: var(--co-chu-thich);
+  font-weight: 500;
+  transition: background-color var(--t-nhanh) var(--ease-vai), color var(--t-nhanh) var(--ease-vai);
+}
+
+.toggle-pill.is-active {
+  background: var(--cham);
+  border-color: var(--cham);
+  color: var(--trang);
+}

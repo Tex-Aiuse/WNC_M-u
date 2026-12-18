@@ -1,8 +1,127 @@
 ﻿@{
-    ViewData["Title"] = "Home Page";
+    ViewData["Title"] = "Trang chủ";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/home.css" asp-append-version="true" />
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+<section class="hero">
+    <div class="container hero__grid">
+        <div>
+            <span class="eyebrow">Nhuộm thực vật thủ công &amp; ML</span>
+            <h1>Màu của cây cỏ, bền đến đâu trên vải?</h1>
+            <p class="hero__lead">
+                Chọn nguyên liệu tự nhiên như chàm, nghệ, củ nâu, vỏ lựu hay gỗ vang — thử nghiệm trên từng loại sợi và chất cầm màu để xem trước sắc độ lẫn độ bền màu ngay trên tấm vải tương tác.
+            </p>
+            <div class="hero__actions">
+                <a class="btn btn--primary" href="/nguyen-lieu-nhuom">Khám phá nguyên liệu</a>
+                <a class="btn btn--secondary" href="/du-doan-len-mau">Dự đoán màu</a>
+            </div>
+            <div class="hero__swatches" role="group" aria-label="Xem nhanh 4 nhóm màu nhuộm">
+                <button type="button" class="hero-swatch-btn is-active" data-hex="#284664" data-soi="lua" data-ten="Chàm &amp; Xanh trầm">
+                    <span class="hero-swatch-btn__dot" style="background: var(--cham);"></span>Chàm xanh
+                </button>
+                <button type="button" class="hero-swatch-btn" data-hex="#CF8E26" data-soi="lua" data-ten="Vàng &amp; Nghệ ấm">
+                    <span class="hero-swatch-btn__dot" style="background: var(--nghe);"></span>Vàng nghệ
+                </button>
+                <button type="button" class="hero-swatch-btn" data-hex="#7A472B" data-soi="lanh" data-ten="Nâu đất &amp; Gỗ/Vỏ">
+                    <span class="hero-swatch-btn__dot" style="background: var(--dat);"></span>Nâu đất
+                </button>
+                <button type="button" class="hero-swatch-btn" data-hex="#9E3E4B" data-soi="lua" data-ten="Hồng &amp; Tím thảo mộc">
+                    <span class="hero-swatch-btn__dot" style="background: var(--hong);"></span>Hồng tím
+                </button>
+            </div>
+        </div>
+
+        <div>
+            <div class="vai-canvas" id="hero-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải minh họa màu nhuộm thực vật tự nhiên">
+                <div class="vai-canvas__fallback" style="--vai-mau: #284664;"></div>
+                <span class="vai-canvas__badge">Lụa tơ tằm · #284664</span>
+            </div>
+            <div class="vai-controls">
+                <span class="text-caption" id="hero-cloth-label">Nhóm: Chàm &amp; Xanh trầm</span>
+                <button type="button" class="toggle-pill is-active" id="hero-wind-btn" aria-pressed="true">Gió nhẹ</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="value-grid">
+            <article class="card">
+                <div class="value-card__num" aria-hidden="true">01</div>
+                <h3>Tra cứu nguyên liệu</h3>
+                <p class="text-muted text-small">Lọc 12+ nguyên liệu thực vật Việt Nam theo 4 nhóm màu, mùa thu hái và cách chiết xuất truyền thống.</p>
+                <a class="text-small" href="/nguyen-lieu-nhuom">Mở danh mục →</a>
+            </article>
+            <article class="card">
+                <div class="value-card__num" aria-hidden="true">02</div>
+                <h3>Dự đoán sắc độ &amp; độ bền</h3>
+                <p class="text-muted text-small">Kết hợp loại sợi, chất cầm màu, giờ ngâm, số lần nhúng và mức phơi nắng để ước lượng màu lên vải và tỉ lệ giữ màu.</p>
+                <a class="text-small" href="/du-doan-len-mau">Thử dự đoán →</a>
+            </article>
+            <article class="card">
+                <div class="value-card__num" aria-hidden="true">03</div>
+                <h3>Lưu công thức</h3>
+                <p class="text-muted text-small">Lưu lại công thức ưng ý vào sổ tay riêng trên trình duyệt và đóng góp mẫu thử nghiệm thực tế cho cộng đồng.</p>
+                <a class="text-small" href="/so-tay-nhuom">Mở sổ tay →</a>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Bộ sưu tập</span>
+                <h2>Nguyên liệu nổi bật</h2>
+                <p>Bốn đại diện tiêu biểu cho bốn nhóm sắc độ mộc.</p>
+            </div>
+            <a class="btn btn--secondary btn--sm" href="/nguyen-lieu-nhuom">Xem tất cả</a>
+        </div>
+
+        <div id="featured-grid" class="featured-grid"></div>
+        @{
+            ViewData["TrangThaiId"] = "featured-tt";
+            ViewData["RongTieuDe"] = "Chưa có nguyên liệu nổi bật";
+            ViewData["RongMoTa"] = "Hãy mở danh mục để xem toàn bộ nguyên liệu hiện có.";
+            ViewData["RongLink"] = "/nguyen-lieu-nhuom";
+            ViewData["RongNut"] = "Xem danh mục";
+        }
+        @await Html.PartialAsync("_TrangThai")
+    </div>
+</section>
+
+<section class="section how-band">
+    <div class="container">
+        <div class="section-head">
+            <div>
+                <span class="eyebrow">Quy trình</span>
+                <h2>Cách hoạt động</h2>
+            </div>
+        </div>
+        <div class="how-grid">
+            <div class="how-step how-step--1">
+                <h3>1. Chọn nguyên liệu &amp; sợi</h3>
+                <p class="text-muted text-small">Chọn lá, củ, vỏ hoặc hoa cùng nền vải lụa, lanh, cotton hay sợi gai truyền thống.</p>
+            </div>
+            <div class="how-step how-step--2">
+                <h3>2. Điều chỉnh &amp; dự đoán</h3>
+                <p class="text-muted text-small">Thay đổi chất cầm màu, giờ ngâm, số lần nhúng để quan sát màu sắc và mức độ bền thay đổi tức thì.</p>
+            </div>
+            <div class="how-step how-step--3">
+                <h3>3. So sánh &amp; lưu sổ tay</h3>
+                <p class="text-muted text-small">Đặt hai loại sợi cạnh nhau dưới cùng ánh sáng, rồi lưu công thức tốt nhất vào sổ tay cá nhân.</p>
+            </div>
+        </div>
+        <p class="model-note" id="home-model-note">
+            Mô hình dự đoán sử dụng <strong>K-NN hồi quy</strong> (ước lượng màu HSL) và <strong>hồi quy logistic softmax</strong> (phân loại mức bền cao / vừa / nhạy cảm), tự cài đặt bằng C# thuần trên dữ liệu mẫu thử nghiệm.
+        </p>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/home.js" asp-append-version="true"></script>
+}

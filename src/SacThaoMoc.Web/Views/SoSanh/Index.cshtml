@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "So sánh hai loại sợi";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/so-sanh.css" asp-append-version="true" />
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Đối chiếu sắc độ</span>
+        <h1>So sánh một nguyên liệu trên hai loại sợi</h1>
+        <p>Đặt hai nền vải cạnh nhau dưới cùng ánh sáng và gió để thấy rõ sự khác biệt về độ sâu màu và độ bền.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="card" style="margin-bottom: var(--kc-6);">
+            <div class="compare-controls" style="margin-bottom: 0;">
+                <div class="field">
+                    <label class="field__label" for="cmp-nl">Nguyên liệu</label>
+                    <select id="cmp-nl" class="field__select"></select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="cmp-soi-a">Loại sợi A</label>
+                    <select id="cmp-soi-a" class="field__select">
+                        <option value="lua" selected>Lụa tơ tằm</option>
+                        <option value="lanh">Vải lanh (Linen)</option>
+                        <option value="cotton">Cotton thô</option>
+                        <option value="gai">Sợi gai truyền thống</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="cmp-soi-b">Loại sợi B</label>
+                    <select id="cmp-soi-b" class="field__select">
+                        <option value="lua">Lụa tơ tằm</option>
+                        <option value="lanh" selected>Vải lanh (Linen)</option>
+                        <option value="cotton">Cotton thô</option>
+                        <option value="gai">Sợi gai truyền thống</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="cmp-cm">Chất cầm màu</label>
+                    <select id="cmp-cm" class="field__select">
+                        <option value="phen-chua">Phèn chua (Alum)</option>
+                        <option value="nuoc-tro">Nước tro tự nhiên</option>
+                        <option value="bun-sat">Bùn / Sắt tự nhiên</option>
+                        <option value="khong">Không dùng / Nhuộm mộc</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="compare-sliders">
+                <div class="field">
+                    <label class="field__label" for="cmp-ngam"><span>Giờ ngâm</span><span class="mono" id="cmp-val-ngam">6 giờ</span></label>
+                    <input id="cmp-ngam" type="range" min="1" max="24" value="6" />
+                </div>
+                <div class="field">
+                    <label class="field__label" for="cmp-nhung"><span>Số lần nhúng</span><span class="mono" id="cmp-val-nhung">3 lần</span></label>
+                    <input id="cmp-nhung" type="range" min="1" max="6" value="3" />
+                </div>
+                <div class="field">
+                    <label class="field__label" for="cmp-phoi"><span>Mức phơi sáng</span><span class="mono" id="cmp-val-phoi">3 / 5</span></label>
+                    <input id="cmp-phoi" type="range" min="1" max="5" value="3" />
+                </div>
+            </div>
+
+            <div class="vai-controls">
+                <span class="text-caption">Đồng bộ ánh sáng:</span>
+                <button type="button" class="toggle-pill is-active" data-cmp-light="ban-ngay">Ban ngày</button>
+                <button type="button" class="toggle-pill" data-cmp-light="sang-som">Sáng sớm</button>
+                <button type="button" class="toggle-pill" data-cmp-light="den-vang">Đèn vàng</button>
+                <button type="button" class="toggle-pill" id="cmp-wind" aria-pressed="false">Gió nhẹ</button>
+            </div>
+        </div>
+
+        <div id="cmp-warn" class="compare-warn an-tam" role="alert">Hai loại sợi đang trùng nhau. Hãy chọn hai loại sợi khác nhau để so sánh.</div>
+
+        <div class="compare-stage">
+            <div class="card">
+                <div class="compare-col__head">
+                    <h2 id="cmp-title-a" style="margin:0; font-size: 1.35rem;">Lụa tơ tằm</h2>
+                    <span class="badge badge--neutral" id="cmp-badge-a">—</span>
+                </div>
+                <div class="vai-canvas vai-canvas--sm" id="cmp-cloth-a" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải sợi A">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
+                </div>
+            </div>
+            <div class="card">
+                <div class="compare-col__head">
+                    <h2 id="cmp-title-b" style="margin:0; font-size: 1.35rem;">Vải lanh (Linen)</h2>
+                    <span class="badge badge--neutral" id="cmp-badge-b">—</span>
+                </div>
+                <div class="vai-canvas vai-canvas--sm" id="cmp-cloth-b" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải sợi B">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #3E6294;"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table class="data-table">
+                <thead>
+                    <tr>
+                        <th>Chỉ số</th>
+                        <th id="cmp-th-a">Sợi A</th>
+                        <th id="cmp-th-b">Sợi B</th>
+                        <th>Chênh lệch</th>
+                    </tr>
+                </thead>
+                <tbody id="cmp-table-body">
+                    <tr><td colspan="4" class="text-muted">Đang tải dữ liệu so sánh…</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="compare-verdict" id="cmp-verdict">Chọn tham số để xem nhận định chênh lệch giữa hai loại sợi.</div>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/so-sanh.js" asp-append-version="true"></script>
+}

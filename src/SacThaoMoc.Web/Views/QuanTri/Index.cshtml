@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Quản trị";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/quan-tri.css" asp-append-version="true" />
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="badge badge--neutral" style="margin-bottom: var(--kc-2);">Khu vực quản trị</span>
+        <h1>Quản trị Sắc Thảo Mộc</h1>
+        <p>Quản lý dữ liệu nguyên liệu, duyệt mẫu thử nghiệm đóng góp và theo dõi trạng thái mô hình dự đoán.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <!-- Form đăng nhập -->
+        <div id="admin-login-box" class="card admin-login">
+            <h2 style="margin-bottom: var(--kc-4); font-size: 1.45rem;">Đăng nhập quản trị</h2>
+            <form id="admin-login-form" style="display:flex; flex-direction:column; gap: var(--kc-3);">
+                <div class="field">
+                    <label class="field__label" for="adm-email">Email</label>
+                    <input id="adm-email" class="field__input" type="email" autocomplete="username" required placeholder="admin@sacthaomoc.local" />
+                </div>
+                <div class="field">
+                    <label class="field__label" for="adm-pass">Mật khẩu</label>
+                    <input id="adm-pass" class="field__input" type="password" autocomplete="current-password" required placeholder="••••••••" />
+                </div>
+                <span class="field__error" id="adm-login-error" role="alert"></span>
+                <button type="submit" class="btn btn--primary" id="adm-login-btn">Đăng nhập</button>
+            </form>
+        </div>
+
+        <!-- Bảng điều khiển 3 tab -->
+        <div id="admin-dashboard" class="an-tam">
+            <div class="admin-topbar">
+                <div>
+                    <strong id="adm-user-name">Quản trị viên</strong>
+                    <span class="text-caption" id="adm-user-email" style="margin-left: var(--kc-2);"></span>
+                </div>
+                <button type="button" class="btn btn--secondary btn--sm" id="adm-logout-btn">Đăng xuất</button>
+            </div>
+
+            <div class="tabs" role="tablist" aria-label="Chức năng quản trị">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-adm-tab="mo-hinh">Mô hình</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-adm-tab="du-lieu">Dữ liệu</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-adm-tab="duyet-mau">Duyệt mẫu</button>
+            </div>
+
+            <div id="adm-panel-mo-hinh" role="tabpanel">
+                <div class="admin-stats" id="adm-model-stats"></div>
+                <div class="card">
+                    <h3>Huấn luyện lại mô hình</h3>
+                    <p class="text-small text-muted">Sau khi duyệt thêm mẫu thử nghiệm mới, bấm nút bên dưới để chạy lại huấn luyện K-NN và hồi quy logistic softmax.</p>
+                    <button type="button" class="btn btn--primary" id="adm-retrain-btn">Huấn luyện lại</button>
+                </div>
+            </div>
+
+            <div id="adm-panel-du-lieu" role="tabpanel" class="an-tam">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Màu &amp; Tên</th>
+                                <th>Nhóm màu</th>
+                                <th>Mức bền</th>
+                                <th>Số công thức</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-nl-tbody">
+                            <tr><td colspan="5" class="text-muted">Đang tải…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div id="adm-panel-duyet-mau" role="tabpanel" class="an-tam">
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Nguyên liệu</th>
+                                <th>Sợi / Cầm màu</th>
+                                <th>Màu &amp; Điểm bền</th>
+                                <th>Ghi chú</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody id="adm-mau-tbody">
+                            <tr><td colspan="5" class="text-muted">Đang tải…</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/quan-tri.js" asp-append-version="true"></script>
+}

@@ -1,0 +1,194 @@
+@{
+    ViewData["Title"] = "Dự đoán lên màu";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/du-doan.css" asp-append-version="true" />
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Phòng thử màu</span>
+        <h1>Dự đoán sắc độ &amp; độ bền màu</h1>
+        <p>Điều chỉnh nguyên liệu, loại sợi, chất cầm màu và quy trình nhuộm để xem ngay kết quả trên tấm vải tương tác.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container predict-layout">
+        <!-- Cột trái: Tấm vải -->
+        <div class="predict-stage">
+            <div class="vai-canvas" id="predict-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải hiển thị màu dự đoán">
+                <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
+            </div>
+
+            <div class="vai-controls" role="group" aria-label="Điều khiển hiển thị tấm vải">
+                <button type="button" class="toggle-pill is-active" data-light="ban-ngay">Ban ngày</button>
+                <button type="button" class="toggle-pill" data-light="sang-som">Sáng sớm</button>
+                <button type="button" class="toggle-pill" data-light="den-vang">Đèn vàng</button>
+                <button type="button" class="toggle-pill" id="toggle-wind" aria-pressed="false">Gió nhẹ</button>
+                <button type="button" class="toggle-pill" id="toggle-fade" aria-pressed="false">Xem sau khi phai</button>
+            </div>
+
+            <div class="color-readout" id="color-readout">
+                <div class="color-readout__box" id="readout-box" style="background: #2A4F8A;"></div>
+                <div>
+                    <p class="color-readout__name" id="readout-name">Xanh chàm sâu</p>
+                    <div class="color-readout__codes" id="readout-codes">#2A4F8A · RGB(42, 79, 138) · HSL(217°, 53%, 35%)</div>
+                    <p class="text-caption" id="readout-visual" style="margin: 2px 0 0;"></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Cột phải: Bảng điều khiển & Kết quả -->
+        <div>
+            <div class="card control-stack">
+                <div class="field">
+                    <label class="field__label" for="ctrl-nl">Nguyên liệu nhuộm</label>
+                    <select id="ctrl-nl" class="field__select"></select>
+                </div>
+
+                <div class="field">
+                    <span class="field__label">Loại sợi</span>
+                    <div class="option-grid" id="ctrl-soi" role="group" aria-label="Chọn loại sợi">
+                        <button type="button" class="option-btn is-active" data-soi="lua">
+                            <span class="option-btn__name">Lụa tơ tằm</span>
+                            <span class="option-btn__sub">Óng nhẹ, bắt màu sâu</span>
+                        </button>
+                        <button type="button" class="option-btn" data-soi="lanh">
+                            <span class="option-btn__name">Vải lanh (Linen)</span>
+                            <span class="option-btn__sub">Mộc thoáng, lộ thớ</span>
+                        </button>
+                        <button type="button" class="option-btn" data-soi="cotton">
+                            <span class="option-btn__name">Cotton thô</span>
+                            <span class="option-btn__sub">Cân bằng, bề mặt lì</span>
+                        </button>
+                        <button type="button" class="option-btn" data-soi="gai">
+                            <span class="option-btn__name">Sợi gai</span>
+                            <span class="option-btn__sub">Đanh chắc, thấm sâu</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <span class="field__label">Chất cầm màu</span>
+                    <div class="option-grid" id="ctrl-cm" role="group" aria-label="Chọn chất cầm màu">
+                        <button type="button" class="option-btn is-active" data-cm="phen-chua">
+                            <span class="option-btn__name">Phèn chua</span>
+                            <span class="option-btn__sub">Giữ sắc tươi sáng</span>
+                        </button>
+                        <button type="button" class="option-btn" data-cm="nuoc-tro">
+                            <span class="option-btn__name">Nước tro</span>
+                            <span class="option-btn__sub">Kiềm nhẹ, ngả ấm</span>
+                        </button>
+                        <button type="button" class="option-btn" data-cm="bun-sat">
+                            <span class="option-btn__name">Bùn / Sắt</span>
+                            <span class="option-btn__sub">Trầm cổ điển, rất bền</span>
+                        </button>
+                        <button type="button" class="option-btn" data-cm="khong">
+                            <span class="option-btn__name">Không cầm màu</span>
+                            <span class="option-btn__sub">Nhuộm mộc dịu nhẹ</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="ctrl-ngam">
+                        <span>Thời gian ngâm</span>
+                        <span class="mono" id="val-ngam">6 giờ</span>
+                    </label>
+                    <input id="ctrl-ngam" type="range" min="1" max="24" value="6" />
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="ctrl-nhung">
+                        <span>Số lần nhúng</span>
+                        <span class="mono" id="val-nhung">3 lần</span>
+                    </label>
+                    <input id="ctrl-nhung" type="range" min="1" max="6" value="3" />
+                </div>
+
+                <div class="field">
+                    <label class="field__label" for="ctrl-phoi">
+                        <span>Mức phơi nắng / giặt</span>
+                        <span class="mono" id="val-phoi">3 / 5</span>
+                    </label>
+                    <input id="ctrl-phoi" type="range" min="1" max="5" value="3" />
+                </div>
+            </div>
+
+            <div class="card result-card" id="result-card">
+                <div class="result-head">
+                    <div>
+                        <span class="eyebrow" style="margin-bottom:0;">Kết quả dự đoán</span>
+                        <div class="result-score">
+                            <span class="result-score__num" id="res-diem">82</span>
+                            <span class="text-muted text-small">/ 100 điểm bền</span>
+                            <span class="badge badge--cao" id="res-muc">Bền cao</span>
+                        </div>
+                    </div>
+                    <div class="mode-switch" role="group" aria-label="Chế độ hiển thị">
+                        <button type="button" class="is-active" data-mode="simple">Đơn giản</button>
+                        <button type="button" data-mode="detail">Chi tiết</button>
+                    </div>
+                </div>
+
+                <div class="thanh-ben thanh-ben--cao" id="res-bar-wrap">
+                    <div class="thanh-ben__head">
+                        <span>Tỉ lệ giữ màu ước tính</span>
+                        <strong id="res-giu">69%</strong>
+                    </div>
+                    <div class="thanh-ben__track">
+                        <div class="thanh-ben__fill" id="res-bar" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <div id="detail-extra" class="an-tam">
+                    <div class="prob-grid" id="res-probs"></div>
+                    <p class="text-caption" id="res-model-meta" style="margin: var(--kc-3) 0 0;"></p>
+                </div>
+
+                <div>
+                    <h3 style="margin-bottom: var(--kc-3);">Yếu tố ảnh hưởng</h3>
+                    <div class="bieu-do-anh-huong" id="res-anh-huong"></div>
+                </div>
+
+                <p class="text-small text-muted" id="res-care" style="margin: 0;"></p>
+
+                <div class="result-actions">
+                    <button type="button" class="btn btn--primary" id="btn-save-notebook">Lưu vào sổ tay</button>
+                    <a class="btn btn--secondary" id="btn-compare-link" href="/so-sanh">So sánh với sợi khác</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Modal Lưu vào sổ tay -->
+<div class="modal" id="modal-save" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-save-title">
+        <div class="modal__header">
+            <h2 id="modal-save-title" style="margin:0;">Lưu công thức vào sổ tay</h2>
+            <button type="button" class="btn btn--ghost btn--sm" data-modal-close aria-label="Đóng">✕</button>
+        </div>
+        <form id="form-save" class="control-stack">
+            <div class="field">
+                <label class="field__label" for="save-title">Tiêu đề công thức</label>
+                <input id="save-title" class="field__input" type="text" required maxlength="120" placeholder="Ví dụ: Chàm trên lụa – lần thử 1" />
+                <span class="field__error" id="err-save-title"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="save-note">Ghi chú cá nhân</label>
+                <textarea id="save-note" class="field__textarea" maxlength="1000" placeholder="Tỷ lệ nước, nhiệt độ, cảm nhận màu…"></textarea>
+            </div>
+            <div class="modal__footer">
+                <button type="button" class="btn btn--secondary" data-modal-close>Hủy</button>
+                <button type="submit" class="btn btn--primary" id="btn-confirm-save">Lưu công thức</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/du-doan.js" asp-append-version="true"></script>
+}
