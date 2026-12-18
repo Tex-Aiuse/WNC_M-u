@@ -1,0 +1,11 @@
+# du-lieu-goc.csv · Mẫu THỰC nhập tay từ tài liệu nhuộm thực vật / nghệ nhân / thử nghiệm của nhóm (cần >= 30 dòng)
+# Mỗi dòng: slug,soi,chat_cam_mau,gio_ngam,so_lan_nhung,muc_phoi_sang,ma_hex_ket_qua,diem_ben,ghi_chu
+#   slug         : slug trong db/03-seed-nguyen-lieu.sql (vd cham-tu-nhien, nghe-vang, cu-nau ...)
+#   soi          : lua | lanh | cotton | gai
+#   chat_cam_mau : phen-chua | nuoc-tro | bun-sat | khong
+#   gio_ngam     : 1..24 · so_lan_nhung: 1..6 · muc_phoi_sang: 1..5
+#   ma_hex_ket_qua: màu đo/quan sát được, dạng #RRGGBB
+#   diem_ben     : 0..100 (mức bền suy ra từ tài liệu; >=70 cao · 40-69 vua · <40 nhay_cam)
+#   ghi_chu      : BẮT BUỘC ghi nguồn (tên sách/bài báo/nghệ nhân/ngày thử). Dòng bắt đầu bằng # là chú thích.
+# Ví dụ định dạng (xóa dấu # và thay bằng số liệu thật của bạn):
+# nghe-vang,lua,phen-chua,6,2,2,#E0A21E,55,Nguồn: <tên tài liệu, trang>
