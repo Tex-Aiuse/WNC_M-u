@@ -1,0 +1,130 @@
+@{
+    var slug = (string)(ViewData["Slug"] ?? "");
+    ViewData["Title"] = "Chi tiết nguyên liệu";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/chi-tiet.css" asp-append-version="true" />
+}
+
+<section class="container" id="detail-root" data-slug="@slug">
+    @{
+        ViewData["TrangThaiId"] = "detail-tt";
+        ViewData["RongTieuDe"] = "Không tìm thấy nguyên liệu";
+        ViewData["RongMoTa"] = "Nguyên liệu bạn đang tìm không tồn tại hoặc đã được ẩn khỏi danh mục.";
+        ViewData["RongLink"] = "/nguyen-lieu-nhuom";
+        ViewData["RongNut"] = "Quay lại danh mục";
+    }
+    <div class="section">
+        @await Html.PartialAsync("_TrangThai")
+    </div>
+
+    <div id="detail-content" class="an-tam">
+        <div class="detail-hero">
+            <div>
+                <div class="vai-canvas vai-canvas--sm" id="detail-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải màu sắc nguyên liệu">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #284664;"></div>
+                </div>
+                <div class="vai-controls">
+                    <button type="button" class="toggle-pill is-active" data-light="ban-ngay">Ban ngày</button>
+                    <button type="button" class="toggle-pill" data-light="sang-som">Sáng sớm</button>
+                    <button type="button" class="toggle-pill" data-light="den-vang">Đèn vàng</button>
+                </div>
+            </div>
+
+            <div>
+                <nav class="detail-breadcrumb" aria-label="Đường dẫn">
+                    <a href="/">Trang chủ</a>
+                    <span>/</span>
+                    <a href="/nguyen-lieu-nhuom">Nguyên liệu</a>
+                    <span>/</span>
+                    <span id="detail-crumb">Chi tiết</span>
+                </nav>
+                <div class="chip-group" style="margin-bottom: var(--kc-2);">
+                    <span class="badge" id="detail-nhom-badge">Nhóm màu</span>
+                    <span class="badge" id="detail-ben-badge">Độ bền</span>
+                </div>
+                <h1 id="detail-ten">Đang tải…</h1>
+                <p class="detail-sci" id="detail-sci"></p>
+                <p id="detail-tom-tat" class="text-muted"></p>
+
+                <div class="detail-actions">
+                    <a class="btn btn--primary" id="btn-go-predict" href="/du-doan-len-mau">Dự đoán với nguyên liệu này</a>
+                    <a class="btn btn--secondary" id="btn-go-compare" href="/so-sanh">Thêm vào so sánh</a>
+                </div>
+
+                <div class="detail-kv">
+                    <div class="detail-kv__item">
+                        <span class="detail-kv__label">Bộ phận dùng</span>
+                        <span class="detail-kv__value" id="detail-bo-phan">—</span>
+                    </div>
+                    <div class="detail-kv__item">
+                        <span class="detail-kv__label">Vùng miền</span>
+                        <span class="detail-kv__value" id="detail-vung">—</span>
+                    </div>
+                    <div class="detail-kv__item">
+                        <span class="detail-kv__label">Mùa thu hái</span>
+                        <span class="detail-kv__value" id="detail-mua">—</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <section class="section" style="padding-top: 0;">
+            <div class="tabs" role="tablist" aria-label="Thông tin chi tiết nguyên liệu">
+                <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-tab="quy-trinh">Quy trình</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="sac-do">Sắc độ theo sợi</button>
+                <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="nguon-goc">Nguồn gốc</button>
+            </div>
+
+            <div id="tab-quy-trinh" role="tabpanel">
+                <div class="process-grid">
+                    <div class="card">
+                        <h3>Câu chuyện &amp; đặc điểm sắc độ</h3>
+                        <p id="detail-cau-chuyen" class="text-muted text-small"></p>
+                        <p id="detail-sac-do" class="text-small"></p>
+                        <p id="detail-be-mat" class="text-small text-muted"></p>
+                        <p id="detail-cham-soc" class="text-small" style="margin-bottom:0;"></p>
+                    </div>
+                    <div class="card">
+                        <h3>Thông số chiết xuất gợi ý</h3>
+                        <div class="detail-kv" style="margin-top: var(--kc-3);">
+                            <div class="detail-kv__item">
+                                <span class="detail-kv__label">Tỷ lệ / kg vải</span>
+                                <span class="detail-kv__value" id="qt-ty-le">—</span>
+                            </div>
+                            <div class="detail-kv__item">
+                                <span class="detail-kv__label">Nhiệt độ</span>
+                                <span class="detail-kv__value" id="qt-nhiet-do">—</span>
+                            </div>
+                            <div class="detail-kv__item">
+                                <span class="detail-kv__label">Chất cầm màu gợi ý</span>
+                                <span class="detail-kv__value" id="qt-cam-mau">—</span>
+                            </div>
+                            <div class="detail-kv__item">
+                                <span class="detail-kv__label">Ngâm &amp; nhúng</span>
+                                <span class="detail-kv__value" id="qt-ngam-nhung">—</span>
+                            </div>
+                        </div>
+                        <p id="qt-ghi-chu" class="text-small text-muted" style="margin-top: var(--kc-4); margin-bottom: 0;"></p>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tab-sac-do" role="tabpanel" class="an-tam">
+                <p class="text-small text-muted">Chọn một ô bên dưới để cập nhật màu trên tấm vải và xem thông tin sắc độ từ The Color API.</p>
+                <div id="color-api-card" class="card an-tam" style="margin-bottom: var(--kc-4);"></div>
+                <div id="matrix-grid" class="matrix-grid"></div>
+            </div>
+
+            <div id="tab-nguon-goc" role="tabpanel" class="an-tam">
+                <div id="origin-box" class="card">
+                    <p class="text-muted text-small" style="margin:0;">Đang tải thông tin thực vật từ iNaturalist…</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/chi-tiet.js" asp-append-version="true"></script>
+}

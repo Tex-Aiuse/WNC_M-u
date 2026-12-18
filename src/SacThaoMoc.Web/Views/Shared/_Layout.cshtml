@@ -1,0 +1,123 @@
+﻿@{
+    var currentPath = Context.Request.Path.Value?.ToLowerInvariant() ?? "/";
+    bool IsActive(string prefix) => prefix == "/"
+        ? currentPath == "/"
+        : currentPath.StartsWith(prefix, StringComparison.Ordinal);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@(ViewData["Title"] is string t && !string.IsNullOrWhiteSpace(t) ? $"{t} – Sắc Thảo Mộc" : "Sắc Thảo Mộc – Nhuộm màu thực vật & dự đoán độ bền")</title>
+    <meta name="description" content="Cổng khám phá nhuộm màu thực vật tự nhiên và dự đoán sắc độ, độ bền màu trên vải." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/pages/cloth.css" asp-append-version="true" />
+    @await RenderSectionAsync("Styles", required: false)
+</head>
+<body>
+    <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
+
+    <header class="site-header">
+        <div class="container site-header__inner">
+            <a class="brand" href="/">
+                <span class="brand__dot" aria-hidden="true"></span>
+                <span>Sắc Thảo Mộc</span>
+            </a>
+
+            <nav class="site-nav" aria-label="Điều hướng chính">
+                <a class="site-nav__link @(IsActive("/nguyen-lieu-nhuom") || IsActive("/chi-tiet") ? "is-active" : "")" href="/nguyen-lieu-nhuom">Nguyên liệu</a>
+                <a class="site-nav__link @(IsActive("/du-doan-len-mau") ? "is-active" : "")" href="/du-doan-len-mau">Dự đoán</a>
+                <a class="site-nav__link @(IsActive("/so-sanh") ? "is-active" : "")" href="/so-sanh">So sánh</a>
+                <a class="site-nav__link @(IsActive("/so-tay-nhuom") ? "is-active" : "")" href="/so-tay-nhuom">Sổ tay</a>
+            </nav>
+
+            <button type="button" class="nav-toggle" id="nav-toggle-btn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobile-drawer">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                    <line x1="3" y1="6" x2="21" y2="6" />
+                    <line x1="3" y1="12" x2="21" y2="12" />
+                    <line x1="3" y1="18" x2="21" y2="18" />
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <div class="mobile-drawer" id="mobile-drawer" aria-hidden="true">
+        <div class="mobile-drawer__backdrop" data-drawer-close></div>
+        <div class="mobile-drawer__panel" role="dialog" aria-modal="true" aria-label="Menu điều hướng">
+            <div class="mobile-drawer__header">
+                <span class="brand"><span class="brand__dot" aria-hidden="true"></span>Sắc Thảo Mộc</span>
+                <button type="button" class="btn btn--ghost btn--sm" data-drawer-close aria-label="Đóng menu">✕</button>
+            </div>
+            <nav class="mobile-drawer__links" aria-label="Menu di động">
+                <a class="@(IsActive("/") ? "is-active" : "")" href="/">Trang chủ</a>
+                <a class="@(IsActive("/nguyen-lieu-nhuom") || IsActive("/chi-tiet") ? "is-active" : "")" href="/nguyen-lieu-nhuom">Nguyên liệu nhuộm</a>
+                <a class="@(IsActive("/du-doan-len-mau") ? "is-active" : "")" href="/du-doan-len-mau">Dự đoán lên màu</a>
+                <a class="@(IsActive("/so-sanh") ? "is-active" : "")" href="/so-sanh">So sánh hai sợi</a>
+                <a class="@(IsActive("/so-tay-nhuom") ? "is-active" : "")" href="/so-tay-nhuom">Sổ tay nhuộm</a>
+                <a class="@(IsActive("/quan-tri") ? "is-active" : "")" href="/quan-tri">Quản trị</a>
+            </nav>
+        </div>
+    </div>
+
+    <main id="main-content" tabindex="-1">
+        <noscript>
+            <div class="container">
+                <p class="noscript-note">Trình duyệt đang tắt JavaScript. Bạn vẫn xem được nội dung chính và nền màu tĩnh; bật JavaScript để trải nghiệm tấm vải tương tác và bộ lọc trực tiếp.</p>
+            </div>
+        </noscript>
+        @RenderBody()
+    </main>
+
+    <footer class="site-footer">
+        <div class="container site-footer__inner">
+            <div>
+                <strong>Sắc Thảo Mộc</strong> · Cổng khám phá nhuộm màu thực vật tự nhiên &amp; dự đoán sắc độ, độ bền màu.
+            </div>
+            <div class="site-footer__links">
+                <a href="/nguyen-lieu-nhuom">Nguyên liệu</a>
+                <a href="/du-doan-len-mau">Dự đoán</a>
+                <a href="/so-sanh">So sánh</a>
+                <a href="/so-tay-nhuom">Sổ tay</a>
+                <a href="/quan-tri">Quản trị</a>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <script>
+        (function () {
+            var toggle = document.getElementById('nav-toggle-btn');
+            var drawer = document.getElementById('mobile-drawer');
+            if (!toggle || !drawer) return;
+            var openDrawer = function () {
+                drawer.classList.add('is-open');
+                drawer.setAttribute('aria-hidden', 'false');
+                toggle.setAttribute('aria-expanded', 'true');
+                var first = drawer.querySelector('a, button');
+                if (first) first.focus();
+            };
+            var closeDrawer = function () {
+                drawer.classList.remove('is-open');
+                drawer.setAttribute('aria-hidden', 'true');
+                toggle.setAttribute('aria-expanded', 'false');
+                toggle.focus();
+            };
+            toggle.addEventListener('click', openDrawer);
+            drawer.querySelectorAll('[data-drawer-close]').forEach(function (el) {
+                el.addEventListener('click', closeDrawer);
+            });
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape' && drawer.classList.contains('is-open')) closeDrawer();
+            });
+        })();
+    </script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

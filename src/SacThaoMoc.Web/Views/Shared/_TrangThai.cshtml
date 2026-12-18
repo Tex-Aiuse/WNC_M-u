@@ -1,0 +1,22 @@
+@* Partial hiển thị trạng thái loading / rỗng / lỗi dùng chung *@
+@{
+    var id = (string)(ViewData["TrangThaiId"] ?? "trang-thai");
+}
+<div id="@id-loading" class="skeleton-grid an-tam" aria-busy="true" aria-label="Đang tải dữ liệu">
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+    <div class="skeleton-card"></div>
+</div>
+<div id="@id-rong" class="trang-thai an-tam" role="status">
+    <div class="trang-thai__icon" aria-hidden="true">🌿</div>
+    <h3 class="trang-thai__title">@(ViewData["RongTieuDe"] ?? "Chưa có dữ liệu phù hợp")</h3>
+    <p class="trang-thai__desc">@(ViewData["RongMoTa"] ?? "Hãy thử thay đổi bộ lọc hoặc quay lại sau.")</p>
+    <a class="btn btn--secondary btn--sm" href="@(ViewData["RongLink"] ?? "/du-doan-len-mau")">@(ViewData["RongNut"] ?? "Thử dự đoán màu")</a>
+</div>
+<div id="@id-loi" class="trang-thai trang-thai--loi an-tam" role="alert">
+    <div class="trang-thai__icon" aria-hidden="true">⚠</div>
+    <h3 class="trang-thai__title">Không tải được dữ liệu</h3>
+    <p class="trang-thai__desc" data-loi-text>Đã xảy ra sự cố kết nối. Vui lòng thử lại.</p>
+    <button type="button" class="btn btn--primary btn--sm" data-retry>Thử lại</button>
+</div>

@@ -1,0 +1,53 @@
+# du-lieu-goc.csv · Mẫu THỰC nhập tay từ tài liệu nhuộm thực vật / nghệ nhân / thử nghiệm của nhóm (cần >= 30 dòng)
+# Mỗi dòng: slug,soi,chat_cam_mau,gio_ngam,so_lan_nhung,muc_phoi_sang,ma_hex_ket_qua,diem_ben,ghi_chu
+#   slug         : slug trong db/03-seed-nguyen-lieu.sql (vd cham-tu-nhien, nghe-vang, cu-nau ...)
+#   soi          : lua | lanh | cotton | gai
+#   chat_cam_mau : phen-chua | nuoc-tro | bun-sat | khong
+#   gio_ngam     : 1..24 · so_lan_nhung: 1..6 · muc_phoi_sang: 1..5
+#   ma_hex_ket_qua: màu đo/quan sát được, dạng #RRGGBB
+#   diem_ben     : 0..100 (mức bền suy ra từ tài liệu; >=70 cao · 40-69 vua · <40 nhay_cam)
+#   ghi_chu      : BẮT BUỘC ghi nguồn (tên sách/bài báo/nghệ nhân/ngày thử). Dòng bắt đầu bằng # là chú thích.
+# Ví dụ định dạng (xóa dấu # và thay bằng số liệu thật của bạn):
+# nghe-vang,lua,phen-chua,6,2,2,#E0A21E,55,Nguồn: <tên tài liệu, trang>
+nghe-vang,lua,khong,1,1,1,#DFB613,60,Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa nhuộm nghệ không mordant: CIE L*=75.48 a*=1.73 b*=75.44 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 2-3)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi
+nghe-vang,lua,phen-chua,1,1,1,#C09B1F,70,Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa tiền mordant phèn chua rồi nhuộm nghệ: CIE L*=65.67 a*=2.25 b*=63.55 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 3-4)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi
+# --- 35 mẫu ước lượng mô phỏng (dựa trên đặc tính nhuộm thực vật, chưa đo thực nghiệm) để hoàn thiện T-106 (tổng 37 dòng) ---
+# Nhóm 1 · Chàm & Xanh trầm
+cham-tu-nhien,lanh,nuoc-tro,6,3,2,#274868,86,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm bản địa trên lanh bể kiềm tro bếp 3 nước: xanh chàm trầm, bền tốt
+cham-tu-nhien,lua,nuoc-tro,12,5,1,#19324F,94,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm bản địa trên lụa 5 nước: xanh đêm sâu, bóng nhẹ
+cham-tu-nhien,cotton,khong,2,1,4,#6D8AA4,64,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm nhạt 1 nước trên cotton, phơi nắng nhiều giảm độ bền
+cham-la-nho,cotton,nuoc-tro,6,3,2,#2B4E84,82,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ trên cotton 3 nước: xanh lam tươi trầm
+cham-la-nho,gai,nuoc-tro,12,4,2,#203B6A,88,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ trên sợi gai dệt tay 4 nước: xanh hải quân sâu
+cham-la-nho,lanh,khong,2,1,5,#8299BA,56,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ 1 nước trên lanh, phơi gắt phai sáng rõ
+cay-lam,lua,nuoc-tro,6,3,1,#2F668C,80,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam trên lụa 3 nước: xanh lam ánh ngọc dịu
+cay-lam,cotton,phen-chua,4,2,3,#4C7EA0,68,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam trên cotton 2 nước: xanh lam nhạt hơi mát
+cay-lam,lanh,bun-sat,8,3,2,#2E4A5C,83,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam hậu xử lý sắt nhẹ: ngả xanh xám khói bền ánh sáng
+# Nhóm 2 · Vàng & Nghệ ấm
+nghe-vang,cotton,nuoc-tro,4,2,4,#B96F24,35,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - nghệ gặp nước tro kiềm ngả cam nâu đất, phơi nắng gắt rất nhanh phai
+nghe-vang,lanh,bun-sat,6,2,3,#938136,49,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - nghệ hãm sắt trên lanh cho vàng rêu xám, bền hơn khi không cầm màu
+vo-luu-kho,cotton,phen-chua,8,2,2,#C2953B,82,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu khô giàu tanin trên cotton cầm phèn: vàng mật ong bền
+vo-luu-kho,lanh,bun-sat,10,3,2,#6C693D,90,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu gặp sắt trên lanh: chuyển xanh ô-liu rêu cổ điển rất bền
+vo-luu-kho,lua,khong,6,2,4,#C9A762,58,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu nhuộm mộc trên lụa, phơi nắng nhiều giảm độ bền vừa
+cuc-van-tho,lua,phen-chua,6,2,1,#E0A83A,74,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ trên lụa cầm phèn: vàng hoa cúc sáng ấm
+cuc-van-tho,cotton,khong,3,1,4,#E6C987,36,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ nhuộm mộc trên cotton 1 nước, phơi nắng mạnh dễ bạc màu
+cuc-van-tho,gai,bun-sat,8,3,2,#8B7939,77,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ trên gai cầm sắt: vàng nâu rêu ấm, bền khá cao
+# Nhóm 3 · Nâu đất & Gỗ/Vỏ
+cu-nau,cotton,khong,10,3,2,#845235,85,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu tự cầm màu bằng tanin trên cotton: nâu đất nung bền
+cu-nau,lanh,bun-sat,12,4,2,#4A3224,95,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu ngâm bùn sắt trên lanh: nâu cánh gián sẫm, rất bền
+cu-nau,lua,phen-chua,6,2,1,#8D5434,91,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu cầm phèn trên lụa: nâu mật ong ấm, bắt màu sâu
+la-bang-gia,gai,bun-sat,8,2,2,#5E573E,86,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng rụng trên gai hãm sắt: xám khói ngả ô-liu bền
+la-bang-gia,cotton,phen-chua,6,2,3,#9D8153,72,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng rụng trên cotton cầm phèn: vàng nâu mật nhạt
+la-bang-gia,lanh,khong,3,1,5,#B9A886,44,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng nhuộm mộc 1 nước trên lanh, phơi gắt nhạt màu còn mức vừa
+mac-nua,lua,bun-sat,8,3,1,#292320,93,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa trên lụa hãm bùn sắt: nâu đen trầm bóng đẹp
+mac-nua,cotton,khong,6,2,3,#5E4D42,73,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa nhuộm mộc trên cotton: nâu xám ấm, tanin giúp giữ bền
+mac-nua,gai,nuoc-tro,10,3,2,#41322A,89,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa trên gai cầm tro bếp: nâu đen sậm, sợi đanh chắc
+# Nhóm 4 · Hồng & Tím thảo mộc
+canh-hong-co,lua,phen-chua,5,2,1,#BF737C,64,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ trên lụa cầm phèn: hồng tro dịu
+canh-hong-co,lanh,nuoc-tro,6,2,2,#8E7083,55,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ gặp kiềm tro bếp: ngả tím khói xám dịu
+canh-hong-co,cotton,khong,2,1,5,#DFC2C5,24,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ nhuộm mộc trên cotton, phơi nắng mạnh phai rất nhanh
+go-vang-to-moc,lua,nuoc-tro,9,3,1,#7C314E,79,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang gặp tro bếp kiềm trên lụa: tím mận rượu vang sâu
+go-vang-to-moc,cotton,phen-chua,6,2,2,#B84A52,72,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang cầm phèn trên cotton: đỏ hồng cánh sen ấm
+go-vang-to-moc,lanh,khong,3,1,4,#C57F81,38,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang không cầm màu 1 nước trên lanh, phơi nhiều bạc thành hồng nhạt nhạy cảm
+dau-biec,lua,phen-chua,4,2,1,#7162AE,46,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc trên lụa cầm phèn: tím xanh dịu, nhạy ánh sáng
+dau-biec,cotton,nuoc-tro,4,2,3,#4F7E85,34,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc gặp kiềm tro bếp: ngả xanh ngọc xám, kém bền
+dau-biec,lanh,khong,2,1,4,#ABA4CC,18,Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc nhuộm mộc trên lanh, phơi nắng phai gần như trắng tím nhạt

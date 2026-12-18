@@ -1,0 +1,39 @@
+.admin-login {
+  max-width: 440px;
+  margin: var(--kc-8) auto;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--kc-3);
+  margin-bottom: var(--kc-6);
+}
+
+.admin-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--kc-4);
+  margin-bottom: var(--kc-6);
+}
+
+.stat-card__label {
+  font-size: var(--co-chu-thich);
+  color: var(--muc-nhat);
+  display: block;
+}
+
+.stat-card__value {
+  font-family: var(--font-tieu-de);
+  font-size: 1.85rem;
+  font-weight: 700;
+  color: var(--muc);
+}
+
+.admin-row-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-2);
+}
