@@ -1,14 +1,23 @@
 -- =====================================================================
 -- 04-seed-mau-thu-nghiem.sql · Sắc Thảo Mộc · Dữ liệu huấn luyện (T-106)
 -- FILE SINH TỰ ĐỘNG bởi tools/SinhDuLieuMau (seed 42) – đừng sửa tay, hãy sửa tool rồi chạy lại.
--- tong_hop: 400 dòng · du_lieu_goc: 0 dòng
+-- tong_hop: 400 dòng · du_lieu_goc: 2 dòng
 -- Phải chạy SAU 03-seed-nguyen-lieu.sql (cần nguyen_lieu, loai_soi, chat_cam_mau).
 -- Chạy lại được nhiều lần: chỉ xóa các dòng nguon = tong_hop / du_lieu_goc.
 -- =====================================================================
 
 delete from mau_thu_nghiem where nguon in ('tong_hop', 'du_lieu_goc');
 
--- (chưa có dòng nào cho nguon = du_lieu_goc)
+-- ===== du_lieu_goc (2) =====
+insert into mau_thu_nghiem
+  (nguyen_lieu_id, loai_soi_id, chat_cam_mau_id, gio_ngam, so_lan_nhung, muc_phoi_sang,
+   ma_hex_ket_qua, h, s, l, diem_ben, muc_ben, nguon, trang_thai, ghi_chu)
+select nl.id, v.soi, v.cam, v.gio, v.nhung, v.phoi, v.hex, v.h, v.s, v.l, v.diem, v.muc, v.nguon, 'da_duyet', v.ghi_chu
+from (values
+  ('nghe-vang', 1, 4, 1, 1, 1, '#DFB613', 47.9, 84.3, 47.5, 60, 'vua', 'du_lieu_goc', 'Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa nhuộm nghệ không mordant: CIE L*=75.48 a*=1.73 b*=75.44 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 2-3)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi'),
+  ('nghe-vang', 1, 1, 1, 1, 1, '#C09B1F', 46.2, 72.2, 43.7, 70, 'cao', 'du_lieu_goc', 'Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa tiền mordant phèn chua rồi nhuộm nghệ: CIE L*=65.67 a*=2.25 b*=63.55 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 3-4)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi')
+) as v(slug, soi, cam, gio, nhung, phoi, hex, h, s, l, diem, muc, nguon, ghi_chu)
+join nguyen_lieu nl on nl.slug = v.slug;
 
 -- ===== tong_hop (400) =====
 insert into mau_thu_nghiem

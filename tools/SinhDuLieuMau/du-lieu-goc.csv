@@ -9,3 +9,5 @@
 #   ghi_chu      : BẮT BUỘC ghi nguồn (tên sách/bài báo/nghệ nhân/ngày thử). Dòng bắt đầu bằng # là chú thích.
 # Ví dụ định dạng (xóa dấu # và thay bằng số liệu thật của bạn):
 # nghe-vang,lua,phen-chua,6,2,2,#E0A21E,55,Nguồn: <tên tài liệu, trang>
+nghe-vang,lua,khong,1,1,1,#DFB613,60,Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa nhuộm nghệ không mordant: CIE L*=75.48 a*=1.73 b*=75.44 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 2-3)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi
+nghe-vang,lua,phen-chua,1,1,1,#C09B1F,70,Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa tiền mordant phèn chua rồi nhuộm nghệ: CIE L*=65.67 a*=2.25 b*=63.55 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 3-4)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi
