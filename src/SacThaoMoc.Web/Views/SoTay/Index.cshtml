@@ -1,0 +1,143 @@
+@{
+    ViewData["Title"] = "Sổ tay nhuộm";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/so-tay.css" asp-append-version="true" />
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Lưu trữ cá nhân</span>
+        <h1>Sổ tay nhuộm của bạn</h1>
+        <p>Quản lý những công thức ưng ý đã lưu và đóng góp thêm mẫu thử nghiệm thực tế kèm tỷ lệ nguyên liệu.</p>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <p class="notebook-note">Lưu ý: Sổ tay lưu theo trình duyệt này (cookie ẩn danh <code class="mono">stm_anon</code>), xóa cookie sẽ mất danh sách đã lưu.</p>
+
+        <div class="notebook-toolbar">
+            <div class="chip-group" id="nb-chips" role="group" aria-label="Lọc sổ tay theo nhóm màu">
+                <button type="button" class="chip-loc is-active" data-nhom="">Tất cả</button>
+                <button type="button" class="chip-loc" data-nhom="cham-xanh">
+                    <span class="chip-loc__dot" style="background: var(--cham);"></span>Chàm xanh
+                </button>
+                <button type="button" class="chip-loc" data-nhom="vang-nghe">
+                    <span class="chip-loc__dot" style="background: var(--nghe);"></span>Vàng nghệ
+                </button>
+                <button type="button" class="chip-loc" data-nhom="nau-dat">
+                    <span class="chip-loc__dot" style="background: var(--dat);"></span>Nâu đất
+                </button>
+                <button type="button" class="chip-loc" data-nhom="hong-tim">
+                    <span class="chip-loc__dot" style="background: var(--hong);"></span>Hồng tím
+                </button>
+            </div>
+            <button type="button" class="btn btn--primary" id="btn-open-exp">+ Thêm mẫu thử nghiệm</button>
+        </div>
+
+        <div id="nb-grid" class="notebook-grid"></div>
+
+        @{
+            ViewData["TrangThaiId"] = "nb-tt";
+            ViewData["RongTieuDe"] = "Sổ tay chưa có công thức nào";
+            ViewData["RongMoTa"] = "Hãy thử dự đoán một màu yêu thích và bấm Lưu vào sổ tay để xem lại bất cứ lúc nào.";
+            ViewData["RongLink"] = "/du-doan-len-mau";
+            ViewData["RongNut"] = "Đi đến Dự đoán";
+        }
+        @await Html.PartialAsync("_TrangThai")
+    </div>
+</section>
+
+<!-- Modal Thêm mẫu thử nghiệm -->
+<div class="modal" id="modal-exp" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-exp-title">
+        <div class="modal__header">
+            <h2 id="modal-exp-title" style="margin:0;">Thêm mẫu thử nghiệm</h2>
+            <button type="button" class="btn btn--ghost btn--sm" data-modal-close aria-label="Đóng">✕</button>
+        </div>
+        <form id="form-exp" novalidate style="display:flex; flex-direction:column; gap: var(--kc-3);">
+            <div class="field">
+                <label class="field__label" for="exp-nl">Nguyên liệu</label>
+                <select id="exp-nl" class="field__select" required></select>
+                <span class="field__error" data-err="nguyenLieu"></span>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label class="field__label" for="exp-soi">Loại sợi</label>
+                    <select id="exp-soi" class="field__select">
+                        <option value="lua">Lụa tơ tằm</option>
+                        <option value="lanh">Vải lanh (Linen)</option>
+                        <option value="cotton">Cotton thô</option>
+                        <option value="gai">Sợi gai</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="exp-cm">Chất cầm màu</label>
+                    <select id="exp-cm" class="field__select">
+                        <option value="phen-chua">Phèn chua</option>
+                        <option value="nuoc-tro">Nước tro</option>
+                        <option value="bun-sat">Bùn / Sắt</option>
+                        <option value="khong">Không cầm màu</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label class="field__label" for="exp-ngam">Giờ ngâm (1–24)</label>
+                    <input id="exp-ngam" class="field__input" type="number" min="1" max="24" value="6" />
+                    <span class="field__error" data-err="gioNgam"></span>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="exp-nhung">Số lần nhúng (1–6)</label>
+                    <input id="exp-nhung" class="field__input" type="number" min="1" max="6" value="3" />
+                    <span class="field__error" data-err="soLanNhung"></span>
+                </div>
+            </div>
+
+            <div class="form-grid-2">
+                <div class="field">
+                    <label class="field__label" for="exp-phoi">Mức phơi sáng (1–5)</label>
+                    <input id="exp-phoi" class="field__input" type="number" min="1" max="5" value="2" />
+                    <span class="field__error" data-err="mucPhoiSang"></span>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="exp-diem">Điểm bền ước lượng (0–100)</label>
+                    <input id="exp-diem" class="field__input" type="number" min="0" max="100" value="75" />
+                    <span class="field__error" data-err="diemBen"></span>
+                </div>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="exp-hex">Màu kết quả (HEX)</label>
+                <div class="color-input-row">
+                    <input id="exp-color-picker" type="color" value="#2B4E88" aria-label="Chọn màu kết quả" />
+                    <input id="exp-hex" class="field__input mono" type="text" value="#2B4E88" maxlength="7" placeholder="#2B4E88" />
+                </div>
+                <span class="field__error" data-err="maHexKetQua"></span>
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="exp-ty-le">Tỷ lệ nguyên liệu / vải</label>
+                <input id="exp-ty-le" class="field__input" type="text" maxlength="200" placeholder="Ví dụ: 1 kg lá chàm / 1 kg vải khô" />
+            </div>
+
+            <div class="field">
+                <label class="field__label" for="exp-ghi-chu">Ghi chú thực tế</label>
+                <textarea id="exp-ghi-chu" class="field__textarea" maxlength="1000" placeholder="Thời tiết ngày nhuộm, cảm giác mặt vải…"></textarea>
+            </div>
+
+            <div class="modal__footer">
+                <button type="button" class="btn btn--secondary" data-modal-close>Hủy</button>
+                <button type="submit" class="btn btn--primary" id="btn-submit-exp">Gửi mẫu chờ duyệt</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/so-tay.js" asp-append-version="true"></script>
+}

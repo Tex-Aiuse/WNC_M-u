@@ -1,0 +1,121 @@
+.detail-hero {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--kc-6);
+  align-items: start;
+  padding-block: var(--kc-8);
+}
+
+@media (min-width: 860px) {
+  .detail-hero {
+    grid-template-columns: 1fr 1.2fr;
+    gap: var(--kc-10);
+  }
+}
+
+.detail-breadcrumb {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-2);
+  font-size: var(--co-chu-thich);
+  color: var(--muc-nhat);
+  margin-bottom: var(--kc-3);
+}
+
+.detail-sci {
+  font-style: italic;
+  color: var(--muc-nhat);
+  margin-bottom: var(--kc-4);
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--kc-3);
+  margin-top: var(--kc-5);
+}
+
+.detail-kv {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--kc-3);
+  margin-top: var(--kc-5);
+}
+
+.detail-kv__item {
+  padding: var(--kc-3) var(--kc-4);
+  border-radius: var(--bo-goc-nho);
+  background: var(--nen-noi);
+  border: 1px solid var(--vien);
+}
+
+.detail-kv__label {
+  font-size: var(--co-chu-thich);
+  color: var(--muc-nhat);
+  display: block;
+}
+
+.detail-kv__value {
+  font-weight: 600;
+  color: var(--muc);
+}
+
+.process-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--kc-4);
+}
+
+@media (min-width: 768px) {
+  .process-grid { grid-template-columns: 1.2fr 1fr; }
+}
+
+.matrix-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: var(--kc-3);
+}
+
+.matrix-cell {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-2);
+  padding: var(--kc-3);
+  border-radius: var(--bo-goc);
+  border: 1px solid var(--vien);
+  background: var(--nen-noi);
+  text-align: left;
+  transition: transform var(--t-nhanh) var(--ease-vai), border-color var(--t-nhanh) var(--ease-vai);
+}
+
+.matrix-cell:hover,
+.matrix-cell.is-active {
+  border-color: var(--cham);
+  transform: translateY(-2px);
+}
+
+.matrix-cell__swatch {
+  height: 46px;
+  border-radius: var(--bo-goc-nho);
+  border: 1px solid rgba(43, 42, 38, 0.12);
+}
+
+.origin-card {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--kc-6);
+  align-items: start;
+}
+
+@media (min-width: 768px) {
+  .origin-card { grid-template-columns: 260px 1fr; }
+}
+
+.origin-card__img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--bo-goc);
+  border: 1px solid var(--vien);
+  background: var(--nen-chim);
+}

@@ -1,0 +1,85 @@
+@{
+    ViewData["Title"] = "Nguyên liệu nhuộm";
+}
+@section Styles {
+    <link rel="stylesheet" href="~/css/pages/nguyen-lieu.css" asp-append-version="true" />
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Thư viện thảo mộc</span>
+        <h1>Nguyên liệu nhuộm tự nhiên</h1>
+        <p>Tra cứu cây cỏ nhuộm vải theo nhóm màu, mùa thu hái tại Việt Nam và số lượng công thức thử nghiệm.</p>
+    </div>
+</section>
+
+<section class="filter-bar" aria-label="Bộ lọc nguyên liệu">
+    <div class="container filter-bar__row">
+        <div class="chip-group" id="nhom-mau-chips" role="group" aria-label="Lọc theo nhóm màu">
+            <button type="button" class="chip-loc is-active" data-nhom="">Tất cả</button>
+            <button type="button" class="chip-loc" data-nhom="cham-xanh">
+                <span class="chip-loc__dot" style="background: var(--cham);"></span>Chàm &amp; Xanh trầm
+            </button>
+            <button type="button" class="chip-loc" data-nhom="vang-nghe">
+                <span class="chip-loc__dot" style="background: var(--nghe);"></span>Vàng &amp; Nghệ ấm
+            </button>
+            <button type="button" class="chip-loc" data-nhom="nau-dat">
+                <span class="chip-loc__dot" style="background: var(--dat);"></span>Nâu đất &amp; Gỗ/Vỏ
+            </button>
+            <button type="button" class="chip-loc" data-nhom="hong-tim">
+                <span class="chip-loc__dot" style="background: var(--hong);"></span>Hồng &amp; Tím thảo mộc
+            </button>
+        </div>
+
+        <div class="filter-bar__controls">
+            <div class="field">
+                <label class="sr-only" for="filter-q">Tìm theo tên nguyên liệu</label>
+                <input id="filter-q" class="field__input" type="search" placeholder="Tìm theo tên hoặc tên khoa học…" />
+            </div>
+            <div class="field">
+                <label class="sr-only" for="filter-mua">Lọc theo tháng thu hái</label>
+                <select id="filter-mua" class="field__select">
+                    <option value="">Tất cả tháng thu hái</option>
+                    @for (var m = 1; m <= 12; m++)
+                    {
+                        <option value="@m">Tháng @m</option>
+                    }
+                </select>
+            </div>
+            <div class="field">
+                <label class="sr-only" for="filter-sort">Sắp xếp</label>
+                <select id="filter-sort" class="field__select">
+                    <option value="ten">Sắp xếp: Tên (A–Z)</option>
+                    <option value="benNhat">Sắp xếp: Bền màu nhất</option>
+                    <option value="moiNhat">Sắp xếp: Mới nhất</option>
+                </select>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container">
+        <div class="catalog-meta">
+            <span id="catalog-count">Đang tải danh sách nguyên liệu…</span>
+            <button type="button" class="btn btn--ghost btn--sm an-tam" id="filter-reset">Xóa bộ lọc</button>
+        </div>
+
+        <div id="catalog-grid" class="catalog-grid"></div>
+
+        @{
+            ViewData["TrangThaiId"] = "catalog-tt";
+            ViewData["RongTieuDe"] = "Không tìm thấy nguyên liệu phù hợp";
+            ViewData["RongMoTa"] = "Hãy thử bỏ bớt bộ lọc nhóm màu, tháng thu hái hoặc từ khóa tìm kiếm.";
+            ViewData["RongLink"] = "/nguyen-lieu-nhuom";
+            ViewData["RongNut"] = "Hiện tất cả";
+        }
+        @await Html.PartialAsync("_TrangThai")
+
+        <nav id="catalog-pagination" class="pagination" aria-label="Phân trang nguyên liệu"></nav>
+    </div>
+</section>
+
+@section Scripts {
+    <script type="module" src="~/js/pages/nguyen-lieu.js" asp-append-version="true"></script>
+}
