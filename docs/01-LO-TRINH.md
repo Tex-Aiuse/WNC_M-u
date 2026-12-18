@@ -106,11 +106,11 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-511 | Endpoint `GET /api/nguyen-lieu/{slug}/mau-theo-soi`: gom `mau_thu_nghiem` đã duyệt (nguồn `du_lieu_goc` + `tong_hop`) theo (sợi × chất cầm màu), trả kèm cờ nguồn → hex, tên sắc độ, điểm bền | `NguyenLieuController.cs`, `Core/Services/MauTheoSoiService.cs` | `feat(chi-tiet): thêm endpoint sắc độ thu được theo từng loại sợi` | Trả ma trận sợi × chất cầm màu | M | ☐ |
-| T-512 | Gắn tab Quy trình (tỷ lệ/kg, nhiệt độ, ngâm, nhúng) + chất cầm màu tương thích | `js/pages/chi-tiet.js` | `feat(chi-tiet): hiển thị quy trình chiết xuất và chất cầm màu tương thích` | Dữ liệu khớp DB | M | ☐ |
-| T-513 | Gắn tab Sắc độ theo sợi: ô màu + tên sắc độ từ The Color API | `chi-tiet.js` | `feat(chi-tiet): gọi The Color API hiển thị mã HEX/RGB/HSL và tên sắc độ` | Có dữ liệu dự phòng khi API lỗi | M | ☐ |
-| T-514 | Gắn tab Nguồn gốc: iNaturalist (ảnh, tên khoa học, phân bố) | `chi-tiet.js` | `feat(chi-tiet): gọi iNaturalist API lấy thông tin thực vật nguồn gốc` | Không có kết quả → hiện thông báo thân thiện | S | ☐ |
-| T-515 | 404 khi sai slug, nút "Dự đoán với nguyên liệu này" truyền `?nl=slug` | `ChiTietController.cs`, `chi-tiet.js` | `fix(chi-tiet): xử lý slug không tồn tại và liên kết sang trang dự đoán` | Slug sai → trang 404 đẹp | S | ☐ |
+| T-511 | Endpoint `GET /api/nguyen-lieu/{slug}/mau-theo-soi`: gom `mau_thu_nghiem` đã duyệt (nguồn `du_lieu_goc` + `tong_hop`) theo (sợi × chất cầm màu), trả kèm cờ nguồn → hex, tên sắc độ, điểm bền | `NguyenLieuController.cs`, `Core/Services/MauTheoSoiService.cs` | `feat(chi-tiet): thêm endpoint sắc độ thu được theo từng loại sợi` | Trả ma trận sợi × chất cầm màu | M | ☑ |
+| T-512 | Gắn tab Quy trình (tỷ lệ/kg, nhiệt độ, ngâm, nhúng) + chất cầm màu tương thích | `js/pages/chi-tiet.js` | `feat(chi-tiet): hiển thị quy trình chiết xuất và chất cầm màu tương thích` | Dữ liệu khớp DB | M | ☑ |
+| T-513 | Gắn tab Sắc độ theo sợi: ô màu + tên sắc độ từ The Color API | `chi-tiet.js` | `feat(chi-tiet): gọi The Color API hiển thị mã HEX/RGB/HSL và tên sắc độ` | Có dữ liệu dự phòng khi API lỗi | M | ☑ |
+| T-514 | Gắn tab Nguồn gốc: iNaturalist (ảnh, tên khoa học, phân bố) | `chi-tiet.js` | `feat(chi-tiet): gọi iNaturalist API lấy thông tin thực vật nguồn gốc` | Không có kết quả → hiện thông báo thân thiện | S | ☑ |
+| T-515 | 404 khi sai slug, nút "Dự đoán với nguyên liệu này" truyền `?nl=slug` | `ChiTietController.cs`, `chi-tiet.js` | `fix(chi-tiet): xử lý slug không tồn tại và liên kết sang trang dự đoán` | Slug sai → trang 404 đẹp | S | ☑ |
 
 ### M3 · `feature/du-doan` · UC3 (lõi ML – việc khó nhất, nên giao người vững nhất)
 

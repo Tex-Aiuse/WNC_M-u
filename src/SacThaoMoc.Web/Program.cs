@@ -22,10 +22,12 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ILookupRepository, LookupRepository>();
 builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
+builder.Services.AddScoped<IMauTheoSoiRepository, MauTheoSoiRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
+builder.Services.AddScoped<MauTheoSoiService>();
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {

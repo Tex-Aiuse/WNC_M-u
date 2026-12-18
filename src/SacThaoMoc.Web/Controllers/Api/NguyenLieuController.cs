@@ -8,7 +8,9 @@ namespace SacThaoMoc.Web.Controllers.Api;
 [ApiController]
 [Route("api/nguyen-lieu")]
 [Tags("2. Nguyên liệu")]
-public class NguyenLieuController(NguyenLieuService service) : ControllerBase
+public class NguyenLieuController(
+    NguyenLieuService service,
+    MauTheoSoiService mauTheoSoiService) : ControllerBase
 {
     [HttpGet]
     [ProducesResponseType<PagedResultDto<NguyenLieuItemDto>>(StatusCodes.Status200OK)]
@@ -53,5 +55,19 @@ public class NguyenLieuController(NguyenLieuService service) : ControllerBase
         }
 
         return Ok(item);
+    }
+
+    [HttpGet("{slug}/mau-theo-soi")]
+    [ProducesResponseType<MauTheoSoiResponseDto>(StatusCodes.Status200OK)]
+    [ProducesResponseType(StatusCodes.Status404NotFound)]
+    public async Task<ActionResult<MauTheoSoiResponseDto>> MauTheoSoi(string slug, CancellationToken ct)
+    {
+        var data = await mauTheoSoiService.LayMaTranAsync(slug, ct);
+        if (data is null)
+        {
+            return ApiProblemDetails.NotFound($"Không tìm thấy nguyên liệu '{slug}'.");
+        }
+
+        return Ok(data);
     }
 }

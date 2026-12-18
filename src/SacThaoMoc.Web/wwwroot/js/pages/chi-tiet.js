@@ -1,4 +1,3 @@
-// TODO(M2): gắn dữ liệu thật cho tab Sắc độ theo sợi (T-511..T-515) khi API /mau-theo-soi hoàn thành
 import { apiGet } from '../shared/api.js';
 import { TamVai } from '../shared/cloth.js';
 import { escapeHtml, formatMua, mucBenLabel, nhomMauLabel, tenCamMau, tenSoi } from '../shared/color.js';
@@ -48,6 +47,10 @@ async function taiMaTran() {
     const data = await apiGet(`/api/nguyen-lieu/${encodeURIComponent(slug)}/mau-theo-soi`);
     const rows = data?.maTran || [];
     loadedMatrix = true;
+    if (rows.length === 0) {
+      grid.innerHTML = '<p class="text-small text-muted">Chưa có mẫu thử nghiệm nào cho nguyên liệu này.</p>';
+      return;
+    }
     grid.innerHTML = rows.map(r => `
       <button type="button" class="matrix-cell" data-hex="${escapeHtml(r.maHex)}" data-soi="${escapeHtml(r.loaiSoi)}">
         <span class="matrix-cell__swatch" style="background:${escapeHtml(r.maHex)};"></span>
