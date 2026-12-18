@@ -16,6 +16,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<SoTayCongThuc> SoTayCongThucs => Set<SoTayCongThuc>();
     public DbSet<QuanTriVien> QuanTriViens => Set<QuanTriVien>();
     public DbSet<CacheApiNgoai> CacheApiNgoais => Set<CacheApiNgoai>();
+    public DbSet<ChatNhatKy> ChatNhatKys => Set<ChatNhatKy>();
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -253,6 +254,21 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.NoiDung).HasColumnName("noi_dung").HasColumnType("jsonb").IsRequired();
             e.Property(x => x.HetHan).HasColumnName("het_han");
             e.Property(x => x.LaDuPhong).HasColumnName("la_du_phong").HasDefaultValue(false);
+        });
+
+        modelBuilder.Entity<ChatNhatKy>(e =>
+        {
+            e.ToTable("chat_nhat_ky");
+            e.HasKey(x => x.Id);
+            e.Property(x => x.Id).HasColumnName("id").HasDefaultValueSql("gen_random_uuid()");
+            e.Property(x => x.AnonId).HasColumnName("anon_id");
+            e.Property(x => x.TrangNguon).HasColumnName("trang_nguon");
+            e.Property(x => x.CauHoi).HasColumnName("cau_hoi").IsRequired();
+            e.Property(x => x.TraLoi).HasColumnName("tra_loi");
+            e.Property(x => x.SoTokenVao).HasColumnName("so_token_vao");
+            e.Property(x => x.SoTokenRa).HasColumnName("so_token_ra");
+            e.Property(x => x.BiTuChoi).HasColumnName("bi_tu_choi").HasDefaultValue(false);
+            e.Property(x => x.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
         });
     }
 }

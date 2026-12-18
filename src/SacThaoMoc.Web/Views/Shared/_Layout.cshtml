@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/fx.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/pages/cloth.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/chatbox.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
 <body data-nen="@(ViewData["FxNen"] ?? "")"
@@ -101,6 +102,10 @@
     </footer>
 
     <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+    @if (!IsActive("/quan-tri"))
+    {
+        @await Html.PartialAsync("_Chatbox")
+    }
 
     @Html.Raw("<script type=\"importmap\">")
     {
@@ -113,6 +118,10 @@
     <script src="~/lib/vendor/gsap/gsap.min.js" asp-append-version="true"></script>
     <script src="~/lib/vendor/gsap/ScrollTrigger.min.js" asp-append-version="true"></script>
     <script type="module" src="~/js/shared/fx/index.js" asp-append-version="true"></script>
+    @if (!IsActive("/quan-tri"))
+    {
+        <script type="module" src="~/js/shared/chatbox.js" asp-append-version="true"></script>
+    }
 
     <script>
         (function () {
