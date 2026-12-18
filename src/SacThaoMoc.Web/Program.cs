@@ -26,6 +26,8 @@ builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
+builder.Services.AddScoped<IPredictionService, SacThaoMoc.Web.Controllers.Api.StubPredictionService>();
+builder.Services.AddScoped<SoSanhService>();
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {

@@ -1,8 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using SacThaoMoc.Core.Dtos;
+using SacThaoMoc.Core.Interfaces;
 using SacThaoMoc.Web.Middleware;
 
 namespace SacThaoMoc.Web.Controllers.Api;
+
+// TODO(M3): Thay StubPredictionService bằng PredictionService ML thật (T-524)
+public class StubPredictionService : IPredictionService
+{
+    public Task<DuDoanResponseDto> DuDoanAsync(DuDoanRequestDto request, CancellationToken ct = default)
+        => Task.FromResult(DuDoanStubController.TaoKetQuaGia(request.LoaiSoi, request.MucPhoiSang));
+}
 
 // TODO(M3): Thay stub bằng PredictionService + K-NN + Logistic Softmax thật (T-524)
 [ApiController]

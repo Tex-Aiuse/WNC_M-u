@@ -1,4 +1,3 @@
-// TODO(M4): gắn nhận định chi tiết từ SoSanhService thật (T-532)
 import { apiGet, apiPost } from '../shared/api.js';
 import { TamVai } from '../shared/cloth.js';
 import { escapeHtml, mucBenLabel, tenSoi } from '../shared/color.js';
@@ -20,9 +19,18 @@ const vaiB = TamVai.gan(document.getElementById('cmp-cloth-b'), { maHex: '#3E629
 
 let anhSang = 'ban-ngay';
 let gio = false;
+let activeController = null;
+let debounceTimer = 0;
 
 function docUrl() {
   const sp = new URLSearchParams(window.location.search);
+  const soiFromUrl = sp.get('soi');
+  if (soiFromUrl && [...soiASelect.options].some(o => o.value === soiFromUrl)) {
+    soiASelect.value = soiFromUrl;
+    if (soiBSelect.value === soiFromUrl) {
+      soiBSelect.value = soiFromUrl === 'lanh' ? 'lua' : 'lanh';
+    }
+  }
   if (sp.get('cm')) cmSelect.value = sp.get('cm');
   if (sp.get('ngam')) ngamInput.value = sp.get('ngam');
   if (sp.get('nhung')) nhungInput.value = sp.get('nhung');
@@ -37,6 +45,11 @@ function capNhatNhan() {
   document.getElementById('cmp-val-phoi').textContent = `${phoiInput.value} / 5`;
 }
 
+function lenLichSoSanh() {
+  clearTimeout(debounceTimer);
+  debounceTimer = window.setTimeout(chaySoSanh, 180);
+}
+
 async function chaySoSanh() {
   const soiA = soiASelect.value;
   const soiB = soiBSelect.value;
@@ -48,7 +61,14 @@ async function chaySoSanh() {
 
   const trung = soiA === soiB;
   warnEl.classList.toggle('an-tam', !trung);
-  if (trung) return;
+  if (trung) {
+    document.getElementById('cmp-verdict').textContent = 'Vui lòng chọn hai loại sợi khác nhau để xem nhận định chênh lệch.';
+    return;
+  }
+
+  if (activeController) activeController.abort();
+  activeController = new AbortController();
+  const { signal } = activeController;
 
   try {
     const res = await apiPost('/api/so-sanh', {
@@ -59,7 +79,7 @@ async function chaySoSanh() {
       gioNgam: Number(ngamInput.value),
       soLanNhung: Number(nhungInput.value),
       mucPhoiSang: Number(phoiInput.value),
-    });
+    }, { signal });
 
     vaiA.capNhat({ maHex: res.a.maHex, loaiSoi: soiA, anhSang, gio });
     vaiB.capNhat({ maHex: res.b.maHex, loaiSoi: soiB, anhSang, gio });
@@ -100,6 +120,7 @@ async function chaySoSanh() {
 
     document.getElementById('cmp-verdict').textContent = res.chenhLech.nhanDinh;
   } catch (err) {
+    if (signal.aborted) return;
     showToast(err.message, 'error');
   }
 }
@@ -120,7 +141,7 @@ async function khoiTao() {
 [nlSelect, soiASelect, soiBSelect, cmSelect].forEach(el => el?.addEventListener('change', chaySoSanh));
 [ngamInput, nhungInput, phoiInput].forEach(el => el?.addEventListener('input', () => {
   capNhatNhan();
-  chaySoSanh();
+  lenLichSoSanh();
 }));
 
 lightBtns.forEach(btn => btn.addEventListener('click', () => {
