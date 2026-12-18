@@ -58,14 +58,18 @@
             </div>
 
             <div id="adm-panel-du-lieu" role="tabpanel" class="an-tam">
+                <div class="admin-topbar" style="margin-bottom: var(--kc-4);">
+                    <span class="text-small text-muted" id="adm-nl-count">Danh sách nguyên liệu đang hiển thị</span>
+                    <button type="button" class="btn btn--primary btn--sm" id="adm-add-nl-btn">+ Thêm nguyên liệu</button>
+                </div>
                 <div class="table-wrap">
                     <table class="data-table">
                         <thead>
                             <tr>
                                 <th>Màu &amp; Tên</th>
                                 <th>Nhóm màu</th>
-                                <th>Mức bền</th>
-                                <th>Số công thức</th>
+                                <th>Điểm bền</th>
+                                <th>Bộ phận</th>
                                 <th>Thao tác</th>
                             </tr>
                         </thead>
@@ -97,6 +101,67 @@
         </div>
     </div>
 </section>
+
+<!-- Modal Thêm / Sửa nguyên liệu -->
+<div class="modal" id="modal-adm-nl" aria-hidden="true">
+    <div class="modal__backdrop" data-modal-close></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modal-adm-nl-title">
+        <div class="modal__header">
+            <h2 id="modal-adm-nl-title" style="margin:0;">Thêm nguyên liệu</h2>
+            <button type="button" class="btn btn--ghost btn--sm" data-modal-close aria-label="Đóng">✕</button>
+        </div>
+        <form id="form-adm-nl" novalidate style="display:flex; flex-direction:column; gap: var(--kc-3);">
+            <input type="hidden" id="nl-id" />
+            <div class="field">
+                <label class="field__label" for="nl-slug">Slug (vd: cham-rung)</label>
+                <input id="nl-slug" class="field__input mono" type="text" required />
+                <span class="field__error" data-nl-err="slug"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-ten">Tên nguyên liệu</label>
+                <input id="nl-ten" class="field__input" type="text" required />
+                <span class="field__error" data-nl-err="ten"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-khoa-hoc">Tên khoa học</label>
+                <input id="nl-khoa-hoc" class="field__input" type="text" />
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-nhom">Nhóm màu</label>
+                <select id="nl-nhom" class="field__select">
+                    <option value="cham-xanh">Chàm &amp; Xanh trầm</option>
+                    <option value="vang-nghe">Vàng &amp; Nghệ ấm</option>
+                    <option value="nau-dat">Nâu đất &amp; Gỗ/Vỏ</option>
+                    <option value="hong-tim">Hồng &amp; Tím thảo mộc</option>
+                </select>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-bo-phan">Bộ phận dùng</label>
+                <input id="nl-bo-phan" class="field__input" type="text" value="lá" required />
+                <span class="field__error" data-nl-err="boPhanDung"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-hex">Mã HEX gốc</label>
+                <input id="nl-hex" class="field__input mono" type="text" value="#2F4A6D" maxlength="7" required />
+                <span class="field__error" data-nl-err="maHexGoc"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-diem">Điểm bền cơ sở (0–100)</label>
+                <input id="nl-diem" class="field__input" type="number" min="0" max="100" value="70" required />
+                <span class="field__error" data-nl-err="diemBenCoSo"></span>
+            </div>
+            <div class="field">
+                <label class="field__label" for="nl-tom-tat">Tóm tắt</label>
+                <textarea id="nl-tom-tat" class="field__textarea" required></textarea>
+                <span class="field__error" data-nl-err="tomTat"></span>
+            </div>
+            <div class="modal__footer">
+                <button type="button" class="btn btn--secondary" data-modal-close>Hủy</button>
+                <button type="submit" class="btn btn--primary">Lưu nguyên liệu</button>
+            </div>
+        </form>
+    </div>
+</div>
 
 @section Scripts {
     <script type="module" src="~/js/pages/quan-tri.js" asp-append-version="true"></script>

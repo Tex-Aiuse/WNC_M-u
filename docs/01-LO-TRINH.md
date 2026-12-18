@@ -148,10 +148,10 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-551 | Đăng nhập cookie auth, policy `QuanTri`, khóa tạm sau 5 lần sai, antiforgery | `AdminAuthController.cs`, `Program.cs` | `feat(admin): thêm xác thực và phân quyền khu quản trị` | `/api/admin/*` không đăng nhập → 401 | M | ☐ |
-| T-552 | CRUD nguyên liệu + bảng tra cứu (admin) | `AdminNguyenLieuController.cs`, `js/pages/quan-tri.js` | `feat(admin): quản lý dữ liệu nguyên liệu, sợi và chất cầm màu` | Thêm/sửa/xóa mềm được, validate đủ | L | ☐ |
-| T-553 | Duyệt/từ chối mẫu thử nghiệm người dùng (`cho_duyet` → `da_duyet`/`tu_choi`) | `AdminMauController.cs` | `feat(admin): duyệt mẫu thử nghiệm do người dùng đóng góp` | Chỉ mẫu `da_duyet` vào tập huấn luyện | M | ☐ |
-| T-554 | Trang trạng thái mô hình + nút "Huấn luyện lại" (gọi service của M3, chạy nền) | `AdminMoHinhController.cs`, `quan-tri.js` | `feat(admin): hiển thị trạng thái và huấn luyện lại mô hình` | Hiện phiên bản, số mẫu, độ chính xác, thời điểm | M | ☐ |
+| T-551 | Đăng nhập cookie auth, policy `QuanTri`, khóa tạm sau 5 lần sai, antiforgery | `AdminAuthController.cs`, `Program.cs` | `feat(admin): thêm xác thực và phân quyền khu quản trị` | `/api/admin/*` không đăng nhập → 401 | M | ☑ |
+| T-552 | CRUD nguyên liệu + bảng tra cứu (admin) | `AdminNguyenLieuController.cs`, `js/pages/quan-tri.js` | `feat(admin): quản lý dữ liệu nguyên liệu, sợi và chất cầm màu` | Thêm/sửa/xóa mềm được, validate đủ | L | ☑ |
+| T-553 | Duyệt/từ chối mẫu thử nghiệm người dùng (`cho_duyet` → `da_duyet`/`tu_choi`) | `AdminMauController.cs` | `feat(admin): duyệt mẫu thử nghiệm do người dùng đóng góp` | Chỉ mẫu `da_duyet` vào tập huấn luyện | M | ☑ |
+| T-554 | Trang trạng thái mô hình + nút "Huấn luyện lại" (gọi service của M3, chạy nền) | `AdminMoHinhController.cs`, `quan-tri.js` | `feat(admin): hiển thị trạng thái và huấn luyện lại mô hình` | Hiện phiên bản, số mẫu, độ chính xác, thời điểm | M | ☑ |
 
 ---
 

@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
@@ -22,10 +23,70 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ILookupRepository, LookupRepository>();
 builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
+builder.Services.AddScoped<IAdminRepository, AdminRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
+builder.Services.AddSingleton<AdminRetrainTracker>();
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
+builder.Services.AddScoped<AdminAuthService>();
+builder.Services.AddScoped<AdminDataService>();
+
+builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+    .AddCookie(options =>
+    {
+        options.Cookie.Name = "stm_admin";
+        options.Cookie.HttpOnly = true;
+        options.Cookie.SameSite = SameSiteMode.Lax;
+        options.ExpireTimeSpan = TimeSpan.FromHours(8);
+        options.Events = new CookieAuthenticationEvents
+        {
+            OnRedirectToLogin = ctx =>
+            {
+                if (ctx.Request.Path.StartsWithSegments("/api"))
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                    ctx.Response.ContentType = "application/problem+json";
+                    return ctx.Response.WriteAsJsonAsync(new ProblemDetails
+                    {
+                        Type = "unauthorized",
+                        Title = "Chưa xác thực",
+                        Status = StatusCodes.Status401Unauthorized,
+                        Detail = "Vui lòng đăng nhập quản trị để truy cập tài nguyên này.",
+                    });
+                }
+                ctx.Response.Redirect("/quan-tri");
+                return Task.CompletedTask;
+            },
+            OnRedirectToAccessDenied = ctx =>
+            {
+                if (ctx.Request.Path.StartsWithSegments("/api"))
+                {
+                    ctx.Response.StatusCode = StatusCodes.Status403Forbidden;
+                    ctx.Response.ContentType = "application/problem+json";
+                    return ctx.Response.WriteAsJsonAsync(new ProblemDetails
+                    {
+                        Type = "forbidden",
+                        Title = "Không đủ quyền",
+                        Status = StatusCodes.Status403Forbidden,
+                        Detail = "Tài khoản không có quyền quản trị.",
+                    });
+                }
+                ctx.Response.Redirect("/quan-tri");
+                return Task.CompletedTask;
+            },
+        };
+    });
+
+builder.Services.AddAuthorizationBuilder()
+    .AddPolicy("QuanTri", policy => policy.RequireRole("quan_tri"));
+
+builder.Services.AddAntiforgery(options =>
+{
+    options.HeaderName = "X-CSRF-TOKEN";
+    options.Cookie.Name = "stm_csrf";
+    options.Cookie.SameSite = SameSiteMode.Lax;
+});
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {
@@ -131,6 +192,7 @@ app.UseRouting();
 
 app.UseCors("DevCors");
 app.UseMiddleware<AnonIdMiddleware>();
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
