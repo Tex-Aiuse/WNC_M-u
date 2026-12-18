@@ -79,6 +79,8 @@
         @RenderBody()
     </main>
 
+    @await RenderSectionAsync("Modals", required: false)
+
     <footer class="site-footer">
         <div class="container site-footer__inner">
             <div>
