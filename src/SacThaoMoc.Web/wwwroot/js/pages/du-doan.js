@@ -1,4 +1,3 @@
-// TODO(M3): thay phản hồi stub bằng PredictionService thật (T-525)
 import { apiGet, apiPost } from '../shared/api.js';
 import { TamVai } from '../shared/cloth.js';
 import { escapeHtml, hexToHsl, hexToRgb, mucBenLabel } from '../shared/color.js';
@@ -131,13 +130,18 @@ function renderKetQua(res) {
 }
 
 let debounceTimer = 0;
+let activeController = null;
 function lenLichDuDoan() {
   ghiUrl();
   clearTimeout(debounceTimer);
-  debounceTimer = window.setTimeout(goiDuDoan, 250);
+  debounceTimer = window.setTimeout(goiDuDoan, 180);
 }
 
 async function goiDuDoan() {
+  if (activeController) activeController.abort();
+  activeController = new AbortController();
+  const { signal } = activeController;
+
   resultCard.classList.add('mo-tam');
   try {
     const res = await apiPost('/api/du-doan', {
@@ -147,12 +151,13 @@ async function goiDuDoan() {
       gioNgam: state.gioNgam,
       soLanNhung: state.soLanNhung,
       mucPhoiSang: state.mucPhoiSang,
-    });
+    }, { signal });
     renderKetQua(res);
   } catch (err) {
+    if (signal.aborted) return;
     showToast(err.message, 'error');
   } finally {
-    resultCard.classList.remove('mo-tam');
+    if (!signal.aborted) resultCard.classList.remove('mo-tam');
   }
 }
 

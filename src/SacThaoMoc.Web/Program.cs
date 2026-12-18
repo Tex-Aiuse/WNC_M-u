@@ -22,10 +22,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ILookupRepository, LookupRepository>();
 builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
+builder.Services.AddScoped<IMoHinhMlRepository, MoHinhMlRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
+builder.Services.AddSingleton<MlModelHolder>();
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
+builder.Services.AddScoped<MlTrainingService>();
+builder.Services.AddScoped<PredictionService>();
+builder.Services.AddScoped<IPredictionService>(sp => sp.GetRequiredService<PredictionService>());
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {

@@ -118,12 +118,12 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-521 | Trích đặc trưng + chuẩn hóa (z-score), lưu tham số vào `mo_hinh_ml.tham_so` | `Core/Ml/FeatureBuilder.cs`, `Scaler.cs` | `feat(du-doan): trích đặc trưng và chuẩn hóa dữ liệu huấn luyện` | Test: cùng đầu vào → cùng vector | M | ☐ |
-| T-522 | K-NN hồi quy dự đoán H,S,L (k=5, trọng số 1/d, H dạng sin/cos) | `Core/Ml/KnnColorModel.cs` | `feat(du-doan): huấn luyện K-NN dự đoán sắc độ màu lên vải` | MAE ΔE trên tập test ≤ 12 | L | ☐ |
-| T-523 | Hồi quy logistic softmax + gradient descent cho mức bền (cao/vừa/nhạy cảm) | `Core/Ml/LogisticFastnessModel.cs` | `feat(du-doan): thêm hồi quy logistic dự đoán mức độ bền màu` | Accuracy test ≥ 75%, có ma trận nhầm lẫn | L | ☐ |
-| T-524 | `PredictionService` + `POST /api/du-doan` (lưu `ket_qua_du_doan`, trả `anhHuong` = đóng góp từng yếu tố) | `Core/Services/PredictionService.cs`, `DuDoanController.cs` | `feat(du-doan): thêm endpoint dự đoán và lưu kết quả` | Thay thế hoàn toàn stub, đúng DTO | M | ☐ |
-| T-525 | Gắn trang: debounce gọi API, vẽ tấm vải, biểu đồ yếu tố ảnh hưởng, chế độ Đơn giản/Chi tiết, nút "Lưu vào sổ tay" | `js/pages/du-doan.js` | `feat(du-doan): hiển thị kết quả dự đoán lên tấm vải và yếu tố ảnh hưởng` | Đổi tham số → màu đổi < 300ms | L | ☐ |
-| T-526 | Test ML + script đánh giá (train/test 80/20), xuất số liệu cho báo cáo | `tests/MlTests.cs`, `tools/DanhGiaMoHinh/*` | `test(du-doan): thêm kiểm thử độ chính xác mô hình` | In ra MAE, accuracy, confusion matrix | M | ☐ |
+| T-521 | Trích đặc trưng + chuẩn hóa (z-score), lưu tham số vào `mo_hinh_ml.tham_so` | `Core/Ml/FeatureBuilder.cs`, `Scaler.cs` | `feat(du-doan): trích đặc trưng và chuẩn hóa dữ liệu huấn luyện` | Test: cùng đầu vào → cùng vector | M | ☑ |
+| T-522 | K-NN hồi quy dự đoán H,S,L (k=5, trọng số 1/d, H dạng sin/cos) | `Core/Ml/KnnColorModel.cs` | `feat(du-doan): huấn luyện K-NN dự đoán sắc độ màu lên vải` | MAE ΔE trên tập test ≤ 12 | L | ☑ |
+| T-523 | Hồi quy logistic softmax + gradient descent cho mức bền (cao/vừa/nhạy cảm) | `Core/Ml/LogisticFastnessModel.cs` | `feat(du-doan): thêm hồi quy logistic dự đoán mức độ bền màu` | Accuracy test ≥ 75%, có ma trận nhầm lẫn | L | ☑ |
+| T-524 | `PredictionService` + `POST /api/du-doan` (lưu `ket_qua_du_doan`, trả `anhHuong` = đóng góp từng yếu tố) | `Core/Services/PredictionService.cs`, `DuDoanController.cs` | `feat(du-doan): thêm endpoint dự đoán và lưu kết quả` | Thay thế hoàn toàn stub, đúng DTO | M | ☑ |
+| T-525 | Gắn trang: debounce gọi API, vẽ tấm vải, biểu đồ yếu tố ảnh hưởng, chế độ Đơn giản/Chi tiết, nút "Lưu vào sổ tay" | `js/pages/du-doan.js` | `feat(du-doan): hiển thị kết quả dự đoán lên tấm vải và yếu tố ảnh hưởng` | Đổi tham số → màu đổi < 300ms | L | ☑ |
+| T-526 | Test ML + script đánh giá (train/test 80/20), xuất số liệu cho báo cáo | `tests/MlTests.cs`, `tools/DanhGiaMoHinh/*` | `test(du-doan): thêm kiểm thử độ chính xác mô hình` | In ra MAE, accuracy, confusion matrix | M | ☑ |
 
 ### M4 · `feature/so-sanh` · UC4
 
