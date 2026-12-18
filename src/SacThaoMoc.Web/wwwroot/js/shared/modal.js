@@ -2,6 +2,9 @@ const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), selec
 
 export function taoModal(modalEl) {
   if (!modalEl) return null;
+  if (modalEl.parentElement !== document.body) {
+    document.body.appendChild(modalEl);
+  }
   let lastTrigger = null;
 
   const getFocusables = () => [...modalEl.querySelectorAll(FOCUSABLE)]

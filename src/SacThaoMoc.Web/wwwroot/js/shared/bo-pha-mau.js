@@ -3,6 +3,7 @@ import { escapeHtml } from './color.js';
 
 export function taoBoPhaMau(container, { nguyenLieus = [], onChange = () => {} } = {}) {
   if (!container) return null;
+  container.classList.add('mix-box');
 
   const state = {
     cheDo: 'don', // don | tron | chong_lop

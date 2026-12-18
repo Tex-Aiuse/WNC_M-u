@@ -815,7 +815,7 @@ input[type="range"] {
 .mix-box {
   display: flex;
   flex-direction: column;
-  gap: var(--kc-3);
+  gap: var(--kc-4);
 }
 
 .mix-head {
@@ -823,7 +823,7 @@ input[type="range"] {
   flex-wrap: wrap;
   justify-content: space-between;
   align-items: center;
-  gap: var(--kc-2);
+  gap: var(--kc-3);
 }
 
 .mix-palette-bar {
@@ -842,17 +842,21 @@ input[type="range"] {
 .mix-list {
   display: flex;
   flex-direction: column;
-  gap: var(--kc-2);
+  gap: var(--kc-3);
 }
 
 .mix-row {
-  padding: var(--kc-2) var(--kc-3);
+  padding: var(--kc-3);
   border-radius: var(--bo-goc-nho);
   border: 1px solid var(--vien);
-  background: rgba(255, 252, 246, 0.65);
+  background: rgba(255, 252, 246, 0.72);
   display: flex;
   flex-direction: column;
   gap: var(--kc-2);
+}
+
+.mix-box [data-mix-add] {
+  align-self: flex-start;
 }
 
 .mix-row__top {
