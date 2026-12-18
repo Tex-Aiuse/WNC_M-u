@@ -73,7 +73,7 @@ function renderCard(nl) {
   const muc = nl.mucBen || 'vua';
   const width = muc === 'cao' ? 84 : muc === 'vua' ? 60 : 34;
   return `
-    <a class="the-nguyen-lieu" href="/chi-tiet/${encodeURIComponent(nl.slug)}">
+    <a class="the-nguyen-lieu" data-fx="tilt spotlight reveal" href="/chi-tiet/${encodeURIComponent(nl.slug)}">
       <div class="the-nguyen-lieu__top">
         <span class="giot-mau" style="background: ${escapeHtml(nl.maHexGoc)};" aria-hidden="true"></span>
         <div>
@@ -149,6 +149,8 @@ async function taiDanhSach(pushHistory = false) {
     grid.innerHTML = items.map(renderCard).join('');
     renderPagination(data.trang, data.kichThuoc, tongSo);
     datTrangThai('ok');
+    window.FX?.datNen(state.nhomMau || '');
+    window.FX?.quet(grid);
   } catch (err) {
     if (signal.aborted) return;
     countEl.textContent = 'Không tải được dữ liệu';

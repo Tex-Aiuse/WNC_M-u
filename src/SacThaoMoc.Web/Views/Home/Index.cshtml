@@ -9,32 +9,32 @@
     <div class="container hero__grid">
         <div>
             <span class="eyebrow">Nhuộm thực vật thủ công &amp; ML</span>
-            <h1>Màu của cây cỏ, bền đến đâu trên vải?</h1>
-            <p class="hero__lead">
+            <h1><span data-fx="reveal">Màu của cây cỏ, bền đến đâu trên vải?</span></h1>
+            <p class="hero__lead" data-fx="reveal">
                 Chọn nguyên liệu tự nhiên như chàm, nghệ, củ nâu, vỏ lựu hay gỗ vang — thử nghiệm trên từng loại sợi và chất cầm màu để xem trước sắc độ lẫn độ bền màu ngay trên tấm vải tương tác.
             </p>
             <div class="hero__actions">
-                <a class="btn btn--primary" href="/nguyen-lieu-nhuom">Khám phá nguyên liệu</a>
-                <a class="btn btn--secondary" href="/du-doan-len-mau">Dự đoán màu</a>
+                <a class="btn btn--primary fx-shadow-contact" data-fx="magnetic ripple" data-fx-mau="#2F4A6D" href="/nguyen-lieu-nhuom">Khám phá nguyên liệu</a>
+                <a class="btn btn--secondary" data-fx="ripple" href="/du-doan-len-mau">Dự đoán màu</a>
             </div>
             <div class="hero__swatches" role="group" aria-label="Xem nhanh 4 nhóm màu nhuộm">
-                <button type="button" class="hero-swatch-btn is-active" data-hex="#284664" data-soi="lua" data-ten="Chàm &amp; Xanh trầm">
+                <button type="button" class="hero-swatch-btn is-active" data-fx="ripple" data-fx-mau="#284664" data-hex="#284664" data-soi="lua" data-nhom="cham-xanh" data-ten="Chàm &amp; Xanh trầm">
                     <span class="hero-swatch-btn__dot" style="background: var(--cham);"></span>Chàm xanh
                 </button>
-                <button type="button" class="hero-swatch-btn" data-hex="#CF8E26" data-soi="lua" data-ten="Vàng &amp; Nghệ ấm">
+                <button type="button" class="hero-swatch-btn" data-fx="ripple" data-fx-mau="#CF8E26" data-hex="#CF8E26" data-soi="lua" data-nhom="vang-nghe" data-ten="Vàng &amp; Nghệ ấm">
                     <span class="hero-swatch-btn__dot" style="background: var(--nghe);"></span>Vàng nghệ
                 </button>
-                <button type="button" class="hero-swatch-btn" data-hex="#7A472B" data-soi="lanh" data-ten="Nâu đất &amp; Gỗ/Vỏ">
+                <button type="button" class="hero-swatch-btn" data-fx="ripple" data-fx-mau="#7A472B" data-hex="#7A472B" data-soi="lanh" data-nhom="nau-dat" data-ten="Nâu đất &amp; Gỗ/Vỏ">
                     <span class="hero-swatch-btn__dot" style="background: var(--dat);"></span>Nâu đất
                 </button>
-                <button type="button" class="hero-swatch-btn" data-hex="#9E3E4B" data-soi="lua" data-ten="Hồng &amp; Tím thảo mộc">
+                <button type="button" class="hero-swatch-btn" data-fx="ripple" data-fx-mau="#9E3E4B" data-hex="#9E3E4B" data-soi="lua" data-nhom="hong-tim" data-ten="Hồng &amp; Tím thảo mộc">
                     <span class="hero-swatch-btn__dot" style="background: var(--hong);"></span>Hồng tím
                 </button>
             </div>
         </div>
 
-        <div>
-            <div class="vai-canvas" id="hero-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải minh họa màu nhuộm thực vật tự nhiên">
+        <div class="fx-glow-wrap">
+            <div class="vai-canvas fx-glow-orb fx-shadow-layered" id="hero-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải minh họa màu nhuộm thực vật tự nhiên">
                 <div class="vai-canvas__fallback" style="--vai-mau: #284664;"></div>
                 <span class="vai-canvas__badge">Lụa tơ tằm · #284664</span>
             </div>
@@ -49,19 +49,19 @@
 <section class="section">
     <div class="container">
         <div class="value-grid">
-            <article class="card">
+            <article class="card fx-shadow-layered" data-fx="tilt spotlight reveal">
                 <div class="value-card__num" aria-hidden="true">01</div>
                 <h3>Tra cứu nguyên liệu</h3>
                 <p class="text-muted text-small">Lọc 12+ nguyên liệu thực vật Việt Nam theo 4 nhóm màu, mùa thu hái và cách chiết xuất truyền thống.</p>
                 <a class="text-small" href="/nguyen-lieu-nhuom">Mở danh mục →</a>
             </article>
-            <article class="card">
+            <article class="card fx-shadow-layered" data-fx="tilt spotlight reveal">
                 <div class="value-card__num" aria-hidden="true">02</div>
                 <h3>Dự đoán sắc độ &amp; độ bền</h3>
                 <p class="text-muted text-small">Kết hợp loại sợi, chất cầm màu, giờ ngâm, số lần nhúng và mức phơi nắng để ước lượng màu lên vải và tỉ lệ giữ màu.</p>
                 <a class="text-small" href="/du-doan-len-mau">Thử dự đoán →</a>
             </article>
-            <article class="card">
+            <article class="card fx-shadow-layered" data-fx="tilt spotlight reveal">
                 <div class="value-card__num" aria-hidden="true">03</div>
                 <h3>Lưu công thức</h3>
                 <p class="text-muted text-small">Lưu lại công thức ưng ý vào sổ tay riêng trên trình duyệt và đóng góp mẫu thử nghiệm thực tế cho cộng đồng.</p>
@@ -70,6 +70,18 @@
         </div>
     </div>
 </section>
+
+<div class="fx-marquee" data-fx="marquee" aria-label="Dải tên các nguyên liệu nhuộm thực vật">
+    <div class="fx-marquee__track">
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#284664;"></span>Lá Chàm Bản Địa <em>(Strobilanthes cusia)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#CF8E26;"></span>Củ Nghệ Vàng <em>(Curcuma longa)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#7A472B;"></span>Củ Nâu Rừng <em>(Dioscorea cirrhosa)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#B68934;"></span>Vỏ Lựu Khô <em>(Punica granatum)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#9E3E4B;"></span>Gỗ Vang Tô Mộc <em>(Biancaea sappan)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#8E7347;"></span>Lá Bàng Chín Rụng <em>(Terminalia catappa)</em></span>
+        <span class="fx-marquee__item"><span class="fx-marquee__dot" style="background:#6B5CA5;"></span>Hoa Đậu Biếc <em>(Clitoria ternatea)</em></span>
+    </div>
+</div>
 
 <section class="section">
     <div class="container">

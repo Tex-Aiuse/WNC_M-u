@@ -1,0 +1,36 @@
+@{
+    ViewData["Title"] = "FX Demo (2.0)";
+    ViewData["FxNen"] = "cham-xanh";
+}
+
+<section class="page-header">
+    <div class="container">
+        <span class="eyebrow">Phiên bản 2.0 · Chỉ Development</span>
+        <h1 data-fx="reveal">Thư viện Layer &amp; Hiệu ứng Sắc Thảo Mộc</h1>
+        <p data-fx="reveal">Kiểm tra nhanh mesh gradient theo nhóm màu, grain, bóng lá, kính mờ, tilt, magnetic, spotlight và ripple giọt thuốc nhuộm.</p>
+        <div class="chip-group" style="margin-top: var(--kc-4);">
+            <button type="button" class="chip-loc is-active" data-fx="ripple" data-fx-mau="#2F4A6D" onclick="window.FX?.datNen('cham-xanh')">Nền Chàm xanh</button>
+            <button type="button" class="chip-loc" data-fx="ripple" data-fx-mau="#D9A441" onclick="window.FX?.datNen('vang-nghe')">Nền Vàng nghệ</button>
+            <button type="button" class="chip-loc" data-fx="ripple" data-fx-mau="#8B5E3C" onclick="window.FX?.datNen('nau-dat')">Nền Nâu đất</button>
+            <button type="button" class="chip-loc" data-fx="ripple" data-fx-mau="#B76E79" onclick="window.FX?.datNen('hong-tim')">Nền Hồng tím</button>
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="container" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--kc-6);">
+        <article class="card fx-glass" data-fx="tilt spotlight reveal">
+            <h3>Thẻ kính mờ + Tilt + Spotlight</h3>
+            <p class="text-small text-muted">Di chuột để thấy viền spotlight ấm và góc nghiêng 3D nhẹ.</p>
+            <button type="button" class="btn btn--primary" data-fx="magnetic ripple" data-fx-mau="#2F4A6D">Nút Magnetic + Ripple</button>
+        </article>
+        <article class="card fx-shadow-layered" data-fx="tilt spotlight reveal">
+            <h3>Bóng nhiều lớp + Glow Orb</h3>
+            <div class="fx-glow-wrap" style="margin-top:var(--kc-3);">
+                <div class="fx-glow-orb" style="--glow-color: rgba(217, 164, 65, 0.42); background: var(--nghe); color: var(--trang); padding: var(--kc-4); border-radius: var(--bo-goc);">
+                    Ô màu có quầng sáng mềm
+                </div>
+            </div>
+        </article>
+    </div>
+</section>

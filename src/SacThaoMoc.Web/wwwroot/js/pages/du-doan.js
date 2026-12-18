@@ -90,7 +90,11 @@ function renderKetQua(res) {
     phai: state.phai,
   });
 
-  document.getElementById('readout-box').style.background = displayHex;
+  const box = document.getElementById('readout-box');
+  box.style.background = displayHex;
+  const clothEl = document.getElementById('predict-cloth');
+  if (clothEl) clothEl.style.setProperty('--glow-color', `${displayHex}58`);
+  document.documentElement.style.setProperty('--bong-colored', `0 14px 32px -10px ${displayHex}66`);
   document.getElementById('readout-name').textContent = res.tenSacDo;
   document.getElementById('readout-codes').textContent =
     `${displayHex} · RGB(${rgb.r}, ${rgb.g}, ${rgb.b}) · HSL(${hsl.h}°, ${hsl.s}%, ${hsl.l}%)`;

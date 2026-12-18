@@ -15,12 +15,17 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="~/css/tokens.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/tokens-v2.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/components.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/fx.css" asp-append-version="true" />
     <link rel="stylesheet" href="~/css/pages/cloth.css" asp-append-version="true" />
     @await RenderSectionAsync("Styles", required: false)
 </head>
-<body>
+<body data-nen="@(ViewData["FxNen"] ?? "")"
+      data-fx-admin="@(IsActive("/quan-tri") ? "true" : "false")"
+      data-fx-topo="@(IsActive("/so-tay-nhuom") ? "true" : "false")"
+      data-fx-particles="@(IsActive("/") || currentPath == "/fx-demo" ? "true" : "false")">
     <a class="skip-link" href="#main-content">Chuyển đến nội dung chính</a>
 
     <header class="site-header">
@@ -85,11 +90,19 @@
                 <a href="/so-sanh">So sánh</a>
                 <a href="/so-tay-nhuom">Sổ tay</a>
                 <a href="/quan-tri">Quản trị</a>
+                @if (!IsActive("/quan-tri"))
+                {
+                    <button type="button" class="btn btn--ghost btn--sm" id="fx-mode-toggle" aria-pressed="true">Hiệu ứng: Đầy đủ</button>
+                }
             </div>
         </div>
     </footer>
 
     <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+    <script src="~/lib/vendor/gsap/gsap.min.js" asp-append-version="true"></script>
+    <script src="~/lib/vendor/gsap/ScrollTrigger.min.js" asp-append-version="true"></script>
+    <script type="module" src="~/js/shared/fx/index.js" asp-append-version="true"></script>
 
     <script>
         (function () {

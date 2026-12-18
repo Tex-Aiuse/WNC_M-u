@@ -8,7 +8,7 @@
 <section class="page-header">
     <div class="container">
         <span class="eyebrow">Phòng thử màu</span>
-        <h1>Dự đoán sắc độ &amp; độ bền màu</h1>
+        <h1 data-fx="reveal">Dự đoán sắc độ &amp; độ bền màu</h1>
         <p>Điều chỉnh nguyên liệu, loại sợi, chất cầm màu và quy trình nhuộm để xem ngay kết quả trên tấm vải tương tác.</p>
     </div>
 </section>
@@ -17,8 +17,10 @@
     <div class="container predict-layout">
         <!-- Cột trái: Tấm vải -->
         <div class="predict-stage">
-            <div class="vai-canvas" id="predict-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải hiển thị màu dự đoán">
-                <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
+            <div class="fx-glow-wrap">
+                <div class="vai-canvas fx-glow-orb fx-shadow-layered" id="predict-cloth" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải hiển thị màu dự đoán">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
+                </div>
             </div>
 
             <div class="vai-controls" role="group" aria-label="Điều khiển hiển thị tấm vải">
@@ -29,8 +31,8 @@
                 <button type="button" class="toggle-pill" id="toggle-fade" aria-pressed="false">Xem sau khi phai</button>
             </div>
 
-            <div class="color-readout" id="color-readout">
-                <div class="color-readout__box" id="readout-box" style="background: #2A4F8A;"></div>
+            <div class="color-readout fx-glass" id="color-readout">
+                <div class="color-readout__box fx-shadow-colored" id="readout-box" style="background: #2A4F8A;"></div>
                 <div>
                     <p class="color-readout__name" id="readout-name">Xanh chàm sâu</p>
                     <div class="color-readout__codes" id="readout-codes">#2A4F8A · RGB(42, 79, 138) · HSL(217°, 53%, 35%)</div>
@@ -41,7 +43,7 @@
 
         <!-- Cột phải: Bảng điều khiển & Kết quả -->
         <div>
-            <div class="card control-stack">
+            <div class="card fx-glass control-stack">
                 <div class="field">
                     <label class="field__label" for="ctrl-nl">Nguyên liệu nhuộm</label>
                     <select id="ctrl-nl" class="field__select"></select>
@@ -155,8 +157,8 @@
                 <p class="text-small text-muted" id="res-care" style="margin: 0;"></p>
 
                 <div class="result-actions">
-                    <button type="button" class="btn btn--primary" id="btn-save-notebook">Lưu vào sổ tay</button>
-                    <a class="btn btn--secondary" id="btn-compare-link" href="/so-sanh">So sánh với sợi khác</a>
+                    <button type="button" class="btn btn--primary fx-shadow-contact" data-fx="magnetic ripple" id="btn-save-notebook">Lưu vào sổ tay</button>
+                    <a class="btn btn--secondary" data-fx="ripple" id="btn-compare-link" href="/so-sanh">So sánh với sợi khác</a>
                 </div>
             </div>
         </div>
