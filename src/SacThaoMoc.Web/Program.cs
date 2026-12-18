@@ -25,14 +25,19 @@ builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
 builder.Services.AddScoped<IMauTheoSoiRepository, MauTheoSoiRepository>();
 builder.Services.AddScoped<ISoTayRepository, SoTayRepository>();
 builder.Services.AddScoped<IMauThuNghiemRepository, MauThuNghiemRepository>();
+builder.Services.AddScoped<IMoHinhMlRepository, MoHinhMlRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
+builder.Services.AddSingleton<MlModelHolder>();
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
 builder.Services.AddScoped<MauTheoSoiService>();
 builder.Services.AddScoped<SoTayService>();
 builder.Services.AddScoped<MauThuNghiemService>();
 builder.Services.AddSingleton(_ => new WriteRateLimitStore(maxRequests: 10, window: TimeSpan.FromMinutes(1)));
+builder.Services.AddScoped<MlTrainingService>();
+builder.Services.AddScoped<PredictionService>();
+builder.Services.AddScoped<IPredictionService>(sp => sp.GetRequiredService<PredictionService>());
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {

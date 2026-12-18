@@ -1,5 +1,6 @@
 using Microsoft.AspNetCore.Mvc;
 using SacThaoMoc.Core.Dtos;
+using SacThaoMoc.Core.Interfaces;
 using SacThaoMoc.Web.Middleware;
 
 namespace SacThaoMoc.Web.Controllers.Api;
@@ -8,14 +9,14 @@ namespace SacThaoMoc.Web.Controllers.Api;
 [ApiController]
 [Route("api/so-sanh")]
 [Tags("5. So sánh [Stub]")]
-public class SoSanhStubController : ControllerBase
+public class SoSanhStubController(IPredictionService predictionService) : ControllerBase
 {
     private static readonly HashSet<string> SoiHopLe = ["lua", "lanh", "cotton", "gai"];
 
     [HttpPost]
     [ProducesResponseType<SoSanhResponseDto>(StatusCodes.Status200OK)]
     [ProducesResponseType(StatusCodes.Status422UnprocessableEntity)]
-    public ActionResult<SoSanhResponseDto> SoSanh([FromBody] SoSanhRequestDto req)
+    public async Task<ActionResult<SoSanhResponseDto>> SoSanh([FromBody] SoSanhRequestDto req, CancellationToken ct)
     {
         var errors = new Dictionary<string, string[]>();
         if (!SoiHopLe.Contains(req.SoiA))
@@ -26,8 +27,26 @@ public class SoSanhStubController : ControllerBase
             errors["soiB"] = ["Hai loại sợi so sánh phải khác nhau"];
         if (errors.Count > 0) return ApiProblemDetails.Validation(errors);
 
-        var a = DuDoanStubController.TaoKetQuaGia(req.SoiA, req.MucPhoiSang);
-        var b = DuDoanStubController.TaoKetQuaGia(req.SoiB, req.MucPhoiSang);
+        var a = await predictionService.DuDoanAsync(new DuDoanRequestDto
+        {
+            NguyenLieu = req.NguyenLieu,
+            LoaiSoi = req.SoiA,
+            ChatCamMau = req.ChatCamMau,
+            GioNgam = req.GioNgam,
+            SoLanNhung = req.SoLanNhung,
+            MucPhoiSang = req.MucPhoiSang,
+        }, ct);
+
+        var b = await predictionService.DuDoanAsync(new DuDoanRequestDto
+        {
+            NguyenLieu = req.NguyenLieu,
+            LoaiSoi = req.SoiB,
+            ChatCamMau = req.ChatCamMau,
+            GioNgam = req.GioNgam,
+            SoLanNhung = req.SoLanNhung,
+            MucPhoiSang = req.MucPhoiSang,
+        }, ct);
+
         var chenhBen = Math.Abs(a.DiemBen - b.DiemBen);
         var chenhPhai = Math.Abs(a.TiLeGiuMauPhanTram - b.TiLeGiuMauPhanTram);
 
