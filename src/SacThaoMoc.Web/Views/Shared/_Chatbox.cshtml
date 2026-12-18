@@ -1,0 +1,30 @@
+<div class="chatbox-root" id="chatbox-root">
+    <button type="button" class="chatbox-fab fx-shadow-colored" id="chatbox-fab" aria-expanded="false" aria-controls="chatbox-panel" title="Trợ lý Sắc Thảo Mộc">
+        <span aria-hidden="true">✦</span>
+        <span class="chatbox-fab__label">Hỏi trợ lý</span>
+    </button>
+
+    <section class="chatbox-panel fx-glass" id="chatbox-panel" role="dialog" aria-label="Trợ lý Sắc Thảo Mộc" aria-hidden="true">
+        <header class="chatbox-head">
+            <div>
+                <h2 class="chatbox-title">Trợ lý Sắc Thảo Mộc</h2>
+                <p class="chatbox-sub">Hỏi về nguyên liệu, sợi, cầm màu &amp; cách dùng</p>
+            </div>
+            <div class="chatbox-head__actions">
+                <button type="button" class="btn btn--ghost btn--sm" id="chatbox-clear" title="Xóa hội thoại">Xóa</button>
+                <button type="button" class="btn btn--ghost btn--sm" id="chatbox-close" aria-label="Đóng chat">✕</button>
+            </div>
+        </header>
+
+        <div class="chatbox-chips" id="chatbox-chips" aria-label="Câu hỏi gợi ý"></div>
+
+        <div class="chatbox-messages" id="chatbox-messages" aria-live="polite" aria-atomic="false"></div>
+
+        <form class="chatbox-form" id="chatbox-form">
+            <input type="text" id="chatbox-input" class="field__input" maxlength="500" placeholder="Hỏi về màu nhuộm, sợi, cầm màu…" autocomplete="off" />
+            <button type="submit" class="btn btn--primary btn--sm" id="chatbox-send">Gửi</button>
+        </form>
+
+        <p class="chatbox-privacy">Không nhập thông tin cá nhân. Kết quả dự đoán chỉ mang tính tham khảo.</p>
+    </section>
+</div>

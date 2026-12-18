@@ -111,6 +111,7 @@ function capNhatNhanSlider() {
 
 function renderKetQua(res) {
   state.lastResult = res;
+  window.ChatboxSacThaoMoc?.datDuDoanId(res.id);
   const displayHex = state.phai ? res.maHexPhaiMau : res.maHex;
   const rgb = hexToRgb(displayHex);
   const hsl = hexToHsl(displayHex);
@@ -277,6 +278,14 @@ modeBtns.forEach(btn => btn.addEventListener('click', () => {
   modeBtns.forEach(b => b.classList.toggle('is-active', b === btn));
   document.getElementById('detail-extra')?.classList.toggle('an-tam', btn.dataset.mode !== 'detail');
 }));
+
+document.getElementById('btn-ask-result')?.addEventListener('click', () => {
+  const r = state.lastResult;
+  const q = r
+    ? `Giải thích kết quả dự đoán ${r.tenSacDo} (${r.maHex}), điểm bền ${r.diemBen}/100 trên ${state.loaiSoi}?`
+    : 'Giải thích kết quả dự đoán hiện tại giúp mình';
+  window.ChatboxSacThaoMoc?.hoi(q);
+});
 
 document.getElementById('btn-save-notebook')?.addEventListener('click', (e) => {
   const titleInput = document.getElementById('save-title');
