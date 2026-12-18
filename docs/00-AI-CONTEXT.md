@@ -97,3 +97,7 @@ cách kiểm tra, commit gợi ý (1 dòng, tiếng Việt). Không refactor ngo
 | UC6 | Thêm mẫu thử nghiệm mới kèm tỷ lệ, ghi chú | `/so-tay-nhuom` (modal) | `mau_thu_nghiem` | `POST /api/mau-thu-nghiem` | `feature/so-tay` |
 | UC7 | Lọc công thức theo nhóm màu | `/nguyen-lieu-nhuom`, `/so-tay-nhuom` | `nhom_mau` | `GET /api/nguyen-lieu?nhomMau=`, `GET /api/so-tay?nhomMau=` | `feature/nguyen-lieu` |
 | Admin | Đăng nhập, quản lý dữ liệu, huấn luyện lại mô hình | `/quan-tri` | `quan_tri_vien`, `mo_hinh_ml` | `/api/admin/*` | `feature/admin` |
+
+## Phiên bản 2.0
+Nhánh làm việc: `develop-2.0` (`main` = 1.0, đóng băng). DB: Supabase project `sacthaomoc-v2`, migration thêm ở `db/v2/`.
+Đặc tả: `docs/06-V2-LO-TRINH.md`. Mọi task 2.0 mã `V-xxx` / `A/B/C/D-xx`.
