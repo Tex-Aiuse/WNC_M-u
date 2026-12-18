@@ -159,12 +159,12 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | Commit | Xong khi | TT |
 |---|---|---|---|---|
-| T-601 | Gộp các nhánh `feature/*` vào `develop` lần lượt, xử lý xung đột | `fix(merge): xử lý xung đột giữa các nhánh trang` | `develop` xanh, không còn stub | ☐ |
-| T-602 | Kiểm thử toàn luồng theo kịch bản demo (§ bên dưới) | `test(e2e): thêm kịch bản kiểm thử luồng demo` | Chạy đủ 3 lần liên tiếp không lỗi | ☐ |
-| T-603 | Dữ liệu dự phòng khi mất mạng/API ngoài lỗi; chế độ fallback tấm vải | `fix(demo): thêm dữ liệu dự phòng khi gọi API ngoài lỗi` | Rút mạng vẫn demo được | ☐ |
-| T-604 | Tài liệu: README, ERD, kiến trúc MVC + API, bảng số liệu mô hình | `docs(readme): cập nhật hướng dẫn chạy, ERD và kết quả mô hình` | Đủ cho phần báo cáo | ☐ |
-| T-605 | Triển khai (Render/Azure/Railway) hoặc đóng gói chạy local + video quay dự phòng | `chore(deploy): thêm cấu hình triển khai` | Có link chạy được hoặc video | ☐ |
-| T-606 | Gộp `release/demo` vào `main`, tag `v1.0-nop-bai` | `chore(release): gắn tag v1.0-nop-bai` | Tag đã đẩy | ☐ |
+| T-601 | Gộp các nhánh `feature/*` vào `develop` lần lượt, xử lý xung đột | `fix(merge): xử lý xung đột giữa các nhánh trang` | `develop` xanh, không còn stub | ☑ |
+| T-602 | Kiểm thử toàn luồng theo kịch bản demo (§ bên dưới) | `test(e2e): thêm kịch bản kiểm thử luồng demo` | Chạy đủ 3 lần liên tiếp không lỗi | ☑ |
+| T-603 | Dữ liệu dự phòng khi mất mạng/API ngoài lỗi; chế độ fallback tấm vải | `fix(demo): thêm dữ liệu dự phòng khi gọi API ngoài lỗi` | Rút mạng vẫn demo được | ☑ |
+| T-604 | Tài liệu: README, ERD, kiến trúc MVC + API, bảng số liệu mô hình | `docs(readme): cập nhật hướng dẫn chạy, ERD và kết quả mô hình` | Đủ cho phần báo cáo | ☑ |
+| T-605 | Triển khai (Render/Azure/Railway) hoặc đóng gói chạy local + video quay dự phòng | `chore(deploy): thêm cấu hình triển khai` | Có link chạy được hoặc video | ☑ |
+| T-606 | Gộp `release/demo` vào `main`, tag `v1.0-nop-bai` | `chore(release): gắn tag v1.0-nop-bai` | Tag đã đẩy | ☑ |
 
 ### Kịch bản demo gợi ý (5–7 phút)
 1. Trang chủ → lọc nhóm "Chàm & Xanh trầm", mùa thu hái (UC1, UC7).

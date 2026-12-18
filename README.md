@@ -43,9 +43,27 @@ Mở trình duyệt:
 - Trang web: `https://localhost:<port>/` (7 trang: `/`, `/nguyen-lieu-nhuom`, `/chi-tiet/{slug}`, `/du-doan-len-mau`, `/so-sanh`, `/so-tay-nhuom`, `/quan-tri`)
 - Swagger API: `https://localhost:<port>/swagger`
 
-### 4. Sinh lại dữ liệu huấn luyện (tùy chọn)
+### 4. Sinh lại dữ liệu huấn luyện & đánh giá mô hình (tùy chọn)
 ```powershell
 dotnet run --project tools/SinhDuLieuMau
+dotnet run --project tools/DanhGiaMoHinh
+```
+
+## Kết quả đánh giá mô hình ML (`tools/DanhGiaMoHinh`)
+
+Tổng dữ liệu huấn luyện: **437 mẫu** (`400 tong_hop` + `37 du_lieu_goc`).
+
+| Phép đo | MAE ΔE (màu) | Accuracy (mức bền) | Ghi chú |
+|---|---:|---:|---|
+| Chia 80/20 phân tầng (`Train=350, Test=87, k=3`) | **11.74** | **90.80%** | Đạt mục tiêu (`ΔE ≤ 12`, `Acc ≥ 75%`), Recall 3 lớp: 88.2% / 93.8% / 90.5% |
+| Baseline (trung bình + lớp phổ biến) | 36.91 | 39.08% | Mô hình vượt trội rõ rệt |
+| Train `tong_hop` (400) → Test riêng `du_lieu_goc` (37) | 15.57 | 83.78% | Kiểm chứng khả năng tổng quát hóa trên mẫu gốc |
+| Hold-out nguyên liệu `cham-la-nho` | 15.46 | 87.50% | Dự đoán nguyên liệu chưa từng thấy |
+
+## Triển khai Docker (tùy chọn)
+```powershell
+docker build -t sacthaomoc .
+docker run -p 8080:8080 -e ConnectionStrings__DefaultConnection="..." -e AdminSeed__Email="..." -e AdminSeed__MatKhau="..." sacthaomoc
 ```
 
 ## Quy trình nhánh & commit (cho thành viên GĐ5)

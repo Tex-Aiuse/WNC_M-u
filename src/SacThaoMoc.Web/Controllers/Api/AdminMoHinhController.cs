@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using SacThaoMoc.Core.Dtos;
-using SacThaoMoc.Core.Entities;
 using SacThaoMoc.Core.Interfaces;
 using SacThaoMoc.Core.Services;
 
@@ -51,28 +50,13 @@ public class AdminMoHinhController(
             try
             {
                 using var scope = scopeFactory.CreateScope();
-                var repo = scope.ServiceProvider.GetRequiredService<IAdminRepository>();
-                var soMau = await repo.DemMauDaDuyetAsync();
-                var soPhienBan = await repo.DemSoPhienBanMoHinhAsync();
-                var active = await repo.LayMoHinhDangDungAsync();
+                var trainer = scope.ServiceProvider.GetRequiredService<MlTrainingService>();
+                var kq = await trainer.HuanLuyenLaiAsync(nguongAccuracy: 0.70);
 
-                var phienBan = $"v{soPhienBan + 1}";
-                var entity = new MoHinhMl
-                {
-                    Id = Guid.NewGuid(),
-                    PhienBan = phienBan,
-                    ThuatToan = "knn-hoi-quy + logistic-softmax",
-                    SoMau = soMau,
-                    MaeMau = active?.MaeMau ?? 11.74m,
-                    DoChinhXac = active?.DoChinhXac ?? 0.9080m,
-                    MaTranNhamLan = active?.MaTranNhamLan,
-                    ThamSo = active?.ThamSo ?? "{}",
-                    DangDung = true,
-                    HuanLuyenLuc = DateTimeOffset.UtcNow,
-                };
-
-                await repo.LuuMoHinhAsync(entity, datDangDung: true);
-                retrainTracker.Complete($"Đã huấn luyện xong phiên bản {phienBan} trên {soMau} mẫu.");
+                var msg = kq.DaKichHoat
+                    ? $"Đã huấn luyện và kích hoạt {kq.Entity.PhienBan} (MAE={kq.DanhGia.MaeMau:F2}, Acc={kq.DanhGia.DoChinhXac:P1})."
+                    : $"Đã lưu {kq.Entity.PhienBan} nhưng chưa đạt ngưỡng 70% ({kq.DanhGia.DoChinhXac:P1}); giữ nguyên bản cũ.";
+                retrainTracker.Complete(msg);
             }
             catch (Exception ex)
             {
