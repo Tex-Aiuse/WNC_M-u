@@ -8,8 +8,11 @@ public class SoTayCreateDto
     [StringLength(120, ErrorMessage = "Tiêu đề tối đa 120 ký tự")]
     public string TieuDe { get; set; } = string.Empty;
 
-    [Required(ErrorMessage = "Vui lòng chọn nguyên liệu")]
-    public string NguyenLieu { get; set; } = string.Empty;
+    public string? NguyenLieu { get; set; }
+
+    public string CheDo { get; set; } = "don";
+
+    public List<ThanhPhanInputDto>? ThanhPhan { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn loại sợi")]
     public string LoaiSoi { get; set; } = string.Empty;
@@ -50,12 +53,17 @@ public record SoTayItemDto(
     string? TenSacDo,
     string MucBen,
     string? GhiChuCaNhan,
-    DateTimeOffset TaoLuc);
+    DateTimeOffset TaoLuc,
+    string CheDo = "don",
+    IReadOnlyList<ThanhPhanOutputDto>? ThanhPhan = null);
 
 public class MauThuNghiemCreateDto
 {
-    [Required(ErrorMessage = "Vui lòng chọn nguyên liệu")]
-    public string NguyenLieu { get; set; } = string.Empty;
+    public string? NguyenLieu { get; set; }
+
+    public string CheDo { get; set; } = "don";
+
+    public List<ThanhPhanInputDto>? ThanhPhan { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn loại sợi")]
     public string LoaiSoi { get; set; } = string.Empty;
@@ -101,4 +109,6 @@ public record MauThuNghiemResponseDto(
     string Nguon,
     string TrangThai,
     string? GhiChu,
-    DateTimeOffset TaoLuc);
+    DateTimeOffset TaoLuc,
+    string CheDo = "don",
+    IReadOnlyList<ThanhPhanOutputDto>? ThanhPhan = null);

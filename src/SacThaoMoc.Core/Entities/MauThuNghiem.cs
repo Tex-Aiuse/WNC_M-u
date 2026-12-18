@@ -18,6 +18,7 @@ public class MauThuNghiem
     public string MucBen { get; set; } = string.Empty;
     public string Nguon { get; set; } = string.Empty;
     public string TrangThai { get; set; } = "da_duyet";
+    public string CheDo { get; set; } = "don";
     public Guid? AnonId { get; set; }
     public string? GhiChu { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
@@ -25,4 +26,5 @@ public class MauThuNghiem
     public NguyenLieu? NguyenLieu { get; set; }
     public LoaiSoi? LoaiSoi { get; set; }
     public ChatCamMau? ChatCamMau { get; set; }
+    public ICollection<MauThuNghiemThanhPhan> ThanhPhans { get; set; } = new List<MauThuNghiemThanhPhan>();
 }

@@ -1,0 +1,18 @@
+# du-lieu-goc-pha.csv · >= 15 mẫu thật/ước lượng phối trộn & nhuộm chồng lớp (Luồng C4)
+# che_do,thanh_phan(slug:ti_le:so_lan_nhung|...),soi,cam_mau,gio_ngam,so_lan_nhung,muc_phoi,hex,diem_ben,ghi_chu
+chong_lop,nghe-vang:100:2|cham-tu-nhien:100:3,lua,phen-chua,6,3,2,#3A6B35,76,Kỹ thuật chồng lớp truyền thống: nghệ phủ nền vàng + chàm phủ xanh -> xanh lá mạ bền vừa-cao
+chong_lop,nghe-vang:100:2|cham-tu-nhien:100:4,lanh,nuoc-tro,8,4,2,#2E5A31,80,Nghệ + chàm đậm trên lanh: xanh rêu lục trầm
+chong_lop,nghe-vang:100:3|cham-la-nho:100:2,cotton,phen-chua,6,2,3,#5C8233,66,Nghệ 3 nước + chàm lá nhỏ 2 nước trên cotton: xanh lá mạ tươi
+chong_lop,cham-tu-nhien:100:3|nghe-vang:100:2,lua,phen-chua,6,2,2,#3E6F46,74,Chàm trước nghệ sau trên lụa: xanh ngọc lục hơi ngả lam
+chong_lop,vo-luu-kho:100:2|cham-tu-nhien:100:3,lanh,phen-chua,8,3,2,#2F5B48,84,Vỏ lựu giàu tanin + chàm trên lanh: xanh thông bền cao
+chong_lop,go-vang-to-moc:100:3|cham-tu-nhien:100:2,lua,phen-chua,8,2,2,#482C54,78,Gỗ vang đỏ + chàm xanh trên lụa: tím mận sẫm cổ điển
+chong_lop,cu-nau:100:2|cham-tu-nhien:100:3,gai,bun-sat,10,3,2,#292E32,90,Củ nâu + chàm + bùn sắt trên gai: đen ánh lam truyền thống rất bền
+chong_lop,cuc-van-tho:100:2|cham-la-nho:100:2,cotton,phen-chua,6,2,3,#4F7942,68,Hoa cúc vạn thọ + chàm lá nhỏ trên cotton: xanh lá dịu
+tron,nghe-vang:70|vo-luu-kho:30,lua,phen-chua,6,2,2,#C48E2B,72,Trộn nghệ 70% + vỏ lựu 30%: vàng mật ong ấm, vỏ lựu giúp tăng độ bền so với nghệ thuần
+tron,cu-nau:60|la-bang-gia:40,lanh,bun-sat,10,3,2,#5A4A36,88,Trộn củ nâu 60% + lá bàng 40% hãm sắt: nâu rêu trầm rất bền
+tron,go-vang-to-moc:70|canh-hong-co:30,lua,phen-chua,6,2,2,#AA4C58,69,Trộn gỗ vang 70% + cánh hồng cổ 30%: đỏ hồng cánh sen dịu
+tron,cham-tu-nhien:60|cay-lam:40,cotton,nuoc-tro,6,3,2,#2C5573,82,Trộn chàm bản địa 60% + cây lam 40%: xanh chàm ánh ngọc
+tron,vo-luu-kho:50|cuc-van-tho:50,lanh,phen-chua,6,2,2,#C79437,76,Trộn vỏ lựu 50% + cúc vạn thọ 50%: vàng cúc ấm bền
+tron,mac-nua:50|cu-nau:50,gai,bun-sat,10,3,1,#382D26,92,Trộn mặc nưa 50% + củ nâu 50% hãm sắt trên gai: nâu đen sậm
+tron,go-vang-to-moc:50|dau-biec:50,lua,phen-chua,5,2,2,#7B4874,56,Trộn gỗ vang 50% + đậu biếc 50%: tím hoa cà dịu
+tron,nghe-vang:50|cu-nau:50,cotton,phen-chua,6,2,3,#9C692B,71,Trộn nghệ 50% + củ nâu 50%: nâu cam đất ấm

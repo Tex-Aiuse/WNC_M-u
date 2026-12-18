@@ -2,10 +2,32 @@ using System.ComponentModel.DataAnnotations;
 
 namespace SacThaoMoc.Core.Dtos;
 
+public class ThanhPhanInputDto
+{
+    [Required(ErrorMessage = "Vui lòng chọn nguyên liệu thành phần")]
+    public string NguyenLieu { get; set; } = string.Empty;
+
+    [Range(10, 100, ErrorMessage = "Tỉ lệ mỗi thành phần phải từ 10 đến 100")]
+    public int TiLe { get; set; } = 100;
+
+    [Range(1, 6, ErrorMessage = "Số lần nhúng mỗi lớp phải từ 1 đến 6")]
+    public int? SoLanNhung { get; set; }
+}
+
+public record ThanhPhanOutputDto(
+    string NguyenLieu,
+    string Ten,
+    string MaHexGoc,
+    int TiLe,
+    int? SoLanNhung);
+
 public class DuDoanRequestDto
 {
-    [Required(ErrorMessage = "Vui lòng chọn nguyên liệu")]
-    public string NguyenLieu { get; set; } = string.Empty;
+    public string? NguyenLieu { get; set; }
+
+    public string CheDo { get; set; } = "don";
+
+    public List<ThanhPhanInputDto>? ThanhPhan { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn loại sợi")]
     public string LoaiSoi { get; set; } = string.Empty;
@@ -50,12 +72,18 @@ public record DuDoanResponseDto(
     int TiLeGiuMauPhanTram,
     string LoiKhuyenChamSoc,
     IReadOnlyList<AnhHuongItemDto> AnhHuong,
-    VatLySoiDto VatLySoi);
+    VatLySoiDto VatLySoi,
+    string CheDo = "don",
+    IReadOnlyList<ThanhPhanOutputDto>? ThanhPhan = null,
+    string? CachPha = null);
 
 public class SoSanhRequestDto
 {
-    [Required(ErrorMessage = "Vui lòng chọn nguyên liệu")]
-    public string NguyenLieu { get; set; } = string.Empty;
+    public string? NguyenLieu { get; set; }
+
+    public string CheDo { get; set; } = "don";
+
+    public List<ThanhPhanInputDto>? ThanhPhan { get; set; }
 
     [Required(ErrorMessage = "Vui lòng chọn loại sợi A")]
     public string SoiA { get; set; } = string.Empty;

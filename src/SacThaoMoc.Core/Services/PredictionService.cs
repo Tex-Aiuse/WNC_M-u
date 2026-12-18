@@ -39,14 +39,12 @@ public class PredictionService(
         bool luuLichSu = true,
         CancellationToken ct = default)
     {
-        var errors = new Dictionary<string, string[]>();
+        var (cheDo, thanhPhans, errors) = await PhoiNguyenLieuValidator.GiaiVaKiemTraAsync(
+            req.CheDo, req.NguyenLieu, req.ThanhPhan, req.SoLanNhung, nguyenLieuRepository, ct);
 
         if (req.GioNgam is < 1 or > 24) errors["gioNgam"] = ["Giờ ngâm phải từ 1 đến 24"];
         if (req.SoLanNhung is < 1 or > 6) errors["soLanNhung"] = ["Số lần nhúng phải từ 1 đến 6"];
         if (req.MucPhoiSang is < 1 or > 5) errors["mucPhoiSang"] = ["Mức phơi sáng phải từ 1 đến 5"];
-
-        var nl = await nguyenLieuRepository.LayTheoSlugAsync(req.NguyenLieu ?? string.Empty, ct);
-        if (nl is null) errors["nguyenLieu"] = ["Nguyên liệu không tồn tại"];
 
         var sois = await lookupRepository.LayDanhSachLoaiSoiAsync(ct);
         var soi = sois.FirstOrDefault(x => string.Equals(x.Ma, req.LoaiSoi?.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -60,10 +58,14 @@ public class PredictionService(
             return new PredictionOutcome(null, errors);
 
         var (moHinhId, artifact) = await trainingService.BaoDamMoHinhSanSangAsync(ct);
+        int nhungChung = cheDo == "chong_lop"
+            ? (int)Math.Round(thanhPhans.Average(x => x.SoLanNhung))
+            : req.SoLanNhung;
 
-        var rawX = FeatureBuilder.TrichDacTrung(
-            nl!, soi!, cam!,
-            req.GioNgam, req.SoLanNhung, req.MucPhoiSang);
+        double[] rawX = artifact.Scaler.Mean.Length == FeatureBuilder.SoChieuV2
+            ? FeatureBuilder.TrichDacTrungV2(thanhPhans, cheDo, soi!, cam!, req.GioNgam, nhungChung, req.MucPhoiSang)
+            : FeatureBuilder.TrichDacTrung(thanhPhans[0].NguyenLieu, soi!, cam!, req.GioNgam, nhungChung, req.MucPhoiSang);
+
         var z = artifact.Scaler.Transform(rawX);
 
         var (h, s, l) = artifact.Knn.Predict(z);
@@ -78,7 +80,11 @@ public class PredictionService(
 
         var anhHuong = TinhAnhHuong(
             artifact, z, hexDuDoan, diemBen,
-            soi, cam!, req.GioNgam, req.SoLanNhung, req.MucPhoiSang);
+            soi, cam!, req.GioNgam, nhungChung, req.MucPhoiSang, cheDo);
+
+        var tpOutputs = PhoiNguyenLieuValidator.TaoOutput(thanhPhans, cheDo);
+        var cachPha = PhoiNguyenLieuValidator.TaoCachPha(thanhPhans, cheDo);
+        var nlChinh = thanhPhans.OrderByDescending(x => x.TiLe).First().NguyenLieu;
 
         var ketQuaId = Guid.NewGuid();
         if (luuLichSu)
@@ -87,11 +93,11 @@ public class PredictionService(
             {
                 Id = ketQuaId,
                 AnonId = anonId is { } id && id != Guid.Empty ? id : null,
-                NguyenLieuId = nl!.Id,
+                NguyenLieuId = nlChinh.Id,
                 LoaiSoiId = soi.Id,
                 ChatCamMauId = cam!.Id,
                 GioNgam = (short)req.GioNgam,
-                SoLanNhung = (short)req.SoLanNhung,
+                SoLanNhung = (short)nhungChung,
                 MucPhoiSang = (short)req.MucPhoiSang,
                 MoHinhId = moHinhId,
                 HexDuDoan = hexDuDoan,
@@ -101,6 +107,8 @@ public class PredictionService(
                 MucBen = mucBen,
                 XacSuatBen = JsonSerializer.Serialize(xacSuatBen, JsonOptions),
                 AnhHuong = JsonSerializer.Serialize(anhHuong, JsonOptions),
+                CheDo = cheDo,
+                ThanhPhan = JsonSerializer.Serialize(tpOutputs, JsonOptions),
                 CreatedAt = DateTimeOffset.UtcNow,
             };
 
@@ -120,7 +128,10 @@ public class PredictionService(
             TiLeGiuMauPhanTram: tiLeGiu,
             LoiKhuyenChamSoc: loiKhuyen,
             AnhHuong: anhHuong,
-            VatLySoi: vatLySoi);
+            VatLySoi: vatLySoi,
+            CheDo: cheDo,
+            ThanhPhan: tpOutputs,
+            CachPha: cachPha);
 
         return new PredictionOutcome(dto, errors);
     }
@@ -134,9 +145,10 @@ public class PredictionService(
         ChatCamMau cam,
         int gioNgam,
         int soLanNhung,
-        int mucPhoiSang)
+        int mucPhoiSang,
+        string cheDo = "don")
     {
-        var nhoms = new (string Ten, int[] Indices, string GiaiThich)[]
+        var nhomsList = new List<(string Ten, int[] Indices, string GiaiThich)>
         {
             (
                 "Chất cầm màu",
@@ -162,13 +174,28 @@ public class PredictionService(
             ),
         };
 
+        if (cheDo != "don" && zGoc.Length >= FeatureBuilder.SoChieuV2)
+        {
+            nhomsList.Add((
+                "Phối nguyên liệu",
+                FeatureBuilder.NhomPhoiNguyenLieu,
+                cheDo == "chong_lop"
+                    ? "Thứ tự chồng lớp và số lần nhúng từng lớp quyết định sắc độ giao thoa."
+                    : "Tỉ lệ pha trộn trong bể và độ chênh sắc giữa các nguyên liệu."
+            ));
+        }
+
+        var nhoms = nhomsList.ToArray();
         var rawDeltas = new double[nhoms.Length];
         double sumDelta = 0;
 
         for (int g = 0; g < nhoms.Length; g++)
         {
             var zMasked = (double[])zGoc.Clone();
-            foreach (int idx in nhoms[g].Indices) zMasked[idx] = 0.0;
+            foreach (int idx in nhoms[g].Indices)
+            {
+                if (idx < zMasked.Length) zMasked[idx] = 0.0;
+            }
 
             var (hM, sM, lM) = artifact.Knn.Predict(zMasked);
             string hexMasked = ColorMath.HslSangHex(hM, sM, lM);
@@ -176,7 +203,7 @@ public class PredictionService(
             var (_, diemMasked, _) = artifact.Logistic.Predict(zMasked);
             double deltaBen = Math.Abs(diemGoc - diemMasked);
 
-            double delta = deltaE + deltaBen * 1.2 + 0.5; // +0.5 tránh chia 0 khi tất cả đặc trưng gần trung bình
+            double delta = deltaE + deltaBen * 1.2 + 0.5;
             rawDeltas[g] = delta;
             sumDelta += delta;
         }
@@ -191,7 +218,6 @@ public class PredictionService(
             if (rawDeltas[g] > rawDeltas[maxIdx]) maxIdx = g;
         }
 
-        // Bù/trừ phần làm tròn vào nhóm ảnh hưởng lớn nhất để tổng luôn = 100
         percents[maxIdx] += 100 - sumPct;
 
         var result = new List<AnhHuongItemDto>(nhoms.Length);

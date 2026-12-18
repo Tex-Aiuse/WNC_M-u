@@ -65,6 +65,8 @@ public class AdminRepository(AppDbContext db) : IAdminRepository
             .Include(x => x.NguyenLieu)
             .Include(x => x.LoaiSoi)
             .Include(x => x.ChatCamMau)
+            .Include(x => x.ThanhPhans)
+                .ThenInclude(tp => tp.NguyenLieu)
             .Where(x => x.TrangThai == trangThai)
             .OrderByDescending(x => x.CreatedAt)
             .ToListAsync(ct);

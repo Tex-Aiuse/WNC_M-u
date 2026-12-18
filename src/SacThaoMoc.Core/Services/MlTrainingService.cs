@@ -138,6 +138,20 @@ public class MlTrainingService(IMoHinhMlRepository repository, MlModelHolder hol
         return new KetQuaHuanLuyen(entity, fullArtifact, danhGia, datChuan);
     }
 
+    public static List<ThanhPhanDaGiai> LayThanhPhanMau(MauThuNghiem m)
+    {
+        if (m.CheDo != "don" && m.ThanhPhans is { Count: > 0 })
+        {
+            return m.ThanhPhans
+                .Where(tp => tp.NguyenLieu is not null)
+                .OrderBy(tp => tp.ThuTu)
+                .Select(tp => new ThanhPhanDaGiai(tp.NguyenLieu!, tp.TiLe, tp.SoLanNhung ?? m.SoLanNhung))
+                .ToList();
+        }
+
+        return [new ThanhPhanDaGiai(m.NguyenLieu!, 100, m.SoLanNhung)];
+    }
+
     public static MoHinhArtifact HuanLuyenArtifact(
         string phienBan,
         IReadOnlyList<MauThuNghiem> samples,
@@ -150,8 +164,9 @@ public class MlTrainingService(IMoHinhMlRepository repository, MlModelHolder hol
         for (int i = 0; i < samples.Count; i++)
         {
             var m = samples[i];
-            vectors[i] = FeatureBuilder.TrichDacTrung(
-                m.NguyenLieu!, m.LoaiSoi!, m.ChatCamMau!,
+            var tps = LayThanhPhanMau(m);
+            vectors[i] = FeatureBuilder.TrichDacTrungV2(
+                tps, m.CheDo, m.LoaiSoi!, m.ChatCamMau!,
                 m.GioNgam, m.SoLanNhung, m.MucPhoiSang);
             yColor[i] = ((double)m.H, (double)m.S, (double)m.L);
             yFastness[i] = LogisticFastnessModel.ClassToIndex(m.MucBen);
@@ -203,8 +218,9 @@ public class MlTrainingService(IMoHinhMlRepository repository, MlModelHolder hol
 
         foreach (var m in testSet)
         {
-            var x = FeatureBuilder.TrichDacTrung(
-                m.NguyenLieu!, m.LoaiSoi!, m.ChatCamMau!,
+            var tps = LayThanhPhanMau(m);
+            var x = FeatureBuilder.TrichDacTrungV2(
+                tps, m.CheDo, m.LoaiSoi!, m.ChatCamMau!,
                 m.GioNgam, m.SoLanNhung, m.MucPhoiSang);
             var z = model.Scaler.Transform(x);
 
