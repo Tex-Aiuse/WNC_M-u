@@ -30,12 +30,12 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-101 | Tạo project Supabase, lấy connection string (pooler), bật SSL | _(ngoài repo)_ | _(không commit)_ | Kết nối được bằng `psql`/DBeaver | S | ☐ |
-| T-102 | Chạy `01-schema.sql`: 10 bảng, khóa ngoại, CHECK, chỉ mục | `db/01-schema.sql` | `feat(db): tạo 10 bảng, khóa ngoại và chỉ mục` | Chạy lại từ đầu không lỗi; có ERD khớp bảng | M | ◐ |
+| T-101 | Tạo project Supabase, lấy connection string (pooler), bật SSL | _(ngoài repo)_ | _(không commit)_ | Kết nối được bằng `psql`/DBeaver | S | ☑ |
+| T-102 | Chạy `01-schema.sql`: 10 bảng, khóa ngoại, CHECK, chỉ mục | `db/01-schema.sql` | `feat(db): tạo 10 bảng, khóa ngoại và chỉ mục` | Chạy lại từ đầu không lỗi; có ERD khớp bảng | M | ☑ |
 | T-103 | Bật RLS cho mọi bảng (không policy), ghi chú: backend dùng role `postgres` | `db/01-schema.sql` | `feat(db): bật RLS chặn truy cập trực tiếp bằng anon key` | Gọi REST Supabase bằng anon key không đọc được dữ liệu | S | ◐ |
-| T-104 | Seed bảng tra cứu: `nhom_mau` (4), `loai_soi` (4), `chat_cam_mau` (4) | `db/02-seed-lookup.sql` | `feat(db): thêm dữ liệu nhóm màu, loại sợi, chất cầm màu` | Số dòng đúng, hệ số lấy từ `botanicalDyes.ts` của prototype | S | ◐ |
-| T-105 | Seed 12–15 nguyên liệu (mở rộng từ prototype): đủ 4 nhóm màu, mỗi nhóm ≥ 3, có `ten_khoa_hoc`, `thang_thu_hai`, `inaturalist_taxon_id` | `db/03-seed-nguyen-lieu.sql` | `feat(db): thêm dữ liệu mẫu 12–15 nguyên liệu nhuộm` | Mỗi nguyên liệu có đủ trường bắt buộc | M | ◐ |
-| T-106 | Viết `tools/SinhDuLieuMau` sinh ~400 dòng `mau_thu_nghiem` (xem `05-ML-SPEC.md` §2) + nhập tay ≥ 30 mẫu thực từ tài liệu | `tools/SinhDuLieuMau/*`, `db/04-seed-mau-thu-nghiem.sql` | `feat(db): thêm dữ liệu huấn luyện mẫu thử nghiệm` | ≥ 400 dòng; 3 mức bền đều ≥ 15% | L | ◐ |
+| T-104 | Seed bảng tra cứu: `nhom_mau` (4), `loai_soi` (4), `chat_cam_mau` (4) | `db/02-seed-lookup.sql` | `feat(db): thêm dữ liệu nhóm màu, loại sợi, chất cầm màu` | Số dòng đúng, hệ số lấy từ `botanicalDyes.ts` của prototype | S | ☑ |
+| T-105 | Seed 12–15 nguyên liệu (mở rộng từ prototype): đủ 4 nhóm màu, mỗi nhóm ≥ 3, có `ten_khoa_hoc`, `thang_thu_hai`, `inaturalist_taxon_id` | `db/03-seed-nguyen-lieu.sql` | `feat(db): thêm dữ liệu mẫu 12–15 nguyên liệu nhuộm` | Mỗi nguyên liệu có đủ trường bắt buộc | M | ☑ |
+| T-106 | Viết `tools/SinhDuLieuMau` sinh ~400 dòng `mau_thu_nghiem` (xem `05-ML-SPEC.md` §2) + nhập tay ≥ 30 mẫu thực từ tài liệu | `tools/SinhDuLieuMau/*`, `db/04-seed-mau-thu-nghiem.sql` | `feat(db): thêm dữ liệu huấn luyện mẫu thử nghiệm` | ≥ 400 dòng; 3 mức bền đều ≥ 15% | L | ☑ |
 | T-107 | Vẽ ERD (dbdiagram.io hoặc Mermaid), lưu ảnh vào `docs/` | `docs/erd.png` hoặc trong `02-DATABASE.md` | `docs(db): thêm sơ đồ ERD` | ERD khớp schema | S | ☐ |
 
 ---
