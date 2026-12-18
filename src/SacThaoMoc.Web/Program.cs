@@ -38,6 +38,7 @@ builder.Services.AddSingleton(_ => new WriteRateLimitStore(maxRequests: 10, wind
 builder.Services.AddScoped<MlTrainingService>();
 builder.Services.AddScoped<PredictionService>();
 builder.Services.AddScoped<IPredictionService>(sp => sp.GetRequiredService<PredictionService>());
+builder.Services.AddScoped<SoSanhService>();
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {

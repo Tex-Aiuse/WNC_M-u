@@ -129,10 +129,10 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-531 | `POST /api/so-sanh`: gọi `PredictionService` hai lần (sợi A, sợi B), tính chênh lệch ΔE, độ bền, độ phai | `SoSanhController.cs`, `Core/Services/SoSanhService.cs` | `feat(so-sanh): so sánh kết quả màu của một nguyên liệu trên hai loại sợi` | Trả cả hai kết quả + `chenhLech` | M | ☐ |
-| T-532 | Gắn trang: chọn nguyên liệu + 2 sợi (mặc định lụa vs lanh), 2 tấm vải đồng bộ ánh sáng | `js/pages/so-sanh.js` | `feat(so-sanh): hiển thị hai tấm vải và bảng chênh lệch` | Chọn trùng 2 sợi → cảnh báo | M | ☐ |
-| T-533 | Nhận định bằng lời (vì sao lụa lên màu sâu hơn lanh…) từ hệ số `loai_soi` | `SoSanhService.cs` | `feat(so-sanh): thêm nhận định chênh lệch dễ hiểu` | Câu nhận định đúng với số liệu | S | ☐ |
-| T-534 | Test + xử lý lỗi | `tests/SoSanhTests.cs` | `test(so-sanh): thêm kiểm thử so sánh hai loại sợi` | ≥ 4 test xanh | S | ☐ |
+| T-531 | `POST /api/so-sanh`: gọi `PredictionService` hai lần (sợi A, sợi B), tính chênh lệch ΔE, độ bền, độ phai | `SoSanhController.cs`, `Core/Services/SoSanhService.cs` | `feat(so-sanh): so sánh kết quả màu của một nguyên liệu trên hai loại sợi` | Trả cả hai kết quả + `chenhLech` | M | ☑ |
+| T-532 | Gắn trang: chọn nguyên liệu + 2 sợi (mặc định lụa vs lanh), 2 tấm vải đồng bộ ánh sáng | `js/pages/so-sanh.js` | `feat(so-sanh): hiển thị hai tấm vải và bảng chênh lệch` | Chọn trùng 2 sợi → cảnh báo | M | ☑ |
+| T-533 | Nhận định bằng lời (vì sao lụa lên màu sâu hơn lanh…) từ hệ số `loai_soi` | `SoSanhService.cs` | `feat(so-sanh): thêm nhận định chênh lệch dễ hiểu` | Câu nhận định đúng với số liệu | S | ☑ |
+| T-534 | Test + xử lý lỗi | `tests/SoSanhTests.cs` | `test(so-sanh): thêm kiểm thử so sánh hai loại sợi` | ≥ 4 test xanh | S | ☑ |
 
 ### M5 · `feature/so-tay` · UC5 + UC6
 
