@@ -19,7 +19,8 @@ public partial class MauThuNghiemService(
         MauThuNghiemCreateDto req,
         CancellationToken ct = default)
     {
-        var errors = new Dictionary<string, string[]>();
+        var (cheDo, thanhPhans, errors) = await PhoiNguyenLieuValidator.GiaiVaKiemTraAsync(
+            req.CheDo, req.NguyenLieu, req.ThanhPhan, req.SoLanNhung, nguyenLieuRepository, ct);
 
         if (req.GioNgam is < 1 or > 24) errors["gioNgam"] = ["Giờ ngâm phải từ 1 đến 24"];
         if (req.SoLanNhung is < 1 or > 6) errors["soLanNhung"] = ["Số lần nhúng phải từ 1 đến 6"];
@@ -29,9 +30,6 @@ public partial class MauThuNghiemService(
         var hex = (req.MaHexKetQua ?? string.Empty).Trim();
         if (!HexRegex().IsMatch(hex))
             errors["maHexKetQua"] = ["Mã màu phải có dạng #RRGGBB"];
-
-        var nl = await nguyenLieuRepository.LayTheoSlugAsync(req.NguyenLieu, ct);
-        if (nl is null) errors["nguyenLieu"] = ["Nguyên liệu không tồn tại"];
 
         var sois = await lookupRepository.LayDanhSachLoaiSoiAsync(ct);
         var soi = sois.FirstOrDefault(x => string.Equals(x.Ma, req.LoaiSoi?.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -43,14 +41,16 @@ public partial class MauThuNghiemService(
 
         if (errors.Count > 0) return new ValidationOutcome<MauThuNghiemResponseDto>(null, errors);
 
+        var nlChinh = thanhPhans.OrderByDescending(x => x.TiLe).First().NguyenLieu;
         var hexUpper = hex.ToUpperInvariant();
         var (h, s, l) = HexSangHsl(hexUpper);
         var mucBen = req.DiemBen >= 70 ? "cao" : req.DiemBen >= 40 ? "vua" : "nhay_cam";
+        var mauId = Guid.NewGuid();
 
         var entity = new MauThuNghiem
         {
-            Id = Guid.NewGuid(),
-            NguyenLieuId = nl!.Id,
+            Id = mauId,
+            NguyenLieuId = nlChinh.Id,
             LoaiSoiId = soi!.Id,
             ChatCamMauId = cam!.Id,
             GioNgam = (short)req.GioNgam,
@@ -65,15 +65,31 @@ public partial class MauThuNghiemService(
             MucBen = mucBen,
             Nguon = "nguoi_dung",
             TrangThai = "cho_duyet",
+            CheDo = cheDo,
             AnonId = anonId == Guid.Empty ? null : anonId,
             GhiChu = string.IsNullOrWhiteSpace(req.GhiChu) ? null : req.GhiChu.Trim(),
             CreatedAt = DateTimeOffset.UtcNow,
         };
 
+        if (cheDo != "don")
+        {
+            for (int i = 0; i < thanhPhans.Count; i++)
+            {
+                entity.ThanhPhans.Add(new MauThuNghiemThanhPhan
+                {
+                    MauThuNghiemId = mauId,
+                    ThuTu = (short)(i + 1),
+                    NguyenLieuId = thanhPhans[i].NguyenLieu.Id,
+                    TiLe = (short)thanhPhans[i].TiLe,
+                    SoLanNhung = cheDo == "chong_lop" ? (short)thanhPhans[i].SoLanNhung : null,
+                });
+            }
+        }
+
         var saved = await mauRepository.ThemAsync(entity, ct);
         var dto = new MauThuNghiemResponseDto(
             Id: saved.Id,
-            NguyenLieu: nl.Slug,
+            NguyenLieu: nlChinh.Slug,
             LoaiSoi: soi.Ma,
             ChatCamMau: cam.Ma,
             GioNgam: saved.GioNgam,
@@ -86,7 +102,9 @@ public partial class MauThuNghiemService(
             Nguon: saved.Nguon,
             TrangThai: saved.TrangThai,
             GhiChu: saved.GhiChu,
-            TaoLuc: saved.CreatedAt);
+            TaoLuc: saved.CreatedAt,
+            CheDo: saved.CheDo,
+            ThanhPhan: PhoiNguyenLieuValidator.TaoOutput(thanhPhans, cheDo));
 
         return new ValidationOutcome<MauThuNghiemResponseDto>(dto, errors);
     }

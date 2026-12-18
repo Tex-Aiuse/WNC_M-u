@@ -34,7 +34,14 @@ async function taiSoTay() {
       return;
     }
 
-    grid.innerHTML = items.map(item => `
+    grid.innerHTML = items.map(item => {
+      const cheDoLabel = item.cheDo === 'tron' ? 'Trộn chung' : item.cheDo === 'chong_lop' ? 'Chồng lớp' : '';
+      const tpHtml = Array.isArray(item.thanhPhan) && item.thanhPhan.length > 1
+        ? `<div class="chip-group">${item.thanhPhan.map(tp =>
+            `<span class="badge badge--neutral"><span class="swatch-inline" style="width:10px;height:10px;background:${escapeHtml(tp.maHexGoc)};"></span>${escapeHtml(tp.ten)} ${item.cheDo === 'tron' ? `${tp.tiLe}%` : `(${tp.soLanNhung}n)`}</span>`
+          ).join('')}</div>`
+        : '';
+      return `
       <article class="card notebook-card fx-shadow-layered" data-fx="tilt spotlight reveal" data-id="${escapeHtml(item.id)}">
         <div class="notebook-card__head">
           <span class="giot-mau giot-mau--sm" style="background:${escapeHtml(item.maHexDuDoan)};" aria-hidden="true"></span>
@@ -46,7 +53,9 @@ async function taiSoTay() {
         <div class="chip-group">
           <span class="badge badge--${escapeHtml(item.nguyenLieu?.nhomMau || 'neutral')}">${escapeHtml(nhomMauLabel(item.nguyenLieu?.nhomMau))}</span>
           <span class="badge badge--${escapeHtml(item.mucBen)}">${escapeHtml(mucBenLabel(item.mucBen))}</span>
+          ${cheDoLabel ? `<span class="badge badge--neutral">${cheDoLabel}</span>` : ''}
         </div>
+        ${tpHtml}
         <p class="text-small text-muted" style="margin:0;">
           ${escapeHtml(tenCamMau(item.chatCamMau))} · Ngâm ${item.gioNgam}h · Nhúng ${item.soLanNhung} lần · Phơi ${item.mucPhoiSang}/5
         </p>
@@ -55,7 +64,8 @@ async function taiSoTay() {
           <span>${escapeHtml(formatDateVi(item.taoLuc))}</span>
           <button type="button" class="btn btn--danger btn--sm" data-delete="${escapeHtml(item.id)}">Xóa</button>
         </div>
-      </article>`).join('');
+      </article>`;
+    }).join('');
 
     datTrangThai('ok');
     window.FX?.quet(grid);

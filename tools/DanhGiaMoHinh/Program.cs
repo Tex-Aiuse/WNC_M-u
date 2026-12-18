@@ -31,6 +31,11 @@ var camMap = new Dictionary<int, ChatCamMau>
 };
 
 var allSamples = DocMauThuNghiem(mauPath, nguyenLieuMap, soiMap, camMap);
+var phaPath = Path.Combine(root, "db", "v2", "02-seed-mau-pha.sql");
+if (File.Exists(phaPath))
+{
+    allSamples.AddRange(DocMauPhaV2(phaPath, nguyenLieuMap, soiMap, camMap));
+}
 var tongHop = allSamples.Where(x => x.Nguon == "tong_hop").ToList();
 var duLieuGoc = allSamples.Where(x => x.Nguon == "du_lieu_goc").ToList();
 
@@ -68,6 +73,15 @@ var modelHoldOut = MlTrainingService.HuanLuyenArtifact("eval-holdout", trainHold
 var evalHoldOut = MlTrainingService.DanhGiaTrenTapTest(modelHoldOut, testHoldOut, trainHoldOut.Count);
 Console.WriteLine($"[4] Hold-out nguyên liệu '{holdOutSlug}' (Train={trainHoldOut.Count}, Test={testHoldOut.Count})");
 InKetQua(evalHoldOut);
+
+foreach (var mode in new[] { "don", "tron", "chong_lop" })
+{
+    var subTest = test20.Where(x => x.CheDo == mode).ToList();
+    if (subTest.Count == 0) continue;
+    var evalMode = MlTrainingService.DanhGiaTrenTapTest(model80, subTest, train80.Count);
+    Console.WriteLine($"[5-{mode}] Tập test chế độ '{mode}' ({subTest.Count} mẫu):");
+    Console.WriteLine($"    MAE ΔE = {evalMode.MaeMau:F2} | Accuracy = {evalMode.DoChinhXac:P2}");
+}
 
 static void InKetQua(KetQuaDanhGiaMl kq)
 {
@@ -162,4 +176,66 @@ static string TimThuMucGoc()
     var dir = new DirectoryInfo(AppContext.BaseDirectory);
     while (dir != null && !dir.GetFiles("*.sln").Any()) dir = dir.Parent;
     return dir?.FullName ?? Directory.GetCurrentDirectory();
+}
+
+static List<MauThuNghiem> DocMauPhaV2(
+    string path,
+    Dictionary<string, NguyenLieu> nlMap,
+    Dictionary<int, LoaiSoi> soiMap,
+    Dictionary<int, ChatCamMau> camMap)
+{
+    var mapById = new Dictionary<Guid, MauThuNghiem>();
+    var rxMau = new Regex(@"select '([0-9a-fA-F-]+)', id, (\d+), (\d+), (\d+), (\d+), (\d+), '(#[0-9A-Fa-f]{6})', ([\d.]+), ([\d.]+), ([\d.]+), (\d+), '(cao|vua|nhay_cam)', '(tong_hop|du_lieu_goc)', 'da_duyet', '(tron|chong_lop)', .*? from nguyen_lieu where slug = '([a-z0-9-]+)';", RegexOptions.Compiled);
+    var rxTp = new Regex(@"select '([0-9a-fA-F-]+)', (\d+), id, (\d+), (null|\d+) from nguyen_lieu where slug = '([a-z0-9-]+)';", RegexOptions.Compiled);
+
+    foreach (var line in File.ReadLines(path))
+    {
+        var m = rxMau.Match(line);
+        if (m.Success)
+        {
+            var id = Guid.Parse(m.Groups[1].Value);
+            var slug = m.Groups[15].Value;
+            if (!nlMap.TryGetValue(slug, out var nl)) continue;
+            var item = new MauThuNghiem
+            {
+                Id = id,
+                NguyenLieu = nl,
+                LoaiSoi = soiMap[int.Parse(m.Groups[2].Value, CultureInfo.InvariantCulture)],
+                ChatCamMau = camMap[int.Parse(m.Groups[3].Value, CultureInfo.InvariantCulture)],
+                GioNgam = short.Parse(m.Groups[4].Value, CultureInfo.InvariantCulture),
+                SoLanNhung = short.Parse(m.Groups[5].Value, CultureInfo.InvariantCulture),
+                MucPhoiSang = short.Parse(m.Groups[6].Value, CultureInfo.InvariantCulture),
+                MaHexKetQua = m.Groups[7].Value,
+                H = decimal.Parse(m.Groups[8].Value, CultureInfo.InvariantCulture),
+                S = decimal.Parse(m.Groups[9].Value, CultureInfo.InvariantCulture),
+                L = decimal.Parse(m.Groups[10].Value, CultureInfo.InvariantCulture),
+                DiemBen = short.Parse(m.Groups[11].Value, CultureInfo.InvariantCulture),
+                MucBen = m.Groups[12].Value,
+                Nguon = m.Groups[13].Value,
+                CheDo = m.Groups[14].Value,
+                TrangThai = "da_duyet",
+            };
+            mapById[id] = item;
+            continue;
+        }
+
+        var t = rxTp.Match(line);
+        if (t.Success)
+        {
+            var id = Guid.Parse(t.Groups[1].Value);
+            if (!mapById.TryGetValue(id, out var mau)) continue;
+            var slug = t.Groups[5].Value;
+            if (!nlMap.TryGetValue(slug, out var nl)) continue;
+            mau.ThanhPhans.Add(new MauThuNghiemThanhPhan
+            {
+                MauThuNghiemId = id,
+                ThuTu = short.Parse(t.Groups[2].Value, CultureInfo.InvariantCulture),
+                NguyenLieu = nl,
+                TiLe = short.Parse(t.Groups[3].Value, CultureInfo.InvariantCulture),
+                SoLanNhung = t.Groups[4].Value == "null" ? null : short.Parse(t.Groups[4].Value, CultureInfo.InvariantCulture),
+            });
+        }
+    }
+
+    return mapById.Values.ToList();
 }

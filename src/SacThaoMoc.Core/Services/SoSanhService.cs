@@ -43,6 +43,8 @@ public class SoSanhService(
         var reqA = new DuDoanRequestDto
         {
             NguyenLieu = req.NguyenLieu,
+            CheDo = req.CheDo,
+            ThanhPhan = req.ThanhPhan,
             LoaiSoi = soiA!.Ma,
             ChatCamMau = req.ChatCamMau,
             GioNgam = req.GioNgam,
@@ -53,6 +55,8 @@ public class SoSanhService(
         var reqB = new DuDoanRequestDto
         {
             NguyenLieu = req.NguyenLieu,
+            CheDo = req.CheDo,
+            ThanhPhan = req.ThanhPhan,
             LoaiSoi = soiB!.Ma,
             ChatCamMau = req.ChatCamMau,
             GioNgam = req.GioNgam,

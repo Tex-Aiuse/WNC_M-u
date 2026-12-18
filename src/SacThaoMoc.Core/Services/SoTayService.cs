@@ -1,3 +1,4 @@
+using System.Text.Json;
 using SacThaoMoc.Core.Dtos;
 using SacThaoMoc.Core.Entities;
 using SacThaoMoc.Core.Interfaces;
@@ -14,6 +15,8 @@ public class SoTayService(
     INguyenLieuRepository nguyenLieuRepository,
     ILookupRepository lookupRepository)
 {
+    private static readonly JsonSerializerOptions JsonOptions = new(JsonSerializerDefaults.Web);
+
     public async Task<IReadOnlyList<SoTayItemDto>> LayDanhSachAsync(
         Guid anonId,
         string? nhomMau = null,
@@ -22,13 +25,24 @@ public class SoTayService(
         if (anonId == Guid.Empty) return [];
 
         var items = await soTayRepository.LayDanhSachTheoAnonAsync(anonId, nhomMau, ct);
-        return items.Select(x => MapToDto(
-            x,
-            x.NguyenLieu?.Slug ?? string.Empty,
-            x.NguyenLieu?.Ten ?? string.Empty,
-            x.NguyenLieu?.NhomMau?.Ma ?? string.Empty,
-            x.LoaiSoi?.Ma ?? string.Empty,
-            x.ChatCamMau?.Ma ?? string.Empty)).ToList();
+        return items.Select(x =>
+        {
+            IReadOnlyList<ThanhPhanOutputDto>? tps = null;
+            if (!string.IsNullOrWhiteSpace(x.ThanhPhan))
+            {
+                try { tps = JsonSerializer.Deserialize<List<ThanhPhanOutputDto>>(x.ThanhPhan, JsonOptions); }
+                catch { /* ignore malformed legacy json */ }
+            }
+
+            return MapToDto(
+                x,
+                x.NguyenLieu?.Slug ?? string.Empty,
+                x.NguyenLieu?.Ten ?? string.Empty,
+                x.NguyenLieu?.NhomMau?.Ma ?? string.Empty,
+                x.LoaiSoi?.Ma ?? string.Empty,
+                x.ChatCamMau?.Ma ?? string.Empty,
+                tps);
+        }).ToList();
     }
 
     public async Task<ValidationOutcome<SoTayItemDto>> ThemAsync(
@@ -36,15 +50,16 @@ public class SoTayService(
         SoTayCreateDto req,
         CancellationToken ct = default)
     {
-        var errors = new Dictionary<string, string[]>();
         if (anonId == Guid.Empty)
         {
-            errors["anonId"] = ["Không xác định được phiên ẩn danh"];
-            return new ValidationOutcome<SoTayItemDto>(null, errors);
+            return new ValidationOutcome<SoTayItemDto>(null, new Dictionary<string, string[]>
+            {
+                ["anonId"] = ["Không xác định được phiên ẩn danh"],
+            });
         }
 
-        var nl = await nguyenLieuRepository.LayTheoSlugAsync(req.NguyenLieu, ct);
-        if (nl is null) errors["nguyenLieu"] = ["Nguyên liệu không tồn tại"];
+        var (cheDo, thanhPhans, errors) = await PhoiNguyenLieuValidator.GiaiVaKiemTraAsync(
+            req.CheDo, req.NguyenLieu, req.ThanhPhan, req.SoLanNhung, nguyenLieuRepository, ct);
 
         var sois = await lookupRepository.LayDanhSachLoaiSoiAsync(ct);
         var soi = sois.FirstOrDefault(x => string.Equals(x.Ma, req.LoaiSoi?.Trim(), StringComparison.OrdinalIgnoreCase));
@@ -67,16 +82,18 @@ public class SoTayService(
             ketQua = await soTayRepository.LayKetQuaDuDoanAsync(req.KetQuaDuDoanId.Value, ct);
         }
 
-        var hex = (ketQua?.HexDuDoan ?? nl!.MaHexGoc).Trim().ToUpperInvariant();
+        var nlChinh = thanhPhans.OrderByDescending(x => x.TiLe).First().NguyenLieu;
+        var hex = (ketQua?.HexDuDoan ?? nlChinh.MaHexGoc).Trim().ToUpperInvariant();
         var tenSac = ketQua?.TenSacDo ?? ApiNgoaiService.TaoMauDuPhong(hex).TenSacDo;
-        var mucBen = ketQua?.MucBen ?? nl!.MucBenCoSo;
+        var mucBen = ketQua?.MucBen ?? nlChinh.MucBenCoSo;
+        var tpOutputs = PhoiNguyenLieuValidator.TaoOutput(thanhPhans, cheDo);
 
         var entity = new SoTayCongThuc
         {
             Id = Guid.NewGuid(),
             AnonId = anonId,
             TieuDe = req.TieuDe.Trim(),
-            NguyenLieuId = nl!.Id,
+            NguyenLieuId = nlChinh.Id,
             LoaiSoiId = soi!.Id,
             ChatCamMauId = cam!.Id,
             GioNgam = (short)req.GioNgam,
@@ -87,11 +104,13 @@ public class SoTayService(
             MucBen = mucBen,
             GhiChuCaNhan = string.IsNullOrWhiteSpace(req.GhiChuCaNhan) ? null : req.GhiChuCaNhan.Trim(),
             KetQuaDuDoanId = ketQua?.Id,
+            CheDo = cheDo,
+            ThanhPhan = JsonSerializer.Serialize(tpOutputs, JsonOptions),
             CreatedAt = DateTimeOffset.UtcNow,
         };
 
         var saved = await soTayRepository.ThemAsync(entity, ct);
-        var dto = MapToDto(saved, nl.Slug, nl.Ten, nl.NhomMau?.Ma ?? string.Empty, soi.Ma, cam.Ma);
+        var dto = MapToDto(saved, nlChinh.Slug, nlChinh.Ten, nlChinh.NhomMau?.Ma ?? string.Empty, soi.Ma, cam.Ma, tpOutputs);
         return new ValidationOutcome<SoTayItemDto>(dto, errors);
     }
 
@@ -112,7 +131,8 @@ public class SoTayService(
         string nlTen,
         string nhomMauMa,
         string soiMa,
-        string camMa)
+        string camMa,
+        IReadOnlyList<ThanhPhanOutputDto>? tps)
         => new(
             Id: x.Id,
             TieuDe: x.TieuDe,
@@ -126,5 +146,7 @@ public class SoTayService(
             TenSacDo: x.TenSacDo,
             MucBen: x.MucBen,
             GhiChuCaNhan: x.GhiChuCaNhan,
-            TaoLuc: x.CreatedAt);
+            TaoLuc: x.CreatedAt,
+            CheDo: x.CheDo,
+            ThanhPhan: tps);
 }

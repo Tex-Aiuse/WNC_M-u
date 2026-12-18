@@ -10,6 +10,14 @@
 // =====================================================================
 using System.Globalization;
 using System.Text;
+using SacThaoMoc.Core.Entities;
+using SacThaoMoc.Core.Ml;
+using SacThaoMoc.Core.Services;
+
+if (args.Contains("--v2"))
+{
+    return SinhDuLieuPhaV2(TimThuMucGoc());
+}
 
 const int Seed = 42;
 const int SoMauTongHop = 400;
@@ -238,6 +246,167 @@ static void GhiKhoi(StringBuilder sb, string nguon, List<Dong> ds)
     sb.AppendLine(") as v(slug, soi, cam, gio, nhung, phoi, hex, h, s, l, diem, muc, nguon, ghi_chu)");
     sb.AppendLine("join nguyen_lieu nl on nl.slug = v.slug;");
     sb.AppendLine();
+}
+
+static int SinhDuLieuPhaV2(string root)
+{
+    var inv = CultureInfo.InvariantCulture;
+    var rng = new Random(2026);
+
+    var nlList = new NguyenLieu[]
+    {
+        new() { Slug = "cham-tu-nhien", Ten = "Lá Chàm Bản Địa", MaHexGoc = "#284664", DiemBenCoSo = 84 },
+        new() { Slug = "cham-la-nho", Ten = "Chàm Lá Nhỏ", MaHexGoc = "#2F4F82", DiemBenCoSo = 80 },
+        new() { Slug = "cay-lam", Ten = "Cây Lam", MaHexGoc = "#3A6A8F", DiemBenCoSo = 74 },
+        new() { Slug = "nghe-vang", Ten = "Củ Nghệ Vàng", MaHexGoc = "#CF8E26", DiemBenCoSo = 52 },
+        new() { Slug = "vo-luu-kho", Ten = "Vỏ Lựu Phơi Khô", MaHexGoc = "#B68934", DiemBenCoSo = 78 },
+        new() { Slug = "cuc-van-tho", Ten = "Hoa Cúc Vạn Thọ", MaHexGoc = "#D8A23B", DiemBenCoSo = 67 },
+        new() { Slug = "cu-nau", Ten = "Củ Nâu Rừng", MaHexGoc = "#7A472B", DiemBenCoSo = 88 },
+        new() { Slug = "la-bang-gia", Ten = "Lá Bàng Chín Rụng", MaHexGoc = "#8E7347", DiemBenCoSo = 76 },
+        new() { Slug = "mac-nua", Ten = "Quả Mặc Nưa", MaHexGoc = "#4A3B32", DiemBenCoSo = 82 },
+        new() { Slug = "canh-hong-co", Ten = "Cánh Hoa Hồng Cổ", MaHexGoc = "#B66F75", DiemBenCoSo = 60 },
+        new() { Slug = "go-vang-to-moc", Ten = "Gỗ Vang (Tô Mộc)", MaHexGoc = "#9E3E4B", DiemBenCoSo = 71 },
+        new() { Slug = "dau-biec", Ten = "Hoa Đậu Biếc", MaHexGoc = "#6B5CA5", DiemBenCoSo = 38 },
+    };
+    var nlMap = nlList.ToDictionary(x => x.Slug);
+
+    var sois = new (int Id, string Ma, double HapThu, int CongBen)[]
+    {
+        (1, "lua", 1.08, 6), (2, "lanh", 0.96, 2), (3, "cotton", 0.92, 0), (4, "gai", 1.02, 5),
+    };
+    var cams = new (int Id, string Ma, double Hue, double BaoHoa, double Sang, double Ben)[]
+    {
+        (1, "phen-chua", 2, 6, 2, 14), (2, "nuoc-tro", -9, 4, -5, 10),
+        (3, "bun-sat", 14, -18, -18, 18), (4, "khong", 0, -6, 7, -10),
+    };
+
+    int[] gioOpts = [2, 6, 12];
+    int[] nhungOpts = [1, 2, 3, 4];
+    int[] phoiOpts = [1, 2, 3, 4, 5];
+
+    var rows = new List<(Guid Id, string CheDo, string MainSlug, int SoiId, int CamId, int Gio, int Nhung, int Phoi,
+        string Hex, double H, double S, double L, int Diem, string Muc, string Nguon, string GhiChu,
+        List<(int ThuTu, string Slug, int TiLe, int? NhungLop)> Tps)>();
+
+    // 1. Sinh 320 mẫu phối (160 trộn + 160 chồng lớp)
+    for (int i = 0; i < 320; i++)
+    {
+        string cheDo = i % 2 == 0 ? "tron" : "chong_lop";
+        int soTp = rng.NextDouble() < 0.78 ? 2 : 3;
+        var picked = nlList.OrderBy(_ => rng.Next()).Take(soTp).ToList();
+
+        var tpResolved = new List<ThanhPhanDaGiai>();
+        var tpSql = new List<(int ThuTu, string Slug, int TiLe, int? NhungLop)>();
+
+        if (cheDo == "tron")
+        {
+            int[] ratios = soTp == 2
+                ? new[] { 30, 40, 50, 60, 70 }[rng.Next(5)] is var r1 ? [r1, 100 - r1] : [50, 50]
+                : [50, 30, 20];
+            int nhung = nhungOpts[rng.Next(nhungOpts.Length)];
+            for (int k = 0; k < soTp; k++)
+            {
+                tpResolved.Add(new ThanhPhanDaGiai(picked[k], ratios[k], nhung));
+                tpSql.Add((k + 1, picked[k].Slug, ratios[k], null));
+            }
+        }
+        else
+        {
+            for (int k = 0; k < soTp; k++)
+            {
+                int nlLop = nhungOpts[rng.Next(nhungOpts.Length)];
+                tpResolved.Add(new ThanhPhanDaGiai(picked[k], 100, nlLop));
+                tpSql.Add((k + 1, picked[k].Slug, 100, nlLop));
+            }
+        }
+
+        var gop = NguyenLieuTongHop.Gop(tpResolved, cheDo);
+        var s = sois[rng.Next(sois.Length)];
+        var c = cams[rng.Next(cams.Length)];
+        int gio = gioOpts[rng.Next(gioOpts.Length)];
+        int phoi = phoiOpts[rng.Next(phoiOpts.Length)];
+        int nhungChung = (int)Math.Round(tpResolved.Average(x => x.SoLanNhung));
+
+        double ngam = 1 - Math.Exp(-gio / 7.0);
+        double lan = 1 - Math.Exp(-0.55 * nhungChung);
+        double dam = Math.Min(1.15, s.HapThu * (0.4 * ngam + 0.6 * lan));
+        double ben = gop.DiemBenCoSo + s.CongBen + c.Ben + 3.0 * ngam + 1.0 * (nhungChung - 1)
+                   - (phoi - 1) * 20.0 * (1.1 - gop.DiemBenCoSo / 100.0);
+        ben = Math.Clamp(ben, 0, 100);
+        double phai = (phoi - 1) * (1 - ben / 100.0);
+
+        double h = ((gop.H0 + c.Hue + Chuan(rng) * 3) % 360 + 360) % 360;
+        double sat = Math.Clamp(gop.S0 * (0.45 + 0.65 * dam) + c.BaoHoa - 5.0 * phai + Chuan(rng) * 3, 0, 100);
+        double l = Math.Clamp(gop.L0 + (1 - Math.Min(dam, 1.0)) * (92 - gop.L0) * 0.55 + c.Sang + 2.5 * phai + Chuan(rng) * 2.5, 0, 100);
+        int diem = (int)Math.Round(Math.Clamp(ben + Chuan(rng) * 4, 0, 100));
+        string hex = ColorMath.HslSangHex(h, sat, l);
+        string muc = diem >= 70 ? "cao" : diem >= 40 ? "vua" : "nhay_cam";
+
+        rows.Add((Guid.NewGuid(), cheDo, picked[0].Slug, s.Id, c.Id, gio, nhungChung, phoi,
+            hex, Math.Round(h, 1), Math.Round(sat, 1), Math.Round(l, 1), diem, muc,
+            "tong_hop", $"Sinh mô hình phối {cheDo} v2 (seed 2026)", tpSql));
+    }
+
+    // 2. Đọc du-lieu-goc-pha.csv
+    string csvPha = Path.Combine(root, "tools", "SinhDuLieuMau", "du-lieu-goc-pha.csv");
+    foreach (var raw in File.ReadAllLines(csvPha, Encoding.UTF8))
+    {
+        var line = raw.Trim();
+        if (line.Length == 0 || line.StartsWith('#')) continue;
+        var p = line.Split(',', 10);
+        string cheDo = p[0].Trim();
+        var tpTokens = p[1].Trim().Split('|');
+        var tpSql = new List<(int ThuTu, string Slug, int TiLe, int? NhungLop)>();
+        for (int k = 0; k < tpTokens.Length; k++)
+        {
+            var t = tpTokens[k].Split(':');
+            tpSql.Add((k + 1, t[0], int.Parse(t[1], inv), t.Length > 2 ? int.Parse(t[2], inv) : null));
+        }
+
+        int soiId = Array.Find(sois, x => x.Ma == p[2].Trim()).Id;
+        int camId = Array.Find(cams, x => x.Ma == p[3].Trim()).Id;
+        int gio = int.Parse(p[4], inv);
+        int nhung = int.Parse(p[5], inv);
+        int phoi = int.Parse(p[6], inv);
+        string hex = p[7].Trim().ToUpperInvariant();
+        int diem = int.Parse(p[8], inv);
+        string ghiChu = p[9].Trim();
+        var (h, sat, l) = ColorMath.HexSangHsl(hex);
+        string muc = diem >= 70 ? "cao" : diem >= 40 ? "vua" : "nhay_cam";
+
+        rows.Add((Guid.NewGuid(), cheDo, tpSql[0].Slug, soiId, camId, gio, nhung, phoi,
+            hex, Math.Round(h, 1), Math.Round(sat, 1), Math.Round(l, 1), diem, muc,
+            "du_lieu_goc", ghiChu, tpSql));
+    }
+
+    var outDir = Path.Combine(root, "db", "v2");
+    Directory.CreateDirectory(outDir);
+    var outFile = Path.Combine(outDir, "02-seed-mau-pha.sql");
+    var sb = new StringBuilder();
+    sb.AppendLine("-- =====================================================================");
+    sb.AppendLine("-- db/v2/02-seed-mau-pha.sql · Dữ liệu phối nguyên liệu 2.0 (Luồng C4)");
+    sb.AppendLine($"-- Tổng: {rows.Count} mẫu phối (tong_hop=320, du_lieu_goc={rows.Count - 320})");
+    sb.AppendLine("-- Chạy SAU db/v2/01-migration.sql.");
+    sb.AppendLine("-- =====================================================================");
+    sb.AppendLine();
+    sb.AppendLine("delete from mau_thu_nghiem where che_do in ('tron', 'chong_lop') and nguon in ('tong_hop', 'du_lieu_goc');");
+    sb.AppendLine();
+
+    foreach (var r in rows)
+    {
+        string ghi = r.GhiChu.Replace("'", "''");
+        sb.AppendLine("insert into mau_thu_nghiem (id, nguyen_lieu_id, loai_soi_id, chat_cam_mau_id, gio_ngam, so_lan_nhung, muc_phoi_sang, ma_hex_ket_qua, h, s, l, diem_ben, muc_ben, nguon, trang_thai, che_do, ghi_chu)");
+        sb.AppendLine($"select '{r.Id}', id, {r.SoiId}, {r.CamId}, {r.Gio}, {r.Nhung}, {r.Phoi}, '{r.Hex}', {r.H.ToString("0.0", inv)}, {r.S.ToString("0.0", inv)}, {r.L.ToString("0.0", inv)}, {r.Diem}, '{r.Muc}', '{r.Nguon}', 'da_duyet', '{r.CheDo}', '{ghi}' from nguyen_lieu where slug = '{r.MainSlug}';");
+        foreach (var tp in r.Tps)
+        {
+            string nlSql = tp.NhungLop.HasValue ? tp.NhungLop.Value.ToString(inv) : "null";
+            sb.AppendLine($"insert into mau_thu_nghiem_thanh_phan (mau_thu_nghiem_id, thu_tu, nguyen_lieu_id, ti_le, so_lan_nhung) select '{r.Id}', {tp.ThuTu}, id, {tp.TiLe}, {nlSql} from nguyen_lieu where slug = '{tp.Slug}';");
+        }
+    }
+
+    File.WriteAllText(outFile, sb.ToString(), new UTF8Encoding(false));
+    Console.WriteLine($"Đã ghi {outFile}: {rows.Count} mẫu phối ({rows.Count(x => x.CheDo == "tron")} trộn, {rows.Count(x => x.CheDo == "chong_lop")} chồng lớp).");
+    return 0;
 }
 
 record Dong(string Slug, int Soi, int Cam, int Gio, int Nhung, int Phoi, string Hex,

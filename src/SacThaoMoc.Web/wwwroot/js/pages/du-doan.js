@@ -1,10 +1,10 @@
 import { apiGet, apiPost } from '../shared/api.js';
 import { TamVai } from '../shared/cloth.js';
+import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
 import { escapeHtml, hexToHsl, hexToRgb, mucBenLabel } from '../shared/color.js';
 import { taoModal } from '../shared/modal.js';
 import { showToast } from '../shared/toast.js';
 
-const nlSelect = document.getElementById('ctrl-nl');
 const soiBtns = [...document.querySelectorAll('#ctrl-soi .option-btn')];
 const cmBtns = [...document.querySelectorAll('#ctrl-cm .option-btn')];
 const ngamInput = document.getElementById('ctrl-ngam');
@@ -13,12 +13,14 @@ const phoiInput = document.getElementById('ctrl-phoi');
 const lightBtns = [...document.querySelectorAll('[data-light]')];
 const windBtn = document.getElementById('toggle-wind');
 const fadeBtn = document.getElementById('toggle-fade');
-const modeBtns = [...document.querySelectorAll('.mode-switch button')];
+const modeBtns = [...document.querySelectorAll('.mode-switch[aria-label="Chế độ hiển thị"] button')];
 const resultCard = document.getElementById('result-card');
 const modalSave = taoModal(document.getElementById('modal-save'));
 
 const state = {
   nguyenLieu: 'cham-tu-nhien',
+  cheDo: 'don',
+  thanhPhan: null,
   loaiSoi: 'lua',
   chatCamMau: 'phen-chua',
   gioNgam: 6,
@@ -39,9 +41,21 @@ const vai = TamVai.gan(document.getElementById('predict-cloth'), {
   phai: false,
 });
 
+const boPhaMau = taoBoPhaMau(document.getElementById('bo-pha-mau'), {
+  onChange: (mix) => {
+    state.cheDo = mix.cheDo;
+    state.nguyenLieu = mix.nguyenLieu;
+    state.thanhPhan = mix.thanhPhan;
+    const nhungWrap = nhungInput?.closest('.field');
+    nhungWrap?.classList.toggle('an-tam', state.cheDo === 'chong_lop');
+    lenLichDuDoan();
+  },
+});
+
 function docUrl() {
   const sp = new URLSearchParams(window.location.search);
   if (sp.get('nl')) state.nguyenLieu = sp.get('nl');
+  if (sp.get('cheDo')) state.cheDo = sp.get('cheDo');
   if (sp.get('soi')) state.loaiSoi = sp.get('soi');
   if (sp.get('cm')) state.chatCamMau = sp.get('cm');
   if (sp.get('ngam')) state.gioNgam = Number(sp.get('ngam')) || 6;
@@ -59,12 +73,16 @@ function docUrl() {
 function ghiUrl() {
   const sp = new URLSearchParams({
     nl: state.nguyenLieu,
+    cheDo: state.cheDo,
     soi: state.loaiSoi,
     cm: state.chatCamMau,
     ngam: String(state.gioNgam),
     nhung: String(state.soLanNhung),
     phoi: String(state.mucPhoiSang),
   });
+  if (state.thanhPhan && state.cheDo !== 'don') {
+    sp.set('tp', JSON.stringify(state.thanhPhan));
+  }
   window.history.replaceState(null, '', `?${sp.toString()}`);
   document.getElementById('btn-compare-link').href = `/so-sanh?${sp.toString()}`;
 }
@@ -95,6 +113,7 @@ function renderKetQua(res) {
   const clothEl = document.getElementById('predict-cloth');
   if (clothEl) clothEl.style.setProperty('--glow-color', `${displayHex}58`);
   document.documentElement.style.setProperty('--bong-colored', `0 14px 32px -10px ${displayHex}66`);
+
   document.getElementById('readout-name').textContent = res.tenSacDo;
   document.getElementById('readout-codes').textContent =
     `${displayHex} · RGB(${rgb.r}, ${rgb.g}, ${rgb.b}) · HSL(${hsl.h}°, ${hsl.s}%, ${hsl.l}%)`;
@@ -130,6 +149,8 @@ function renderKetQua(res) {
       <p class="anh-huong-row__desc">${escapeHtml(item.giaiThich)}</p>
     </div>`).join('');
 
+  const cachPhaEl = document.getElementById('res-cach-pha');
+  if (cachPhaEl) cachPhaEl.textContent = res.cachPha || '';
   document.getElementById('res-care').textContent = res.loiKhuyenChamSoc || '';
 }
 
@@ -150,6 +171,8 @@ async function goiDuDoan() {
   try {
     const res = await apiPost('/api/du-doan', {
       nguyenLieu: state.nguyenLieu,
+      cheDo: state.cheDo,
+      thanhPhan: state.cheDo === 'don' ? null : state.thanhPhan,
       loaiSoi: state.loaiSoi,
       chatCamMau: state.chatCamMau,
       gioNgam: state.gioNgam,
@@ -169,25 +192,26 @@ async function taiNguyenLieu() {
   try {
     const data = await apiGet('/api/nguyen-lieu?kichThuoc=50');
     const items = data?.items || [];
-    nlSelect.innerHTML = items.map(nl =>
-      `<option value="${escapeHtml(nl.slug)}">${escapeHtml(nl.ten)} (${escapeHtml(nl.maHexGoc)})</option>`
-    ).join('');
-    if (items.some(i => i.slug === state.nguyenLieu)) {
-      nlSelect.value = state.nguyenLieu;
-    } else if (items.length > 0) {
-      state.nguyenLieu = items[0].slug;
-      nlSelect.value = state.nguyenLieu;
+    boPhaMau?.setNguyenLieus(items);
+    const secondSlug = items.find(i => i.slug !== state.nguyenLieu)?.slug || items[1]?.slug || 'cham-tu-nhien';
+    boPhaMau?.setState({
+      cheDo: state.cheDo,
+      items: [
+        { slug: state.nguyenLieu, tiLe: 70, soLanNhung: 2 },
+        { slug: secondSlug, tiLe: 30, soLanNhung: 3 },
+      ],
+    });
+    const mix = boPhaMau?.layDuLieu();
+    if (mix) {
+      state.cheDo = mix.cheDo;
+      state.nguyenLieu = mix.nguyenLieu;
+      state.thanhPhan = mix.thanhPhan;
     }
   } catch (err) {
     showToast(err.message, 'error');
   }
   goiDuDoan();
 }
-
-nlSelect?.addEventListener('change', () => {
-  state.nguyenLieu = nlSelect.value;
-  lenLichDuDoan();
-});
 
 soiBtns.forEach(btn => btn.addEventListener('click', () => {
   state.loaiSoi = btn.dataset.soi;
@@ -237,8 +261,10 @@ modeBtns.forEach(btn => btn.addEventListener('click', () => {
 
 document.getElementById('btn-save-notebook')?.addEventListener('click', (e) => {
   const titleInput = document.getElementById('save-title');
-  const nlText = nlSelect.options[nlSelect.selectedIndex]?.text?.split(' (')[0] || state.nguyenLieu;
-  titleInput.value = `${nlText} – ${state.loaiSoi}`;
+  const label = state.cheDo === 'don'
+    ? state.nguyenLieu
+    : (state.thanhPhan || []).map(x => x.nguyenLieu).join(' + ');
+  titleInput.value = `${label} (${state.loaiSoi})`;
   modalSave?.mo(e.currentTarget);
 });
 
@@ -256,6 +282,8 @@ document.getElementById('form-save')?.addEventListener('submit', async (e) => {
     await apiPost('/api/so-tay', {
       tieuDe: title,
       nguyenLieu: state.nguyenLieu,
+      cheDo: state.cheDo,
+      thanhPhan: state.cheDo === 'don' ? null : state.thanhPhan,
       loaiSoi: state.loaiSoi,
       chatCamMau: state.chatCamMau,
       gioNgam: state.gioNgam,

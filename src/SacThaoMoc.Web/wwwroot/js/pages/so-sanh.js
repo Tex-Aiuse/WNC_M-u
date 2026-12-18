@@ -19,11 +19,17 @@ const vaiB = TamVai.gan(document.getElementById('cmp-cloth-b'), { maHex: '#3E629
 
 let anhSang = 'ban-ngay';
 let gio = false;
+let cheDo = 'don';
+let thanhPhan = null;
 let activeController = null;
 let debounceTimer = 0;
 
 function docUrl() {
   const sp = new URLSearchParams(window.location.search);
+  cheDo = sp.get('cheDo') || 'don';
+  if (sp.get('tp')) {
+    try { thanhPhan = JSON.parse(sp.get('tp')); } catch { thanhPhan = null; }
+  }
   const soiFromUrl = sp.get('soi');
   if (soiFromUrl && [...soiASelect.options].some(o => o.value === soiFromUrl)) {
     soiASelect.value = soiFromUrl;
@@ -73,6 +79,8 @@ async function chaySoSanh() {
   try {
     const res = await apiPost('/api/so-sanh', {
       nguyenLieu: nlSelect.value || 'cham-tu-nhien',
+      cheDo,
+      thanhPhan: cheDo === 'don' ? null : thanhPhan,
       soiA,
       soiB,
       chatCamMau: cmSelect.value,

@@ -12,6 +12,8 @@ public class MoHinhMlRepository(AppDbContext db) : IMoHinhMlRepository
             .Include(x => x.NguyenLieu)
             .Include(x => x.LoaiSoi)
             .Include(x => x.ChatCamMau)
+            .Include(x => x.ThanhPhans)
+                .ThenInclude(tp => tp.NguyenLieu)
             .Where(x => x.TrangThai == "da_duyet")
             .ToListAsync(ct);
 

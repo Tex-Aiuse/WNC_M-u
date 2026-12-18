@@ -8,7 +8,12 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\..\src\SacThaoMoc.Core\SacThaoMoc.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <None Update="du-lieu-goc.csv" CopyToOutputDirectory="PreserveNewest" />
+    <None Update="du-lieu-goc-pha.csv" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>

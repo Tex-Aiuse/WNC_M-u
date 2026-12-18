@@ -16,6 +16,8 @@ public class SoTayCongThuc
     public string MucBen { get; set; } = string.Empty;
     public string? GhiChuCaNhan { get; set; }
     public Guid? KetQuaDuDoanId { get; set; }
+    public string CheDo { get; set; } = "don";
+    public string? ThanhPhan { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
 
     public NguyenLieu? NguyenLieu { get; set; }

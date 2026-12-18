@@ -127,22 +127,38 @@ public partial class AdminDataService(
     {
         var status = string.IsNullOrWhiteSpace(trangThai) ? "cho_duyet" : trangThai.Trim();
         var items = await adminRepository.LayMauTheoTrangThaiAsync(status, ct);
-        return items.Select(m => new MauThuNghiemResponseDto(
-            Id: m.Id,
-            NguyenLieu: m.NguyenLieu?.Slug ?? string.Empty,
-            LoaiSoi: m.LoaiSoi?.Ma ?? string.Empty,
-            ChatCamMau: m.ChatCamMau?.Ma ?? string.Empty,
-            GioNgam: m.GioNgam,
-            SoLanNhung: m.SoLanNhung,
-            MucPhoiSang: m.MucPhoiSang,
-            TyLeGhiChu: m.TyLeGhiChu,
-            MaHexKetQua: m.MaHexKetQua.Trim(),
-            DiemBen: m.DiemBen,
-            MucBen: m.MucBen,
-            Nguon: m.Nguon,
-            TrangThai: m.TrangThai,
-            GhiChu: m.GhiChu,
-            TaoLuc: m.CreatedAt)).ToList();
+        return items.Select(m =>
+        {
+            var tps = m.ThanhPhans
+                .Where(tp => tp.NguyenLieu is not null)
+                .OrderBy(tp => tp.ThuTu)
+                .Select(tp => new ThanhPhanOutputDto(
+                    tp.NguyenLieu!.Slug,
+                    tp.NguyenLieu.Ten,
+                    tp.NguyenLieu.MaHexGoc.Trim(),
+                    tp.TiLe,
+                    tp.SoLanNhung))
+                .ToList();
+
+            return new MauThuNghiemResponseDto(
+                Id: m.Id,
+                NguyenLieu: m.NguyenLieu?.Slug ?? string.Empty,
+                LoaiSoi: m.LoaiSoi?.Ma ?? string.Empty,
+                ChatCamMau: m.ChatCamMau?.Ma ?? string.Empty,
+                GioNgam: m.GioNgam,
+                SoLanNhung: m.SoLanNhung,
+                MucPhoiSang: m.MucPhoiSang,
+                TyLeGhiChu: m.TyLeGhiChu,
+                MaHexKetQua: m.MaHexKetQua.Trim(),
+                DiemBen: m.DiemBen,
+                MucBen: m.MucBen,
+                Nguon: m.Nguon,
+                TrangThai: m.TrangThai,
+                GhiChu: m.GhiChu,
+                TaoLuc: m.CreatedAt,
+                CheDo: m.CheDo,
+                ThanhPhan: tps);
+        }).ToList();
     }
 
     public async Task<(bool NotFound, AdminValidationOutcome<object> Outcome)> DuyetMauAsync(

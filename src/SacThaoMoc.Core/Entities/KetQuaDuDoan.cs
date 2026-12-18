@@ -18,6 +18,8 @@ public class KetQuaDuDoan
     public string MucBen { get; set; } = string.Empty;
     public string XacSuatBen { get; set; } = "{}";
     public string AnhHuong { get; set; } = "[]";
+    public string CheDo { get; set; } = "don";
+    public string? ThanhPhan { get; set; }
     public DateTimeOffset CreatedAt { get; set; }
 
     public NguyenLieu? NguyenLieu { get; set; }

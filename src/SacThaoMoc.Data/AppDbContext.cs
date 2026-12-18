@@ -10,6 +10,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
     public DbSet<ChatCamMau> ChatCamMaus => Set<ChatCamMau>();
     public DbSet<NguyenLieu> NguyenLieus => Set<NguyenLieu>();
     public DbSet<MauThuNghiem> MauThuNghiems => Set<MauThuNghiem>();
+    public DbSet<MauThuNghiemThanhPhan> MauThuNghiemThanhPhans => Set<MauThuNghiemThanhPhan>();
     public DbSet<MoHinhMl> MoHinhMls => Set<MoHinhMl>();
     public DbSet<KetQuaDuDoan> KetQuaDuDoans => Set<KetQuaDuDoan>();
     public DbSet<SoTayCongThuc> SoTayCongThucs => Set<SoTayCongThuc>();
@@ -123,6 +124,7 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.MucBen).HasColumnName("muc_ben").IsRequired();
             e.Property(x => x.Nguon).HasColumnName("nguon").IsRequired();
             e.Property(x => x.TrangThai).HasColumnName("trang_thai").HasDefaultValue("da_duyet");
+            e.Property(x => x.CheDo).HasColumnName("che_do").HasDefaultValue("don");
             e.Property(x => x.AnonId).HasColumnName("anon_id");
             e.Property(x => x.GhiChu).HasColumnName("ghi_chu");
             e.Property(x => x.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
@@ -132,6 +134,25 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
                 .HasForeignKey(x => x.NguyenLieuId);
             e.HasOne(x => x.LoaiSoi).WithMany().HasForeignKey(x => x.LoaiSoiId);
             e.HasOne(x => x.ChatCamMau).WithMany().HasForeignKey(x => x.ChatCamMauId);
+        });
+
+        modelBuilder.Entity<MauThuNghiemThanhPhan>(e =>
+        {
+            e.ToTable("mau_thu_nghiem_thanh_phan");
+            e.HasKey(x => new { x.MauThuNghiemId, x.ThuTu });
+            e.Property(x => x.MauThuNghiemId).HasColumnName("mau_thu_nghiem_id");
+            e.Property(x => x.ThuTu).HasColumnName("thu_tu");
+            e.Property(x => x.NguyenLieuId).HasColumnName("nguyen_lieu_id");
+            e.Property(x => x.TiLe).HasColumnName("ti_le");
+            e.Property(x => x.SoLanNhung).HasColumnName("so_lan_nhung");
+
+            e.HasOne(x => x.MauThuNghiem)
+                .WithMany(m => m.ThanhPhans)
+                .HasForeignKey(x => x.MauThuNghiemId)
+                .OnDelete(DeleteBehavior.Cascade);
+            e.HasOne(x => x.NguyenLieu)
+                .WithMany()
+                .HasForeignKey(x => x.NguyenLieuId);
         });
 
         modelBuilder.Entity<MoHinhMl>(e =>
@@ -171,6 +192,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.MucBen).HasColumnName("muc_ben").IsRequired();
             e.Property(x => x.XacSuatBen).HasColumnName("xac_suat_ben").HasColumnType("jsonb").IsRequired();
             e.Property(x => x.AnhHuong).HasColumnName("anh_huong").HasColumnType("jsonb").IsRequired();
+            e.Property(x => x.CheDo).HasColumnName("che_do").HasDefaultValue("don");
+            e.Property(x => x.ThanhPhan).HasColumnName("thanh_phan").HasColumnType("jsonb");
             e.Property(x => x.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
 
             e.HasOne(x => x.NguyenLieu).WithMany().HasForeignKey(x => x.NguyenLieuId);
@@ -197,6 +220,8 @@ public class AppDbContext(DbContextOptions<AppDbContext> options) : DbContext(op
             e.Property(x => x.MucBen).HasColumnName("muc_ben").IsRequired();
             e.Property(x => x.GhiChuCaNhan).HasColumnName("ghi_chu_ca_nhan");
             e.Property(x => x.KetQuaDuDoanId).HasColumnName("ket_qua_du_doan_id");
+            e.Property(x => x.CheDo).HasColumnName("che_do").HasDefaultValue("don");
+            e.Property(x => x.ThanhPhan).HasColumnName("thanh_phan").HasColumnType("jsonb");
             e.Property(x => x.CreatedAt).HasColumnName("created_at").HasDefaultValueSql("now()");
 
             e.HasOne(x => x.NguyenLieu).WithMany().HasForeignKey(x => x.NguyenLieuId);
