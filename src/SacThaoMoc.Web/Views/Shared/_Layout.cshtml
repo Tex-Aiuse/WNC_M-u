@@ -102,6 +102,14 @@
 
     <div id="toast-region" class="toast-region" aria-live="polite" aria-atomic="false"></div>
 
+    @Html.Raw("<script type=\"importmap\">")
+    {
+        "imports": {
+            "three": "/lib/vendor/three/three.module.min.js",
+            "three/environments/RoomEnvironment.js": "/lib/vendor/three/RoomEnvironment.js"
+        }
+    }
+    @Html.Raw("</script>")
     <script src="~/lib/vendor/gsap/gsap.min.js" asp-append-version="true"></script>
     <script src="~/lib/vendor/gsap/ScrollTrigger.min.js" asp-append-version="true"></script>
     <script type="module" src="~/js/shared/fx/index.js" asp-append-version="true"></script>

@@ -1,5 +1,5 @@
 import { apiGet, apiPost } from '../shared/api.js';
-import { TamVai } from '../shared/cloth.js';
+import { TamVai3D } from '../shared/vai3d/index.js';
 import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
 import { escapeHtml, hexToHsl, hexToRgb, mucBenLabel } from '../shared/color.js';
 import { taoModal } from '../shared/modal.js';
@@ -32,13 +32,20 @@ const state = {
   lastResult: null,
 };
 
-const vai = TamVai.gan(document.getElementById('predict-cloth'), {
-  maHex: '#2A4F8A',
-  maHexPhai: '#5B7BA8',
-  loaiSoi: state.loaiSoi,
+const windRange = document.getElementById('ctrl-wind-range');
+const sunRange = document.getElementById('ctrl-sun-range');
+
+let vai = null;
+TamVai3D.gan(document.getElementById('predict-cloth'), {
+  vai: [{ maHex: '#2A4F8A', maHexPhai: '#5B7BA8', loaiSoi: state.loaiSoi }],
   anhSang: state.anhSang,
-  gio: false,
+  gio: 0.35,
+  gioThoi: 0.15,
+  bongLa: true,
   phai: false,
+}).then((inst) => {
+  vai = inst;
+  if (state.lastResult) renderKetQua(state.lastResult);
 });
 
 const boPhaMau = taoBoPhaMau(document.getElementById('bo-pha-mau'), {
@@ -99,12 +106,11 @@ function renderKetQua(res) {
   const rgb = hexToRgb(displayHex);
   const hsl = hexToHsl(displayHex);
 
-  vai.capNhat({
+  vai?.capNhat(0, {
     maHex: res.maHex,
     maHexPhai: res.maHexPhaiMau,
     loaiSoi: state.loaiSoi,
     anhSang: state.anhSang,
-    gio: state.gio,
     phai: state.phai,
   });
 
@@ -236,14 +242,32 @@ cmBtns.forEach(btn => btn.addEventListener('click', () => {
 lightBtns.forEach(btn => btn.addEventListener('click', () => {
   state.anhSang = btn.dataset.light;
   lightBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-  vai.capNhat({ anhSang: state.anhSang });
+  vai?.datAnhSang(state.anhSang);
 }));
 
 windBtn?.addEventListener('click', () => {
   state.gio = !state.gio;
   windBtn.classList.toggle('is-active', state.gio);
   windBtn.setAttribute('aria-pressed', String(state.gio));
-  vai.capNhat({ gio: state.gio });
+  const v = state.gio ? 0.55 : 0.15;
+  if (windRange) windRange.value = String(Math.round(v * 100));
+  const valEl = document.getElementById('val-wind-range');
+  if (valEl) valEl.textContent = `${Math.round(v * 100)}%`;
+  vai?.datGioThoi(v);
+});
+
+windRange?.addEventListener('input', () => {
+  const pct = Number(windRange.value);
+  const valEl = document.getElementById('val-wind-range');
+  if (valEl) valEl.textContent = `${pct}%`;
+  vai?.datGioThoi(pct / 100);
+});
+
+sunRange?.addEventListener('input', () => {
+  const v = Number(sunRange.value) / 100;
+  const valEl = document.getElementById('val-sun-range');
+  if (valEl) valEl.textContent = v < 0.3 ? 'Sáng sớm' : v < 0.7 ? 'Giữa trưa' : 'Chiều muộn';
+  vai?.datGio(v);
 });
 
 fadeBtn?.addEventListener('click', () => {
@@ -251,7 +275,7 @@ fadeBtn?.addEventListener('click', () => {
   fadeBtn.classList.toggle('is-active', state.phai);
   fadeBtn.setAttribute('aria-pressed', String(state.phai));
   if (state.lastResult) renderKetQua(state.lastResult);
-  else vai.capNhat({ phai: state.phai });
+  else vai?.datPhai(state.phai);
 });
 
 modeBtns.forEach(btn => btn.addEventListener('click', () => {

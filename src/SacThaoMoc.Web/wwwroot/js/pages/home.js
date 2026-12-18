@@ -1,5 +1,5 @@
 import { apiGet } from '../shared/api.js';
-import { TamVai } from '../shared/cloth.js';
+import { TamVai3D } from '../shared/vai3d/index.js';
 import { escapeHtml, formatMua, mucBenLabel, nhomMauLabel } from '../shared/color.js';
 
 const HERO_SWATCHES = [...document.querySelectorAll('.hero-swatch-btn')];
@@ -9,18 +9,20 @@ const windBtn = document.getElementById('hero-wind-btn');
 
 let activeIdx = 0;
 let gioBat = true;
-const vai = TamVai.gan(clothEl, {
-  maHex: '#284664',
-  loaiSoi: 'lua',
+let vai = null;
+TamVai3D.gan(clothEl, {
+  vai: [{ maHex: '#284664', loaiSoi: 'lua' }],
   anhSang: 'ban-ngay',
-  gio: true,
-});
+  gio: 0.35,
+  gioThoi: 0.38,
+  bongLa: true,
+}).then((inst) => { vai = inst; });
 
 function chonSwatch(idx) {
   activeIdx = idx % HERO_SWATCHES.length;
   HERO_SWATCHES.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
   const btn = HERO_SWATCHES[activeIdx];
-  vai.capNhat({ maHex: btn.dataset.hex, loaiSoi: btn.dataset.soi });
+  vai?.capNhat(0, { maHex: btn.dataset.hex, loaiSoi: btn.dataset.soi });
   window.FX?.datNen(btn.dataset.nhom || '');
   const clothBox = document.getElementById('hero-cloth');
   if (clothBox) clothBox.style.setProperty('--glow-color', `${btn.dataset.hex}55`);
@@ -41,7 +43,7 @@ windBtn?.addEventListener('click', () => {
   gioBat = !gioBat;
   windBtn.classList.toggle('is-active', gioBat);
   windBtn.setAttribute('aria-pressed', String(gioBat));
-  vai.capNhat({ gio: gioBat });
+  vai?.datGioThoi(gioBat ? 0.38 : 0.08);
 });
 
 function datTrangThai(prefix, state, loiText = '') {
