@@ -1,21 +1,56 @@
 -- =====================================================================
 -- 04-seed-mau-thu-nghiem.sql · Sắc Thảo Mộc · Dữ liệu huấn luyện (T-106)
 -- FILE SINH TỰ ĐỘNG bởi tools/SinhDuLieuMau (seed 42) – đừng sửa tay, hãy sửa tool rồi chạy lại.
--- tong_hop: 400 dòng · du_lieu_goc: 2 dòng
+-- tong_hop: 400 dòng · du_lieu_goc: 37 dòng
 -- Phải chạy SAU 03-seed-nguyen-lieu.sql (cần nguyen_lieu, loai_soi, chat_cam_mau).
 -- Chạy lại được nhiều lần: chỉ xóa các dòng nguon = tong_hop / du_lieu_goc.
 -- =====================================================================
 
 delete from mau_thu_nghiem where nguon in ('tong_hop', 'du_lieu_goc');
 
--- ===== du_lieu_goc (2) =====
+-- ===== du_lieu_goc (37) =====
 insert into mau_thu_nghiem
   (nguyen_lieu_id, loai_soi_id, chat_cam_mau_id, gio_ngam, so_lan_nhung, muc_phoi_sang,
    ma_hex_ket_qua, h, s, l, diem_ben, muc_ben, nguon, trang_thai, ghi_chu)
 select nl.id, v.soi, v.cam, v.gio, v.nhung, v.phoi, v.hex, v.h, v.s, v.l, v.diem, v.muc, v.nguon, 'da_duyet', v.ghi_chu
 from (values
   ('nghe-vang', 1, 4, 1, 1, 1, '#DFB613', 47.9, 84.3, 47.5, 60, 'vua', 'du_lieu_goc', 'Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa nhuộm nghệ không mordant: CIE L*=75.48 a*=1.73 b*=75.44 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 2-3)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi'),
-  ('nghe-vang', 1, 1, 1, 1, 1, '#C09B1F', 46.2, 72.2, 43.7, 70, 'cao', 'du_lieu_goc', 'Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa tiền mordant phèn chua rồi nhuộm nghệ: CIE L*=65.67 a*=2.25 b*=63.55 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 3-4)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi')
+  ('nghe-vang', 1, 1, 1, 1, 1, '#C09B1F', 46.2, 72.2, 43.7, 70, 'cao', 'du_lieu_goc', 'Do K.L. et al. (2024) Pharmaceutics 16(12):1510, doi:10.3390/pharmaceutics16121510, Bảng 1 - lụa tiền mordant phèn chua rồi nhuộm nghệ: CIE L*=65.67 a*=2.25 b*=63.55 đổi sang hex (D65/sRGB); độ bền = TB(ánh sáng 3-4; giặt 3-4)x20; nhuộm 60 phút 70°C nên quy ước ngâm 1 giờ, nhúng 1, chưa phơi'),
+  ('cham-tu-nhien', 2, 2, 6, 3, 2, '#274868', 209.5, 45.5, 28.0, 86, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm bản địa trên lanh bể kiềm tro bếp 3 nước: xanh chàm trầm, bền tốt'),
+  ('cham-tu-nhien', 1, 2, 12, 5, 1, '#19324F', 212.2, 51.9, 20.4, 94, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm bản địa trên lụa 5 nước: xanh đêm sâu, bóng nhẹ'),
+  ('cham-tu-nhien', 3, 4, 2, 1, 4, '#6D8AA4', 208.4, 23.2, 53.5, 64, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm nhạt 1 nước trên cotton, phơi nắng nhiều giảm độ bền'),
+  ('cham-la-nho', 3, 2, 6, 3, 2, '#2B4E84', 216.4, 50.9, 34.3, 82, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ trên cotton 3 nước: xanh lam tươi trầm'),
+  ('cham-la-nho', 4, 2, 12, 4, 2, '#203B6A', 218.1, 53.6, 27.1, 88, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ trên sợi gai dệt tay 4 nước: xanh hải quân sâu'),
+  ('cham-la-nho', 2, 4, 2, 1, 5, '#8299BA', 215.4, 28.9, 62.0, 56, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - chàm lá nhỏ 1 nước trên lanh, phơi gắt phai sáng rõ'),
+  ('cay-lam', 1, 2, 6, 3, 1, '#2F668C', 204.5, 49.7, 36.7, 80, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam trên lụa 3 nước: xanh lam ánh ngọc dịu'),
+  ('cay-lam', 3, 1, 4, 2, 3, '#4C7EA0', 204.3, 35.6, 46.3, 68, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam trên cotton 2 nước: xanh lam nhạt hơi mát'),
+  ('cay-lam', 2, 3, 8, 3, 2, '#2E4A5C', 203.5, 33.3, 27.1, 83, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cây lam hậu xử lý sắt nhẹ: ngả xanh xám khói bền ánh sáng'),
+  ('nghe-vang', 3, 2, 4, 2, 4, '#B96F24', 30.2, 67.4, 43.3, 35, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - nghệ gặp nước tro kiềm ngả cam nâu đất, phơi nắng gắt rất nhanh phai'),
+  ('nghe-vang', 2, 3, 6, 2, 3, '#938136', 48.4, 46.3, 39.4, 49, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - nghệ hãm sắt trên lanh cho vàng rêu xám, bền hơn khi không cầm màu'),
+  ('vo-luu-kho', 3, 1, 8, 2, 2, '#C2953B', 40.0, 53.4, 49.6, 82, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu khô giàu tanin trên cotton cầm phèn: vàng mật ong bền'),
+  ('vo-luu-kho', 2, 3, 10, 3, 2, '#6C693D', 56.2, 27.8, 33.1, 90, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu gặp sắt trên lanh: chuyển xanh ô-liu rêu cổ điển rất bền'),
+  ('vo-luu-kho', 1, 4, 6, 2, 4, '#C9A762', 40.2, 48.8, 58.6, 58, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - vỏ lựu nhuộm mộc trên lụa, phơi nắng nhiều giảm độ bền vừa'),
+  ('cuc-van-tho', 1, 1, 6, 2, 1, '#E0A83A', 39.8, 72.8, 55.3, 74, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ trên lụa cầm phèn: vàng hoa cúc sáng ấm'),
+  ('cuc-van-tho', 3, 4, 3, 1, 4, '#E6C987', 41.7, 65.5, 71.6, 36, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ nhuộm mộc trên cotton 1 nước, phơi nắng mạnh dễ bạc màu'),
+  ('cuc-van-tho', 4, 3, 8, 3, 2, '#8B7939', 46.8, 41.8, 38.4, 77, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cúc vạn thọ trên gai cầm sắt: vàng nâu rêu ấm, bền khá cao'),
+  ('cu-nau', 3, 4, 10, 3, 2, '#845235', 22.0, 42.7, 36.3, 85, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu tự cầm màu bằng tanin trên cotton: nâu đất nung bền'),
+  ('cu-nau', 2, 3, 12, 4, 2, '#4A3224', 22.1, 34.5, 21.6, 95, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu ngâm bùn sắt trên lanh: nâu cánh gián sẫm, rất bền'),
+  ('cu-nau', 1, 1, 6, 2, 1, '#8D5434', 21.6, 46.1, 37.8, 91, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - củ nâu cầm phèn trên lụa: nâu mật ong ấm, bắt màu sâu'),
+  ('la-bang-gia', 4, 3, 8, 2, 2, '#5E573E', 46.9, 20.5, 30.6, 86, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng rụng trên gai hãm sắt: xám khói ngả ô-liu bền'),
+  ('la-bang-gia', 3, 1, 6, 2, 3, '#9D8153', 37.3, 30.8, 47.1, 72, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng rụng trên cotton cầm phèn: vàng nâu mật nhạt'),
+  ('la-bang-gia', 2, 4, 3, 1, 5, '#B9A886', 40.0, 26.7, 62.5, 44, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - lá bàng nhuộm mộc 1 nước trên lanh, phơi gắt nhạt màu còn mức vừa'),
+  ('mac-nua', 1, 3, 8, 3, 1, '#292320', 20.0, 12.3, 14.3, 93, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa trên lụa hãm bùn sắt: nâu đen trầm bóng đẹp'),
+  ('mac-nua', 3, 4, 6, 2, 3, '#5E4D42', 23.6, 17.5, 31.4, 73, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa nhuộm mộc trên cotton: nâu xám ấm, tanin giúp giữ bền'),
+  ('mac-nua', 4, 2, 10, 3, 2, '#41322A', 20.9, 21.5, 21.0, 89, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - quả mặc nưa trên gai cầm tro bếp: nâu đen sậm, sợi đanh chắc'),
+  ('canh-hong-co', 1, 1, 5, 2, 1, '#BF737C', 352.9, 37.3, 60.0, 64, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ trên lụa cầm phèn: hồng tro dịu'),
+  ('canh-hong-co', 2, 2, 6, 2, 2, '#8E7083', 322.0, 11.8, 49.8, 55, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ gặp kiềm tro bếp: ngả tím khói xám dịu'),
+  ('canh-hong-co', 3, 4, 2, 1, 5, '#DFC2C5', 353.8, 31.2, 81.8, 24, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - cánh hồng cổ nhuộm mộc trên cotton, phơi nắng mạnh phai rất nhanh'),
+  ('go-vang-to-moc', 1, 2, 9, 3, 1, '#7C314E', 336.8, 43.4, 33.9, 79, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang gặp tro bếp kiềm trên lụa: tím mận rượu vang sâu'),
+  ('go-vang-to-moc', 3, 1, 6, 2, 2, '#B84A52', 355.6, 43.7, 50.6, 72, 'cao', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang cầm phèn trên cotton: đỏ hồng cánh sen ấm'),
+  ('go-vang-to-moc', 2, 4, 3, 1, 4, '#C57F81', 358.3, 37.6, 63.5, 38, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - gỗ vang không cầm màu 1 nước trên lanh, phơi nhiều bạc thành hồng nhạt nhạy cảm'),
+  ('dau-biec', 1, 1, 4, 2, 1, '#7162AE', 251.8, 31.9, 53.3, 46, 'vua', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc trên lụa cầm phèn: tím xanh dịu, nhạy ánh sáng'),
+  ('dau-biec', 3, 2, 4, 2, 3, '#4F7E85', 187.8, 25.5, 41.6, 34, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc gặp kiềm tro bếp: ngả xanh ngọc xám, kém bền'),
+  ('dau-biec', 2, 4, 2, 1, 4, '#ABA4CC', 250.5, 28.2, 72.2, 18, 'nhay_cam', 'du_lieu_goc', 'Dữ liệu mô phỏng ước lượng (chưa đo thực nghiệm) - đậu biếc nhuộm mộc trên lanh, phơi nắng phai gần như trắng tím nhạt')
 ) as v(slug, soi, cam, gio, nhung, phoi, hex, h, s, l, diem, muc, nguon, ghi_chu)
 join nguyen_lieu nl on nl.slug = v.slug;
 

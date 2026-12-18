@@ -6,7 +6,7 @@
 -- Phải chạy SAU 02-seed-lookup.sql (cần nhom_mau, chat_cam_mau).
 -- Id chất cầm màu: 1 = phèn chua · 2 = nước tro · 3 = bùn sắt · 4 = không
 -- muc_ben_co_so: >= 70 cao · 40–69 vua · < 40 nhay_cam
--- inaturalist_taxon_id: TODO, điền bằng khối UPDATE ở cuối file.
+-- inaturalist_taxon_id: đã tra từ iNaturalist/Wikidata (riêng Diospyros mollis chưa có taxon cấp loài ổn định nên để null).
 -- CHỈ DÙNG KHI PHÁT TRIỂN (truncate ... cascade xóa luôn mẫu thử nghiệm).
 -- =====================================================================
 
@@ -30,7 +30,7 @@ values
  2, 6, 3,
  '1.2 kg cao chàm bể khử / 1 kg vải khô', '25°C – 32°C (bể lên men nguội)',
  'Bể chàm dùng vôi tôi và tro bếp tạo môi trường kiềm khử oxy giúp sắc tố ngấm vào lõi sợi.',
- 84, 'cao', '{5,6,7,8,9,10}', null),
+ 84, 'cao', '{5,6,7,8,9,10}', 343957),
 
 ('cham-la-nho', 'Chàm Lá Nhỏ', 'Indigofera tinctoria', 'lá',
  'Miền Trung · Tây Nguyên · Nam Bộ', 1, '#2F4F82',
@@ -42,7 +42,7 @@ values
  2, 6, 3,
  '1.0 kg bột chàm / 1 kg vải khô', '25°C – 35°C',
  'Cần môi trường kiềm khử; tro bếp hoặc vôi giúp ổn định bể.',
- 80, 'cao', '{6,7,8,9}', null),
+ 80, 'cao', '{6,7,8,9}', 164065),
 
 ('cay-lam', 'Cây Lam (Chàm Nhật)', 'Persicaria tinctoria', 'lá',
  'Miền núi phía Bắc · Đồng bằng Bắc Bộ', 1, '#3A6A8F',
@@ -54,7 +54,7 @@ values
  2, 5, 3,
  '1.0 kg lá lam / 1 kg vải khô', '25°C – 32°C',
  'Dùng môi trường kiềm nhẹ từ tro bếp để giữ màu ổn định.',
- 74, 'cao', '{6,7,8,9}', null),
+ 74, 'cao', '{6,7,8,9}', 915050),
 
 -- ---------- Nhóm 2 · Vàng & Nghệ ấm ----------
 ('nghe-vang', 'Củ Nghệ Vàng', 'Curcuma longa', 'củ',
@@ -67,7 +67,7 @@ values
  1, 4, 2,
  '1.5 kg nghệ tươi / 1 kg vải khô', '55°C – 70°C',
  'Phèn chua giúp tăng liên kết lên lụa; tránh xà phòng kiềm vì dễ làm màu nghệ ngả đỏ nâu.',
- 52, 'vua', '{12,1,2,3}', null),
+ 52, 'vua', '{12,1,2,3}', 119386),
 
 ('vo-luu-kho', 'Vỏ Lựu Phơi Khô', 'Punica granatum', 'vỏ',
  'Ninh Thuận · Lạng Sơn', 2, '#B68934',
@@ -79,7 +79,7 @@ values
  1, 8, 2,
  '0.8 kg vỏ lựu khô / 1 kg vải khô', '70°C – 85°C',
  'Phản ứng rất nhạy với bùn/sắt để tạo tông ô-liu xám rêu bền ánh sáng.',
- 78, 'cao', '{8,9,10,11}', null),
+ 78, 'cao', '{8,9,10,11}', 58300),
 
 ('cuc-van-tho', 'Hoa Cúc Vạn Thọ', 'Tagetes erecta', 'hoa',
  'Lâm Đồng · Đồng bằng sông Cửu Long', 2, '#D8A23B',
@@ -91,7 +91,7 @@ values
  1, 6, 2,
  '1.4 kg hoa tươi / 1 kg vải khô', '65°C – 80°C',
  'Phèn chua giúp màu vàng tươi ổn định và bám đều hơn rõ rệt.',
- 67, 'vua', '{11,12,1,2,3}', null),
+ 67, 'vua', '{11,12,1,2,3}', 79312),
 
 -- ---------- Nhóm 3 · Nâu đất & Gỗ/Vỏ ----------
 ('cu-nau', 'Củ Nâu Rừng', 'Dioscorea cirrhosa', 'củ',
@@ -104,7 +104,7 @@ values
  3, 10, 3,
  '2.0 kg củ nâu tươi / 1 kg vải khô', '30°C – 55°C',
  'Lượng tanin cao tự cầm màu tốt; nhúng thêm bùn sắt cho sắc đen nâu cổ truyền bền vững.',
- 88, 'cao', '{10,11,12,1,2,3}', null),
+ 88, 'cao', '{10,11,12,1,2,3}', 467955),
 
 ('la-bang-gia', 'Lá Bàng Chín Rụng', 'Terminalia catappa', 'lá',
  'Ven biển miền Trung · Đồng bằng Nam Bộ', 3, '#8E7347',
@@ -116,7 +116,7 @@ values
  3, 8, 2,
  '1.8 kg lá bàng tươi / 1 kg vải khô', '75°C – 90°C',
  'Tanin trong lá bàng kết hợp sắt cho độ bền giặt và bền ánh sáng cao.',
- 76, 'cao', '{12,1,2,3}', null),
+ 76, 'cao', '{12,1,2,3}', 62821),
 
 ('mac-nua', 'Quả Mặc Nưa', 'Diospyros mollis', 'quả',
  'Miền núi phía Bắc · Bắc Trung Bộ', 3, '#4A3B32',
@@ -141,7 +141,7 @@ values
  1, 5, 2,
  '1.6 kg cánh hoa tươi / 1 kg vải khô', '50°C – 65°C',
  'Phèn chua giữ tông hồng tro dịu; nước tro làm màu ngả tím xám hoặc xanh khói.',
- 60, 'vua', '{10,11,12,1,2}', null),
+ 60, 'vua', '{10,11,12,1,2}', 133614),
 
 ('go-vang-to-moc', 'Gỗ Vang (Tô Mộc)', 'Biancaea sappan', 'thân',
  'Thừa Thiên Huế · Quảng Trị · Tây Nguyên', 4, '#9E3E4B',
@@ -153,7 +153,7 @@ values
  2, 9, 3,
  '0.6 kg dăm gỗ vang / 1 kg vải khô', '80°C – 95°C',
  'Rất nhạy pH: phèn chua giữ đỏ hồng san hô, nước tro chuyển tím mận đậm.',
- 71, 'cao', '{11,12,1,2,3,4}', null),
+ 71, 'cao', '{11,12,1,2,3,4}', 190054),
 
 ('dau-biec', 'Hoa Đậu Biếc', 'Clitoria ternatea', 'hoa',
  'Trồng phổ biến khắp cả nước', 4, '#6B5CA5',
@@ -165,21 +165,10 @@ values
  1, 3, 2,
  '1.2 kg hoa tươi / 1 kg vải khô', '40°C – 60°C',
  'Phèn chua giúp giữ sắc tím; môi trường kiềm làm ngả xanh lục.',
- 38, 'nhay_cam', '{6,7,8,9,10}', null);
+ 38, 'nhay_cam', '{6,7,8,9,10}', 160759);
 
 -- =====================================================================
--- TODO: điền inaturalist_taxon_id (tra tại inaturalist.org, số cuối của URL /taxa/<số>-...).
--- Thay số ??? rồi chạy khối này, hoặc dán vào lệnh UPDATE từng dòng.
+-- Ghi chú inaturalist_taxon_id (đã điền trực tiếp ở INSERT phía trên):
+--   Biancaea sappan dùng taxon ID 190054 (tên đồng danh Caesalpinia sappan).
+--   Diospyros mollis (mac-nua): để null vì iNaturalist chưa có taxon cấp loài ổn định (chỉ có cấp chi Diospyros = 83434).
 -- =====================================================================
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'cham-tu-nhien';   -- Strobilanthes cusia
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'cham-la-nho';     -- Indigofera tinctoria
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'cay-lam';         -- Persicaria tinctoria
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'cu-nau';          -- Dioscorea cirrhosa
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'la-bang-gia';     -- Terminalia catappa
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'mac-nua';         -- Diospyros mollis
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'nghe-vang';       -- Curcuma longa
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'vo-luu-kho';      -- Punica granatum
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'cuc-van-tho';     -- Tagetes erecta
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'canh-hong-co';    -- Rosa chinensis
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'go-vang-to-moc';  -- Biancaea sappan
--- update nguyen_lieu set inaturalist_taxon_id = ??? where slug = 'dau-biec';        -- Clitoria ternatea
