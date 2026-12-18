@@ -31,6 +31,17 @@
                 <button type="button" class="toggle-pill" id="toggle-fade" aria-pressed="false">Xem sau khi phai</button>
             </div>
 
+            <div class="form-grid-2" style="gap: var(--kc-3);">
+                <div class="field" style="margin:0;">
+                    <label class="field__label" for="ctrl-wind-range"><span>Gió</span><span class="mono" id="val-wind-range">15%</span></label>
+                    <input id="ctrl-wind-range" type="range" min="0" max="100" value="15" />
+                </div>
+                <div class="field" style="margin:0;">
+                    <label class="field__label" for="ctrl-sun-range"><span>Giờ nắng</span><span class="mono" id="val-sun-range">Sáng muộn</span></label>
+                    <input id="ctrl-sun-range" type="range" min="0" max="100" value="35" />
+                </div>
+            </div>
+
             <div class="color-readout fx-glass" id="color-readout">
                 <div class="color-readout__box fx-shadow-colored" id="readout-box" style="background: #2A4F8A;"></div>
                 <div>
