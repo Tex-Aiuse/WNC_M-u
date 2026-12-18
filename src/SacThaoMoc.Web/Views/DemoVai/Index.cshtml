@@ -1,0 +1,103 @@
+@{
+    ViewData["Title"] = "Demo vải 3D";
+}
+
+<section class="demo3d-page">
+    <div class="demo3d-topbar">
+        <button type="button" class="btn btn--secondary btn--sm" id="demo3d-back">← Quay lại</button>
+        <div class="demo3d-title" id="demo3d-meta">Vải nhuộm thực vật 3D</div>
+        <button type="button" class="btn btn--ghost btn--sm" id="demo3d-gust">Thổi gió</button>
+    </div>
+
+    <div class="demo3d-stage" id="demo3d-stage" data-anh-sang="ban-ngay" role="img" aria-label="Trình chiếu tấm vải 3D tương tác">
+        <div class="vai-canvas__fallback" style="--vai-mau: #284664;"></div>
+    </div>
+
+    <div class="demo3d-dock fx-glass">
+        <div class="vai-controls" role="group" aria-label="Ánh sáng trình chiếu">
+            <button type="button" class="toggle-pill is-active" data-demo-light="ban-ngay">Ban ngày</button>
+            <button type="button" class="toggle-pill" data-demo-light="sang-som">Sáng sớm</button>
+            <button type="button" class="toggle-pill" data-demo-light="den-vang">Đèn vàng</button>
+            <button type="button" class="toggle-pill" id="demo3d-fade" aria-pressed="false">Xem sau khi phai</button>
+        </div>
+        <div class="demo3d-sliders">
+            <label class="demo3d-slider">
+                <span>Gió</span>
+                <input id="demo3d-wind" type="range" min="0" max="100" value="25" />
+                <span class="mono" id="demo3d-wind-val">25%</span>
+            </label>
+            <label class="demo3d-slider">
+                <span>Giờ nắng</span>
+                <input id="demo3d-sun" type="range" min="0" max="100" value="35" />
+                <span class="mono" id="demo3d-sun-val">Sáng muộn</span>
+            </label>
+        </div>
+    </div>
+</section>
+
+@section Styles {
+    <style>
+        .demo3d-page {
+            min-height: calc(100vh - var(--chieu-cao-header));
+            display: flex;
+            flex-direction: column;
+            gap: var(--kc-3);
+            padding: var(--kc-3) var(--kc-4) var(--kc-5);
+            max-width: 1280px;
+            margin: 0 auto;
+        }
+        .demo3d-topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--kc-3);
+            flex-wrap: wrap;
+        }
+        .demo3d-title {
+            font-family: var(--font-tieu-de);
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--muc);
+        }
+        .demo3d-stage {
+            position: relative;
+            flex: 1 1 auto;
+            min-height: min(68vh, 640px);
+            border-radius: var(--bo-goc-lon);
+            overflow: hidden;
+            border: 1px solid var(--vien-dam);
+            box-shadow: var(--bong-layered);
+            background: #efe6d5;
+        }
+        .demo3d-dock {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: var(--kc-4);
+            padding: var(--kc-3) var(--kc-4);
+            border-radius: var(--bo-goc);
+            border: 1px solid var(--vien);
+        }
+        .demo3d-sliders {
+            display: flex;
+            flex-wrap: wrap;
+            gap: var(--kc-4);
+            align-items: center;
+        }
+        .demo3d-slider {
+            display: flex;
+            align-items: center;
+            gap: var(--kc-2);
+            font-size: var(--co-nho);
+            color: var(--muc);
+        }
+        .demo3d-slider input[type="range"] {
+            width: 120px;
+        }
+    </style>
+}
+
+@section Scripts {
+    <script type="module" src="~/js/pages/demo-vai.js" asp-append-version="true"></script>
+}

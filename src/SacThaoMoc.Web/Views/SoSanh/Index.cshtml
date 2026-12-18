@@ -74,19 +74,25 @@
 
         <div id="cmp-warn" class="compare-warn an-tam" role="alert">Hai loại sợi đang trùng nhau. Hãy chọn hai loại sợi khác nhau để so sánh.</div>
 
-        <div class="card fx-shadow-layered" style="margin-bottom: var(--kc-6);">
-            <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:var(--kc-3); margin-bottom: var(--kc-3);">
-                <div style="display:flex; align-items:center; gap:var(--kc-2);">
-                    <h2 id="cmp-title-a" style="margin:0; font-size: 1.2rem;">Lụa tơ tằm</h2>
+        <div class="compare-stage">
+            <div class="card">
+                <div class="compare-col__head">
+                    <h2 id="cmp-title-a" style="margin:0; font-size: 1.35rem;">Lụa tơ tằm</h2>
                     <span class="badge badge--neutral" id="cmp-badge-a">—</span>
                 </div>
-                <div style="display:flex; align-items:center; gap:var(--kc-2);">
-                    <h2 id="cmp-title-b" style="margin:0; font-size: 1.2rem;">Vải lanh (Linen)</h2>
-                    <span class="badge badge--neutral" id="cmp-badge-b">—</span>
+                <div class="vai-canvas vai-canvas--sm" id="cmp-cloth-a" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải sợi A">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
                 </div>
             </div>
-            <div class="vai-canvas vai-canvas--sm" id="cmp-cloth-stage" data-anh-sang="ban-ngay" role="img" aria-label="Hai tấm vải sợi A và sợi B treo chung thanh đồng">
-                <div class="vai-canvas__fallback" style="--vai-mau: #2A4F8A;"></div>
+            <div class="card">
+                <div class="compare-col__head">
+                    <h2 id="cmp-title-b" style="margin:0; font-size: 1.35rem;">Vải lanh (Linen)</h2>
+                    <span class="badge badge--neutral" id="cmp-badge-b">—</span>
+                </div>
+                <div class="vai-canvas vai-canvas--sm" id="cmp-cloth-b" data-anh-sang="ban-ngay" role="img" aria-label="Tấm vải sợi B">
+                    <div class="vai-canvas__fallback" style="--vai-mau: #3E6294;"></div>
+                    <a class="vai-demo-btn" id="cmp-demo-btn" href="/demo-vai?mau=%232A4F8A&soi=lua&mauB=%233E6294&soiB=lanh">Demo vải 3D</a>
+                </div>
             </div>
         </div>
 

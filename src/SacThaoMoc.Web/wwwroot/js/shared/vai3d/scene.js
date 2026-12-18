@@ -33,10 +33,10 @@ export function taoKhungCanhThree(container, { soTamVai = 1 } = {}) {
   scene.environmentIntensity = 0.55;
 
   // Camera nghiêng nhẹ nhìn từ hơi chếch phải để thấy chiều sâu nếp vải & bóng đổ tường
-  const fov = soTamVai > 1 ? 40 : 36;
+  const fov = soTamVai > 1 ? 42 : 38;
   const camera = new THREE.PerspectiveCamera(fov, width / height, 0.1, 20);
-  camera.position.set(soTamVai > 1 ? 0.16 : 0.22, 0.16, soTamVai > 1 ? 4.35 : 3.55);
-  camera.lookAt(0, 0.06, -0.08);
+  camera.position.set(soTamVai > 1 ? 0.14 : 0.18, 0.18, soTamVai > 1 ? 4.45 : 3.72);
+  camera.lookAt(0, 0.04, -0.08);
 
   const ro = new ResizeObserver(() => {
     const r = container.getBoundingClientRect();

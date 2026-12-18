@@ -41,7 +41,7 @@ export const TamVai3D = {
 
     const TUONG_Z = -0.32;
     const VAI_Z = -0.05;
-    const ROD_Y = 1.24;
+    const ROD_Y = 1.10;
 
     const ctx = taoKhungCanhThree(container, { soTamVai: soTam });
     const env = taoAnhSangVaTuong(ctx.scene, {

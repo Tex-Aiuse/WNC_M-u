@@ -1,6 +1,6 @@
 import { apiGet, apiPost } from '../shared/api.js';
 import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
-import { TamVai3D } from '../shared/vai3d/index.js';
+import { TamVai } from '../shared/cloth.js';
 import { escapeHtml, mucBenLabel, tenSoi } from '../shared/color.js';
 import { showToast } from '../shared/toast.js';
 
@@ -15,17 +15,25 @@ const cachPhaEl = document.getElementById('cmp-cach-pha');
 const lightBtns = [...document.querySelectorAll('[data-cmp-light]')];
 const windBtn = document.getElementById('cmp-wind');
 
-let canh3D = null;
-TamVai3D.gan(document.getElementById('cmp-cloth-stage'), {
-  vai: [
-    { maHex: '#2A4F8A', loaiSoi: 'lua' },
-    { maHex: '#3E6294', loaiSoi: 'lanh' },
-  ],
-  anhSang: 'ban-ngay',
-  gio: 0.35,
-  gioThoi: 0.16,
-  bongLa: true,
-}).then((inst) => { canh3D = inst; });
+const vaiA = TamVai.gan(document.getElementById('cmp-cloth-a'), { maHex: '#2A4F8A', loaiSoi: 'lua', anhSang: 'ban-ngay' });
+const vaiB = TamVai.gan(document.getElementById('cmp-cloth-b'), { maHex: '#3E6294', loaiSoi: 'lanh', anhSang: 'ban-ngay' });
+const cmpDemoBtn = document.getElementById('cmp-demo-btn');
+let lastHexA = '#2A4F8A';
+let lastHexB = '#3E6294';
+
+function capNhatLinkDemo() {
+  if (!cmpDemoBtn) return;
+  const qs = new URLSearchParams({
+    mau: lastHexA,
+    soi: soiASelect.value,
+    mauB: lastHexB,
+    soiB: soiBSelect.value,
+    anhSang,
+    ten: 'So sánh 2 sợi',
+    returnUrl: window.location.pathname + window.location.search,
+  });
+  cmpDemoBtn.href = `/demo-vai?${qs.toString()}`;
+}
 
 let anhSang = 'ban-ngay';
 let gio = false;
@@ -109,9 +117,11 @@ async function chaySoSanh() {
       cachPhaEl.classList.toggle('an-tam', !res.a.cachPha);
     }
 
-    canh3D?.capNhat(0, { maHex: res.a.maHex, loaiSoi: soiA });
-    canh3D?.capNhat(1, { maHex: res.b.maHex, loaiSoi: soiB });
-    canh3D?.datAnhSang(anhSang);
+    lastHexA = res.a.maHex;
+    lastHexB = res.b.maHex;
+    vaiA.capNhat({ maHex: res.a.maHex, loaiSoi: soiA, anhSang, gio });
+    vaiB.capNhat({ maHex: res.b.maHex, loaiSoi: soiB, anhSang, gio });
+    capNhatLinkDemo();
 
     const badgeA = document.getElementById('cmp-badge-a');
     badgeA.className = `badge badge--${res.a.mucBen}`;
@@ -187,14 +197,17 @@ async function khoiTao() {
 lightBtns.forEach(btn => btn.addEventListener('click', () => {
   anhSang = btn.dataset.cmpLight;
   lightBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-  canh3D?.datAnhSang(anhSang);
+  vaiA.capNhat({ anhSang });
+  vaiB.capNhat({ anhSang });
+  capNhatLinkDemo();
 }));
 
 windBtn?.addEventListener('click', () => {
   gio = !gio;
   windBtn.classList.toggle('is-active', gio);
   windBtn.setAttribute('aria-pressed', String(gio));
-  canh3D?.datGioThoi(gio ? 0.5 : 0.16);
+  vaiA.capNhat({ gio });
+  vaiB.capNhat({ gio });
 });
 
 khoiTao();

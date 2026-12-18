@@ -103,3 +103,30 @@
   border-color: var(--cham);
   color: var(--trang);
 }
+
+.vai-demo-btn {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--bo-tron);
+  background: rgba(255, 252, 246, 0.88);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(43, 42, 38, 0.16);
+  color: var(--muc);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--bong-nhe);
+  transition: transform var(--t-nhanh) var(--ease-vai), background-color var(--t-nhanh) var(--ease-vai);
+}
+
+.vai-demo-btn:hover {
+  transform: translateY(-1px);
+  background: var(--nen-noi);
+  color: var(--cham);
+}

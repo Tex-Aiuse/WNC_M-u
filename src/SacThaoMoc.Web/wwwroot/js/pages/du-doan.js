@@ -1,5 +1,5 @@
 import { apiGet, apiPost } from '../shared/api.js';
-import { TamVai3D } from '../shared/vai3d/index.js';
+import { TamVai } from '../shared/cloth.js';
 import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
 import { escapeHtml, hexToHsl, hexToRgb, mucBenLabel } from '../shared/color.js';
 import { taoModal } from '../shared/modal.js';
@@ -32,21 +32,30 @@ const state = {
   lastResult: null,
 };
 
-const windRange = document.getElementById('ctrl-wind-range');
-const sunRange = document.getElementById('ctrl-sun-range');
+const predictDemoBtn = document.getElementById('predict-demo-btn');
 
-let vai = null;
-TamVai3D.gan(document.getElementById('predict-cloth'), {
-  vai: [{ maHex: '#2A4F8A', maHexPhai: '#5B7BA8', loaiSoi: state.loaiSoi }],
+const vai = TamVai.gan(document.getElementById('predict-cloth'), {
+  maHex: '#2A4F8A',
+  maHexPhai: '#5B7BA8',
+  loaiSoi: state.loaiSoi,
   anhSang: state.anhSang,
-  gio: 0.35,
-  gioThoi: 0.15,
-  bongLa: true,
+  gio: false,
   phai: false,
-}).then((inst) => {
-  vai = inst;
-  if (state.lastResult) renderKetQua(state.lastResult);
 });
+
+function capNhatLinkDemo(res) {
+  if (!predictDemoBtn) return;
+  const qs = new URLSearchParams({
+    mau: res?.maHex || '#2A4F8A',
+    mauPhai: res?.maHexPhaiMau || '#5B7BA8',
+    soi: state.loaiSoi,
+    anhSang: state.anhSang,
+    phai: state.phai ? '1' : '0',
+    ten: res?.tenSacDo || '',
+    returnUrl: window.location.pathname + window.location.search,
+  });
+  predictDemoBtn.href = `/demo-vai?${qs.toString()}`;
+}
 
 const boPhaMau = taoBoPhaMau(document.getElementById('bo-pha-mau'), {
   onChange: (mix) => {
@@ -106,13 +115,15 @@ function renderKetQua(res) {
   const rgb = hexToRgb(displayHex);
   const hsl = hexToHsl(displayHex);
 
-  vai?.capNhat(0, {
+  vai.capNhat({
     maHex: res.maHex,
     maHexPhai: res.maHexPhaiMau,
     loaiSoi: state.loaiSoi,
     anhSang: state.anhSang,
+    gio: state.gio,
     phai: state.phai,
   });
+  capNhatLinkDemo(res);
 
   const box = document.getElementById('readout-box');
   box.style.background = displayHex;
@@ -242,32 +253,15 @@ cmBtns.forEach(btn => btn.addEventListener('click', () => {
 lightBtns.forEach(btn => btn.addEventListener('click', () => {
   state.anhSang = btn.dataset.light;
   lightBtns.forEach(b => b.classList.toggle('is-active', b === btn));
-  vai?.datAnhSang(state.anhSang);
+  vai.capNhat({ anhSang: state.anhSang });
+  capNhatLinkDemo(state.lastResult);
 }));
 
 windBtn?.addEventListener('click', () => {
   state.gio = !state.gio;
   windBtn.classList.toggle('is-active', state.gio);
   windBtn.setAttribute('aria-pressed', String(state.gio));
-  const v = state.gio ? 0.55 : 0.15;
-  if (windRange) windRange.value = String(Math.round(v * 100));
-  const valEl = document.getElementById('val-wind-range');
-  if (valEl) valEl.textContent = `${Math.round(v * 100)}%`;
-  vai?.datGioThoi(v);
-});
-
-windRange?.addEventListener('input', () => {
-  const pct = Number(windRange.value);
-  const valEl = document.getElementById('val-wind-range');
-  if (valEl) valEl.textContent = `${pct}%`;
-  vai?.datGioThoi(pct / 100);
-});
-
-sunRange?.addEventListener('input', () => {
-  const v = Number(sunRange.value) / 100;
-  const valEl = document.getElementById('val-sun-range');
-  if (valEl) valEl.textContent = v < 0.3 ? 'Sáng sớm' : v < 0.7 ? 'Giữa trưa' : 'Chiều muộn';
-  vai?.datGio(v);
+  vai.capNhat({ gio: state.gio });
 });
 
 fadeBtn?.addEventListener('click', () => {
@@ -275,7 +269,8 @@ fadeBtn?.addEventListener('click', () => {
   fadeBtn.classList.toggle('is-active', state.phai);
   fadeBtn.setAttribute('aria-pressed', String(state.phai));
   if (state.lastResult) renderKetQua(state.lastResult);
-  else vai?.datPhai(state.phai);
+  else vai.capNhat({ phai: state.phai });
+  capNhatLinkDemo(state.lastResult);
 });
 
 modeBtns.forEach(btn => btn.addEventListener('click', () => {
