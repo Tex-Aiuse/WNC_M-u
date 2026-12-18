@@ -1,4 +1,3 @@
-// TODO(M1): hoàn thiện đồng bộ URL query, debounce tìm kiếm 300ms và kiểm thử bộ lọc (T-502, T-503)
 import { apiGet } from '../shared/api.js';
 import { escapeHtml, formatMua, mucBenLabel, nhomMauLabel } from '../shared/color.js';
 import { showToast } from '../shared/toast.js';
@@ -20,6 +19,8 @@ const state = {
   trang: 1,
   kichThuoc: 12,
 };
+
+let activeController = null;
 
 function datTrangThai(mode, msg = '') {
   document.getElementById('catalog-tt-loading')?.classList.toggle('an-tam', mode !== 'loading');
@@ -46,15 +47,26 @@ function docUrl() {
   chips.forEach(c => c.classList.toggle('is-active', c.dataset.nhom === state.nhomMau));
 }
 
-function ghiUrl() {
+function buildUrlQuery() {
   const sp = new URLSearchParams();
   if (state.nhomMau) sp.set('nhomMau', state.nhomMau);
   if (state.mua) sp.set('mua', state.mua);
   if (state.q) sp.set('q', state.q);
   if (state.sapXep && state.sapXep !== 'ten') sp.set('sapXep', state.sapXep);
   if (state.trang > 1) sp.set('trang', String(state.trang));
-  const qs = sp.toString();
-  window.history.replaceState(null, '', qs ? `?${qs}` : window.location.pathname);
+  return sp.toString();
+}
+
+function ghiUrl(push = false) {
+  const qs = buildUrlQuery();
+  const nextUrl = qs ? `?${qs}` : window.location.pathname;
+  const currentUrl = `${window.location.pathname}${window.location.search}`;
+  if (nextUrl === currentUrl || (qs && `?${qs}` === window.location.search)) return;
+  if (push) {
+    window.history.pushState({ ...state }, '', nextUrl);
+  } else {
+    window.history.replaceState({ ...state }, '', nextUrl);
+  }
 }
 
 function renderCard(nl) {
@@ -100,8 +112,14 @@ function renderPagination(trang, kichThuoc, tongSo) {
   paginationEl.innerHTML = btns.join('');
 }
 
-async function taiDanhSach() {
-  ghiUrl();
+async function taiDanhSach(pushHistory = false) {
+  if (activeController) {
+    activeController.abort();
+  }
+  activeController = new AbortController();
+  const { signal } = activeController;
+
+  ghiUrl(pushHistory);
   const hasFilter = Boolean(state.nhomMau || state.mua || state.q);
   resetBtn?.classList.toggle('an-tam', !hasFilter);
 
@@ -116,10 +134,12 @@ async function taiDanhSach() {
   if (state.sapXep) sp.set('sapXep', state.sapXep);
 
   try {
-    const data = await apiGet(`/api/nguyen-lieu?${sp.toString()}`);
+    const data = await apiGet(`/api/nguyen-lieu?${sp.toString()}`, { signal });
     const items = data?.items || [];
     const tongSo = data?.tongSo ?? 0;
-    countEl.textContent = `Hiển thị ${items.length} / ${tongSo} nguyên liệu`;
+    const tongCongThuc = items.reduce((sum, nl) => sum + (nl.soCongThuc ?? 0), 0);
+    const nhomText = state.nhomMau ? ` thuộc nhóm "${nhomMauLabel(state.nhomMau)}"` : '';
+    countEl.textContent = `Hiển thị ${items.length} / ${tongSo} nguyên liệu${nhomText} · ${tongCongThuc} công thức mẫu`;
 
     if (items.length === 0) {
       datTrangThai('rong');
@@ -130,6 +150,7 @@ async function taiDanhSach() {
     renderPagination(data.trang, data.kichThuoc, tongSo);
     datTrangThai('ok');
   } catch (err) {
+    if (signal.aborted) return;
     countEl.textContent = 'Không tải được dữ liệu';
     datTrangThai('loi', err.message);
     showToast(err.message, 'error');
@@ -141,7 +162,7 @@ chips.forEach(chip => {
     state.nhomMau = chip.dataset.nhom || '';
     state.trang = 1;
     chips.forEach(c => c.classList.toggle('is-active', c === chip));
-    taiDanhSach();
+    taiDanhSach(true);
   });
 });
 
@@ -151,27 +172,27 @@ qInput?.addEventListener('input', () => {
   searchTimer = window.setTimeout(() => {
     state.q = qInput.value.trim();
     state.trang = 1;
-    taiDanhSach();
+    taiDanhSach(true);
   }, 300);
 });
 
 muaSelect?.addEventListener('change', () => {
   state.mua = muaSelect.value;
   state.trang = 1;
-  taiDanhSach();
+  taiDanhSach(true);
 });
 
 sortSelect?.addEventListener('change', () => {
   state.sapXep = sortSelect.value;
   state.trang = 1;
-  taiDanhSach();
+  taiDanhSach(true);
 });
 
 paginationEl?.addEventListener('click', (e) => {
   const btn = e.target.closest('[data-page]');
   if (!btn || btn.disabled) return;
   state.trang = Number(btn.dataset.page);
-  taiDanhSach();
+  taiDanhSach(true);
   window.scrollTo({ top: 0, behavior: 'smooth' });
 });
 
@@ -185,10 +206,15 @@ resetBtn?.addEventListener('click', () => {
   muaSelect.value = '';
   sortSelect.value = 'ten';
   chips.forEach(c => c.classList.toggle('is-active', c.dataset.nhom === ''));
-  taiDanhSach();
+  taiDanhSach(true);
 });
 
-document.querySelector('#catalog-tt-loi [data-retry]')?.addEventListener('click', taiDanhSach);
+window.addEventListener('popstate', () => {
+  docUrl();
+  taiDanhSach(false);
+});
+
+document.querySelector('#catalog-tt-loi [data-retry]')?.addEventListener('click', () => taiDanhSach(false));
 
 docUrl();
-taiDanhSach();
+taiDanhSach(false);

@@ -97,10 +97,10 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-501 | Service lọc nhóm màu + mùa thu hái (tháng) + tìm tên, sắp xếp, phân trang phía server | `Core/Services/NguyenLieuService.cs`, `Data/Repositories/NguyenLieuRepository.cs` | `feat(nguyen-lieu): lọc nguyên liệu theo nhóm màu và mùa thu hái` | Kết hợp được nhiều bộ lọc; truy vấn không N+1 | M | ☐ |
-| T-502 | Gắn trang: chip nhóm màu, chọn mùa, ô tìm kiếm (debounce 300ms), đồng bộ URL query | `js/pages/nguyen-lieu.js` | `feat(nguyen-lieu): gắn bộ lọc và phân trang vào trang danh mục` | F5 giữ nguyên bộ lọc; nút Back hoạt động | M | ☐ |
-| T-503 | UC7: lọc công thức theo nhóm màu mong muốn ở danh mục (thêm `soCongThuc` mỗi thẻ) | `NguyenLieuService.cs`, `nguyen-lieu.js` | `feat(nguyen-lieu): lọc công thức theo nhóm màu chàm lam, vàng nghệ, nâu đất, hồng` | Thẻ hiện số công thức mẫu theo nhóm | S | ☐ |
-| T-504 | Trạng thái rỗng/lỗi, test service | `tests/NguyenLieuServiceTests.cs` | `test(nguyen-lieu): thêm kiểm thử bộ lọc nguyên liệu` | ≥ 6 test xanh | S | ☐ |
+| T-501 | Service lọc nhóm màu + mùa thu hái (tháng) + tìm tên, sắp xếp, phân trang phía server | `Core/Services/NguyenLieuService.cs`, `Data/Repositories/NguyenLieuRepository.cs` | `feat(nguyen-lieu): lọc nguyên liệu theo nhóm màu và mùa thu hái` | Kết hợp được nhiều bộ lọc; truy vấn không N+1 | M | ☑ |
+| T-502 | Gắn trang: chip nhóm màu, chọn mùa, ô tìm kiếm (debounce 300ms), đồng bộ URL query | `js/pages/nguyen-lieu.js` | `feat(nguyen-lieu): gắn bộ lọc và phân trang vào trang danh mục` | F5 giữ nguyên bộ lọc; nút Back hoạt động | M | ☑ |
+| T-503 | UC7: lọc công thức theo nhóm màu mong muốn ở danh mục (thêm `soCongThuc` mỗi thẻ) | `NguyenLieuService.cs`, `nguyen-lieu.js` | `feat(nguyen-lieu): lọc công thức theo nhóm màu chàm lam, vàng nghệ, nâu đất, hồng` | Thẻ hiện số công thức mẫu theo nhóm | S | ☑ |
+| T-504 | Trạng thái rỗng/lỗi, test service | `tests/NguyenLieuServiceTests.cs` | `test(nguyen-lieu): thêm kiểm thử bộ lọc nguyên liệu` | ≥ 6 test xanh | S | ☑ |
 
 ### M2 · `feature/chi-tiet` · UC2
 
