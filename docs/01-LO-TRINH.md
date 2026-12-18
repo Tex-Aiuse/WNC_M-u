@@ -81,9 +81,9 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | Commit | Xong khi | TT |
 |---|---|---|---|---|
-| T-401 | README: cách chạy, biến môi trường, quy trình nhánh/PR | `docs(readme): thêm hướng dẫn chạy và quy trình làm việc` | Thành viên mới chạy được trong ≤ 15 phút | ☐ |
+| T-401 | README: cách chạy, biến môi trường, quy trình nhánh/PR | `docs(readme): thêm hướng dẫn chạy và quy trình làm việc` | Thành viên mới chạy được trong ≤ 15 phút | ☑ |
 | T-402 | Tạo issue/board cho từng task GĐ5, gán người, gắn nhãn nhánh | _(không commit)_ | Mỗi người thấy đúng danh sách việc của mình | ☐ |
-| T-403 | Gộp `ui-shell`, `api-core`, `database` vào `develop`; tag `v0.1-khung` | `chore(release): gắn tag v0.1-khung` | `develop` chạy được toàn bộ 6 trang bằng stub | ☐ |
+| T-403 | Gộp `ui-shell`, `api-core`, `database` vào `develop`; tag `v0.1-khung` | `chore(release): gắn tag v0.1-khung` | `develop` chạy được toàn bộ 6 trang bằng stub | ☑ |
 | T-404 | Gửi nhóm: link repo + `docs/00-AI-CONTEXT.md` + bảng phân nhánh dưới đây | _(không commit)_ | Cả nhóm xác nhận đã clone và chạy được | ☐ |
 
 ---
