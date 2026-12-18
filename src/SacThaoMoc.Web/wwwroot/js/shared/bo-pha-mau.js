@@ -90,7 +90,10 @@ export function taoBoPhaMau(container, { nguyenLieus = [], onChange = () => {} }
         soLanNhung: Number(x.soLanNhung) || 2,
       }));
     }
-    chuanHoaTiLe();
+    const sum = state.items.reduce((s, it) => s + it.tiLe, 0);
+    if (state.cheDo === 'tron' && sum !== 100) {
+      chuanHoaTiLe();
+    }
     render();
   }
 

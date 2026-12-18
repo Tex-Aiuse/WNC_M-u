@@ -8,19 +8,16 @@
 <section class="page-header">
     <div class="container">
         <span class="eyebrow">Đối chiếu sắc độ</span>
-        <h1 data-fx="reveal">So sánh một nguyên liệu trên hai loại sợi</h1>
-        <p>Đặt hai nền vải cạnh nhau dưới cùng ánh sáng và gió để thấy rõ sự khác biệt về độ sâu màu và độ bền.</p>
+        <h1 data-fx="reveal">So sánh sắc độ trên hai loại sợi</h1>
+        <p>Chọn nguyên liệu đơn hoặc phối nhiều nguyên liệu (trộn chung / chồng lớp), đặt hai nền vải cạnh nhau dưới cùng ánh sáng và gió.</p>
     </div>
 </section>
 
 <section class="section">
     <div class="container">
         <div class="card fx-glass" style="margin-bottom: var(--kc-6);">
+            <div id="cmp-bo-pha-mau" style="margin-bottom: var(--kc-4);"></div>
             <div class="compare-controls" style="margin-bottom: 0;">
-                <div class="field">
-                    <label class="field__label" for="cmp-nl">Nguyên liệu</label>
-                    <select id="cmp-nl" class="field__select"></select>
-                </div>
                 <div class="field">
                     <label class="field__label" for="cmp-soi-a">Loại sợi A</label>
                     <select id="cmp-soi-a" class="field__select">
@@ -72,6 +69,7 @@
                 <button type="button" class="toggle-pill" data-cmp-light="den-vang">Đèn vàng</button>
                 <button type="button" class="toggle-pill" id="cmp-wind" aria-pressed="false">Gió nhẹ</button>
             </div>
+            <p id="cmp-cach-pha" class="text-small text-muted an-tam" style="margin: var(--kc-3) 0 0;"></p>
         </div>
 
         <div id="cmp-warn" class="compare-warn an-tam" role="alert">Hai loại sợi đang trùng nhau. Hãy chọn hai loại sợi khác nhau để so sánh.</div>

@@ -810,3 +810,68 @@ input[type="range"] {
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+/* ===== Bộ pha màu 2.0 (Luồng C) ===== */
+.mix-box {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-3);
+}
+
+.mix-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--kc-2);
+}
+
+.mix-palette-bar {
+  display: flex;
+  height: 12px;
+  border-radius: var(--bo-tron);
+  overflow: hidden;
+  border: 1px solid rgba(43, 42, 38, 0.14);
+  background: var(--nen-chim);
+}
+
+.mix-palette-seg {
+  transition: flex var(--t-nhanh) var(--ease-vai), background-color var(--t-nhanh) var(--ease-vai);
+}
+
+.mix-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-2);
+}
+
+.mix-row {
+  padding: var(--kc-2) var(--kc-3);
+  border-radius: var(--bo-goc-nho);
+  border: 1px solid var(--vien);
+  background: rgba(255, 252, 246, 0.65);
+  display: flex;
+  flex-direction: column;
+  gap: var(--kc-2);
+}
+
+.mix-row__top {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-2);
+}
+
+.mix-row__top .field__select {
+  flex: 1;
+  min-width: 0;
+}
+
+.mix-row__sub {
+  display: flex;
+  align-items: center;
+  gap: var(--kc-3);
+}
+
+.mix-row__sub input[type="range"] {
+  flex: 1;
+}

@@ -1,9 +1,9 @@
 import { apiGet, apiPost } from '../shared/api.js';
+import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
 import { TamVai } from '../shared/cloth.js';
 import { escapeHtml, mucBenLabel, tenSoi } from '../shared/color.js';
 import { showToast } from '../shared/toast.js';
 
-const nlSelect = document.getElementById('cmp-nl');
 const soiASelect = document.getElementById('cmp-soi-a');
 const soiBSelect = document.getElementById('cmp-soi-b');
 const cmSelect = document.getElementById('cmp-cm');
@@ -11,6 +11,7 @@ const ngamInput = document.getElementById('cmp-ngam');
 const nhungInput = document.getElementById('cmp-nhung');
 const phoiInput = document.getElementById('cmp-phoi');
 const warnEl = document.getElementById('cmp-warn');
+const cachPhaEl = document.getElementById('cmp-cach-pha');
 const lightBtns = [...document.querySelectorAll('[data-cmp-light]')];
 const windBtn = document.getElementById('cmp-wind');
 
@@ -19,14 +20,18 @@ const vaiB = TamVai.gan(document.getElementById('cmp-cloth-b'), { maHex: '#3E629
 
 let anhSang = 'ban-ngay';
 let gio = false;
-let cheDo = 'don';
-let thanhPhan = null;
 let activeController = null;
 let debounceTimer = 0;
 
+const boPhaMau = taoBoPhaMau(document.getElementById('cmp-bo-pha-mau'), {
+  nguyenLieus: [],
+  onChange: () => lenLichSoSanh(),
+});
+
 function docUrl() {
   const sp = new URLSearchParams(window.location.search);
-  cheDo = sp.get('cheDo') || 'don';
+  const cheDo = sp.get('cheDo') || 'don';
+  let thanhPhan = null;
   if (sp.get('tp')) {
     try { thanhPhan = JSON.parse(sp.get('tp')); } catch { thanhPhan = null; }
   }
@@ -42,7 +47,7 @@ function docUrl() {
   if (sp.get('nhung')) nhungInput.value = sp.get('nhung');
   if (sp.get('phoi')) phoiInput.value = sp.get('phoi');
   capNhatNhan();
-  return sp.get('nl') || '';
+  return { nl: sp.get('nl') || '', cheDo, thanhPhan };
 }
 
 function capNhatNhan() {
@@ -77,10 +82,11 @@ async function chaySoSanh() {
   const { signal } = activeController;
 
   try {
+    const mix = boPhaMau.layDuLieu();
     const res = await apiPost('/api/so-sanh', {
-      nguyenLieu: nlSelect.value || 'cham-tu-nhien',
-      cheDo,
-      thanhPhan: cheDo === 'don' ? null : thanhPhan,
+      nguyenLieu: mix.nguyenLieu || 'cham-tu-nhien',
+      cheDo: mix.cheDo,
+      thanhPhan: mix.thanhPhan,
       soiA,
       soiB,
       chatCamMau: cmSelect.value,
@@ -88,6 +94,11 @@ async function chaySoSanh() {
       soLanNhung: Number(nhungInput.value),
       mucPhoiSang: Number(phoiInput.value),
     }, { signal });
+
+    if (cachPhaEl) {
+      cachPhaEl.textContent = res.a.cachPha ? `Cách pha: ${res.a.cachPha}` : '';
+      cachPhaEl.classList.toggle('an-tam', !res.a.cachPha);
+    }
 
     vaiA.capNhat({ maHex: res.a.maHex, loaiSoi: soiA, anhSang, gio });
     vaiB.capNhat({ maHex: res.b.maHex, loaiSoi: soiB, anhSang, gio });
@@ -134,19 +145,30 @@ async function chaySoSanh() {
 }
 
 async function khoiTao() {
-  const nlFromUrl = docUrl();
+  const urlState = docUrl();
   try {
     const data = await apiGet('/api/nguyen-lieu?kichThuoc=50');
     const items = data?.items || [];
-    nlSelect.innerHTML = items.map(nl => `<option value="${escapeHtml(nl.slug)}">${escapeHtml(nl.ten)}</option>`).join('');
-    if (nlFromUrl && items.some(i => i.slug === nlFromUrl)) nlSelect.value = nlFromUrl;
+    boPhaMau.setNguyenLieus(items);
+    if (urlState.cheDo !== 'don' && Array.isArray(urlState.thanhPhan) && urlState.thanhPhan.length >= 2) {
+      boPhaMau.setState({
+        cheDo: urlState.cheDo,
+        items: urlState.thanhPhan.map(tp => ({
+          slug: tp.nguyenLieu,
+          tiLe: tp.tiLe ?? 50,
+          soLanNhung: tp.soLanNhung ?? 2,
+        })),
+      });
+    } else if (urlState.nl && items.some(i => i.slug === urlState.nl)) {
+      boPhaMau.setState({ cheDo: 'don', items: [{ slug: urlState.nl, tiLe: 100, soLanNhung: 2 }] });
+    }
   } catch (err) {
     showToast(err.message, 'error');
   }
   chaySoSanh();
 }
 
-[nlSelect, soiASelect, soiBSelect, cmSelect].forEach(el => el?.addEventListener('change', chaySoSanh));
+[soiASelect, soiBSelect, cmSelect].forEach(el => el?.addEventListener('change', chaySoSanh));
 [ngamInput, nhungInput, phoiInput].forEach(el => el?.addEventListener('input', () => {
   capNhatNhan();
   lenLichSoSanh();

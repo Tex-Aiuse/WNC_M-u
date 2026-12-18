@@ -1,4 +1,5 @@
 import { apiDelete, apiGet, apiPost } from '../shared/api.js';
+import { taoBoPhaMau } from '../shared/bo-pha-mau.js';
 import { escapeHtml, formatDateVi, mucBenLabel, nhomMauLabel, tenCamMau, tenSoi } from '../shared/color.js';
 import { taoModal } from '../shared/modal.js';
 import { showToast } from '../shared/toast.js';
@@ -9,6 +10,7 @@ const modalExp = taoModal(document.getElementById('modal-exp'));
 const formExp = document.getElementById('form-exp');
 const colorPicker = document.getElementById('exp-color-picker');
 const hexInput = document.getElementById('exp-hex');
+const expBoPhaMau = taoBoPhaMau(document.getElementById('exp-bo-pha-mau'), { nguyenLieus: [] });
 
 let nhomMau = '';
 
@@ -95,12 +97,11 @@ chips.forEach(chip => chip.addEventListener('click', () => {
 }));
 
 async function taiNguyenLieuChoModal() {
-  const sel = document.getElementById('exp-nl');
   try {
     const data = await apiGet('/api/nguyen-lieu?kichThuoc=50');
-    sel.innerHTML = (data?.items || []).map(nl => `<option value="${escapeHtml(nl.slug)}">${escapeHtml(nl.ten)}</option>`).join('');
+    expBoPhaMau?.setNguyenLieus(data?.items || []);
   } catch {
-    sel.innerHTML = '<option value="cham-tu-nhien">Lá Chàm Bản Địa</option>';
+    expBoPhaMau?.setNguyenLieus([{ slug: 'cham-tu-nhien', ten: 'Lá Chàm Bản Địa', maHexGoc: '#284664' }]);
   }
 }
 
@@ -127,8 +128,11 @@ formExp?.addEventListener('submit', async (e) => {
   e.preventDefault();
   xoaLoiForm();
 
+  const mix = expBoPhaMau?.layDuLieu() || { cheDo: 'don', nguyenLieu: 'cham-tu-nhien', thanhPhan: null };
   const payload = {
-    nguyenLieu: document.getElementById('exp-nl').value,
+    nguyenLieu: mix.nguyenLieu,
+    cheDo: mix.cheDo,
+    thanhPhan: mix.thanhPhan,
     loaiSoi: document.getElementById('exp-soi').value,
     chatCamMau: document.getElementById('exp-cm').value,
     gioNgam: Number(document.getElementById('exp-ngam').value),
@@ -152,6 +156,7 @@ formExp?.addEventListener('submit', async (e) => {
     await apiPost('/api/mau-thu-nghiem', payload);
     modalExp?.dong();
     formExp.reset();
+    expBoPhaMau?.setState({ cheDo: 'don' });
     hexInput.value = '#2B4E88';
     colorPicker.value = '#2B4E88';
     showToast('Đã gửi mẫu thử nghiệm (chờ quản trị duyệt).', 'success');
