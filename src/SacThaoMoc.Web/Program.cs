@@ -1,28 +1,139 @@
+using System.Text.Json;
+using Microsoft.AspNetCore.Diagnostics;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using SacThaoMoc.Core.Interfaces;
+using SacThaoMoc.Core.Services;
+using SacThaoMoc.Data;
+using SacThaoMoc.Data.Repositories;
+using SacThaoMoc.Web.Middleware;
+
 var builder = WebApplication.CreateBuilder(args);
 
-var connectionString = builder.Configuration
-    .GetConnectionString("DefaultConnection");
+var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
-// Add services to the container.
-builder.Services.AddControllersWithViews();
+builder.Services.AddDbContext<AppDbContext>(options =>
+{
+    var cs = string.IsNullOrWhiteSpace(connectionString)
+        ? "Host=localhost;Database=sacthaomoc_unconfigured"
+        : connectionString;
+    options.UseNpgsql(cs);
+});
+
+builder.Services.AddScoped<ILookupRepository, LookupRepository>();
+builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
+builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
+
+builder.Services.AddScoped<LookupService>();
+builder.Services.AddScoped<NguyenLieuService>();
+
+builder.Services.AddHttpClient<ApiNgoaiService>(client =>
+{
+    client.Timeout = TimeSpan.FromSeconds(3);
+    client.DefaultRequestHeaders.UserAgent.ParseAdd("SacThaoMoc/1.0");
+});
+
+builder.Services.AddControllersWithViews()
+    .AddJsonOptions(options =>
+    {
+        options.JsonSerializerOptions.PropertyNamingPolicy = JsonNamingPolicy.CamelCase;
+    })
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var errors = context.ModelState
+                .Where(kv => kv.Value is { Errors.Count: > 0 })
+                .ToDictionary(
+                    kv => kv.Key.Length > 0 ? char.ToLowerInvariant(kv.Key[0]) + kv.Key[1..] : "body",
+                    kv => kv.Value!.Errors.Select(e =>
+                        string.IsNullOrWhiteSpace(e.ErrorMessage) ? "Giá trị không hợp lệ" : e.ErrorMessage).ToArray());
+
+            return ApiProblemDetails.Validation(errors);
+        };
+    });
+
+builder.Services.AddProblemDetails();
+
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("DevCors", policy =>
+    {
+        policy
+            .SetIsOriginAllowed(origin =>
+                Uri.TryCreate(origin, UriKind.Absolute, out var uri) &&
+                (uri.Host is "localhost" or "127.0.0.1"))
+            .AllowAnyHeader()
+            .AllowAnyMethod()
+            .AllowCredentials();
+    });
+});
+
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen(options =>
+{
+    options.SwaggerDoc("v1", new()
+    {
+        Title = "Sắc Thảo Mộc API",
+        Version = "v1",
+        Description = "Hợp đồng API v1 (docs/03-API-CONTRACT.md). Các endpoint đánh dấu [Stub] trả dữ liệu giả cố định chờ nhóm trang GĐ5."
+    });
+});
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+app.UseExceptionHandler(errorApp =>
+{
+    errorApp.Run(async context =>
+    {
+        var feature = context.Features.Get<IExceptionHandlerFeature>();
+        var isApi = context.Request.Path.StartsWithSegments("/api");
+        if (isApi)
+        {
+            var isMissingDb = string.IsNullOrWhiteSpace(connectionString);
+            var detail = isMissingDb
+                ? "Chưa cấu hình ConnectionStrings:DefaultConnection (xem .env.example)."
+                : app.Environment.IsDevelopment()
+                    ? feature?.Error.Message
+                    : "Đã xảy ra lỗi hệ thống. Vui lòng thử lại sau.";
+
+            context.Response.StatusCode = StatusCodes.Status500InternalServerError;
+            context.Response.ContentType = "application/problem+json";
+            await context.Response.WriteAsJsonAsync(new ProblemDetails
+            {
+                Type = "server_error",
+                Title = "Lỗi máy chủ",
+                Status = StatusCodes.Status500InternalServerError,
+                Detail = detail,
+            });
+            return;
+        }
+
+        context.Response.Redirect("/Home/Error");
+    });
+});
+
 if (!app.Environment.IsDevelopment())
 {
-    app.UseExceptionHandler("/Home/Error");
-    // The default HSTS value is 30 days. You may want to change this for production scenarios, see https://aka.ms/aspnetcore-hsts.
     app.UseHsts();
 }
+
+app.UseSwagger();
+app.UseSwaggerUI(options =>
+{
+    options.SwaggerEndpoint("/swagger/v1/swagger.json", "Sắc Thảo Mộc API v1");
+});
 
 app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
 
+app.UseCors("DevCors");
+app.UseMiddleware<AnonIdMiddleware>();
 app.UseAuthorization();
 
+app.MapControllers();
 app.MapControllerRoute(
     name: "default",
     pattern: "{controller=Home}/{action=Index}/{id?}");

@@ -46,13 +46,13 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-201 | Entity + `AppDbContext` + ánh xạ snake_case, mảng `thang_thu_hai`, `jsonb` | `Core/Entities/*`, `Data/AppDbContext.cs` | `feat(data): thêm entity và AppDbContext kết nối Supabase` | `dotnet run` đọc được `nhom_mau` | M | ☐ |
-| T-202 | Repository + service cho lookup (`nhom-mau`, `loai-soi`, `chat-cam-mau`) | `Data/Repositories/*`, `Core/Services/*`, `Web/Controllers/Api/LookupController.cs` | `feat(api): thêm endpoint nhóm màu, loại sợi, chất cầm màu` | 3 endpoint GET trả JSON đúng hợp đồng | M | ☐ |
-| T-203 | Endpoint nguyên liệu: list (lọc/tìm/phân trang) + detail theo slug | `Web/Controllers/Api/NguyenLieuController.cs`, `Core/Dtos/NguyenLieu*.cs` | `feat(api): thêm endpoint danh sách và chi tiết nguyên liệu` | Swagger thử được, lọc `nhomMau`, `mua`, `q` chạy đúng | M | ☐ |
-| T-204 | Cấu hình Swagger, ProblemDetails, CORS, middleware cookie `stm_anon` | `Web/Program.cs`, `Web/Middleware/AnonIdMiddleware.cs` | `feat(api): thêm Swagger, xử lý lỗi chung và cookie ẩn danh` | Lỗi trả đúng `ProblemDetails`; cookie được set | M | ☐ |
-| T-205 | Proxy API ngoài (Color API, iNaturalist) + cache `cache_api_ngoai` + dữ liệu dự phòng khi lỗi | `Core/Services/ApiNgoaiService.cs`, `Web/Controllers/Api/NgoaiController.cs` | `feat(api): thêm proxy The Color API và iNaturalist có cache` | Rút mạng vẫn trả dữ liệu dự phòng, không 500 | M | ☐ |
-| T-206 | **Stub** các endpoint của GĐ5: `du-doan`, `so-sanh`, `so-tay`, `mau-thu-nghiem`, `admin/*` trả JSON giả đúng DTO | `Web/Controllers/Api/*Stub*.cs` | `feat(api): thêm endpoint stub cho các nhóm trang` | Mọi endpoint ở `03-API-CONTRACT.md` đều gọi được | M | ☐ |
-| T-207 | **Đóng băng hợp đồng**: rà `03-API-CONTRACT.md` khớp Swagger, tag `api-contract-v1` | `docs/03-API-CONTRACT.md` | `docs(api): chốt hợp đồng DTO và endpoint v1` | Swagger = tài liệu; cả nhóm đã đọc | S | ☐ |
+| T-201 | Entity + `AppDbContext` + ánh xạ snake_case, mảng `thang_thu_hai`, `jsonb` | `Core/Entities/*`, `Data/AppDbContext.cs` | `feat(data): thêm entity và AppDbContext kết nối Supabase` | `dotnet run` đọc được `nhom_mau` | M | ☑ |
+| T-202 | Repository + service cho lookup (`nhom-mau`, `loai-soi`, `chat-cam-mau`) | `Data/Repositories/*`, `Core/Services/*`, `Web/Controllers/Api/LookupController.cs` | `feat(api): thêm endpoint nhóm màu, loại sợi, chất cầm màu` | 3 endpoint GET trả JSON đúng hợp đồng | M | ☑ |
+| T-203 | Endpoint nguyên liệu: list (lọc/tìm/phân trang) + detail theo slug | `Web/Controllers/Api/NguyenLieuController.cs`, `Core/Dtos/NguyenLieu*.cs` | `feat(api): thêm endpoint danh sách và chi tiết nguyên liệu` | Swagger thử được, lọc `nhomMau`, `mua`, `q` chạy đúng | M | ☑ |
+| T-204 | Cấu hình Swagger, ProblemDetails, CORS, middleware cookie `stm_anon` | `Web/Program.cs`, `Web/Middleware/AnonIdMiddleware.cs` | `feat(api): thêm Swagger, xử lý lỗi chung và cookie ẩn danh` | Lỗi trả đúng `ProblemDetails`; cookie được set | M | ☑ |
+| T-205 | Proxy API ngoài (Color API, iNaturalist) + cache `cache_api_ngoai` + dữ liệu dự phòng khi lỗi | `Core/Services/ApiNgoaiService.cs`, `Web/Controllers/Api/NgoaiController.cs` | `feat(api): thêm proxy The Color API và iNaturalist có cache` | Rút mạng vẫn trả dữ liệu dự phòng, không 500 | M | ☑ |
+| T-206 | **Stub** các endpoint của GĐ5: `du-doan`, `so-sanh`, `so-tay`, `mau-thu-nghiem`, `admin/*` trả JSON giả đúng DTO | `Web/Controllers/Api/*Stub*.cs` | `feat(api): thêm endpoint stub cho các nhóm trang` | Mọi endpoint ở `03-API-CONTRACT.md` đều gọi được | M | ☑ |
+| T-207 | **Đóng băng hợp đồng**: rà `03-API-CONTRACT.md` khớp Swagger, tag `api-contract-v1` | `docs/03-API-CONTRACT.md` | `docs(api): chốt hợp đồng DTO và endpoint v1` | Swagger = tài liệu; cả nhóm đã đọc | S | ☑ |
 
 ---
 
