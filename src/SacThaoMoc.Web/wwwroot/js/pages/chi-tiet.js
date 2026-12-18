@@ -99,7 +99,7 @@ async function taiNguonGoc() {
     const info = await apiGet(`/api/ngoai/thuc-vat/${currentTaxonId}`);
     loadedOrigin = true;
     const imgHtml = info.anhUrl
-      ? `<img class="origin-card__img" src="${escapeHtml(info.anhUrl)}" alt="${escapeHtml(info.tenKhoaHoc)}" />`
+      ? `<img class="origin-card__img fx-mask-reveal" data-fx="mask-reveal" src="${escapeHtml(info.anhUrl)}" alt="${escapeHtml(info.tenKhoaHoc)}" />`
       : `<div class="origin-card__img" style="display:flex;align-items:center;justify-content:center;color:var(--muc-nhat);font-size:0.85rem;">Không có ảnh ngoại tuyến</div>`;
     box.innerHTML = `
       <div class="origin-card">
@@ -111,6 +111,7 @@ async function taiNguonGoc() {
           <p class="text-small text-muted" style="margin-bottom:0;">${info.gioiThieu || 'Chưa có mô tả chi tiết.'}</p>
         </div>
       </div>`;
+    window.FX?.quet(box);
   } catch (err) {
     box.innerHTML = `<p class="text-small" style="color:var(--canh-bao);margin:0;">${escapeHtml(err.message)}</p>`;
   }
@@ -138,6 +139,7 @@ async function taiChiTiet() {
     const nhomBadge = document.getElementById('detail-nhom-badge');
     nhomBadge.className = `badge badge--${nl.nhomMau}`;
     nhomBadge.textContent = nhomMauLabel(nl.nhomMau);
+    window.FX?.datNen(nl.nhomMau || '');
 
     const benBadge = document.getElementById('detail-ben-badge');
     benBadge.className = `badge badge--${nl.mucBen}`;

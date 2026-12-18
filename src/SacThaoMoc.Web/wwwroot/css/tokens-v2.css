@@ -1,0 +1,66 @@
+:root {
+  /* Phân tầng z-index 2.0 */
+  --z-nen: 0;
+  --z-trang-tri-sau: 10;
+  --z-noi-dung: 20;
+  --z-trang-tri-truoc: 30;
+  --z-giao-dien: 40;
+  --z-chatbox: 50;
+
+  /* Bảng màu Mesh Gradient mặc định (thủ công - ấm) */
+  --mesh-1: rgba(47, 74, 109, 0.12);
+  --mesh-2: rgba(217, 164, 65, 0.14);
+  --mesh-3: rgba(139, 94, 60, 0.10);
+  --mesh-4: rgba(183, 110, 121, 0.08);
+  --fx-accent: var(--cham);
+
+  /* Hệ bóng nhiều lớp */
+  --bong-ambient: 0 2px 6px rgba(43, 42, 38, 0.05);
+  --bong-layered:
+    0 1px 2px rgba(43, 42, 38, 0.05),
+    0 6px 16px rgba(43, 42, 38, 0.07),
+    0 18px 38px rgba(43, 42, 38, 0.06);
+  --bong-contact: 0 8px 14px -6px rgba(43, 42, 38, 0.24);
+  --bong-colored: 0 14px 32px -10px rgba(47, 74, 109, 0.34);
+
+  /* Kính mờ ấm (đảm bảo tương phản chữ >= 4.5:1) */
+  --glass-bg: rgba(251, 248, 241, 0.78);
+  --glass-border: rgba(206, 195, 172, 0.72);
+  --glass-blur: 14px;
+}
+
+body[data-nen="cham-xanh"] {
+  --mesh-1: rgba(47, 74, 109, 0.20);
+  --mesh-2: rgba(58, 106, 143, 0.16);
+  --mesh-3: rgba(217, 164, 65, 0.08);
+  --mesh-4: rgba(40, 70, 100, 0.12);
+  --fx-accent: var(--cham);
+  --bong-colored: 0 14px 32px -10px rgba(47, 74, 109, 0.38);
+}
+
+body[data-nen="vang-nghe"] {
+  --mesh-1: rgba(217, 164, 65, 0.22);
+  --mesh-2: rgba(207, 142, 38, 0.16);
+  --mesh-3: rgba(139, 94, 60, 0.10);
+  --mesh-4: rgba(182, 137, 52, 0.14);
+  --fx-accent: var(--nghe-dam);
+  --bong-colored: 0 14px 32px -10px rgba(143, 100, 21, 0.34);
+}
+
+body[data-nen="nau-dat"] {
+  --mesh-1: rgba(139, 94, 60, 0.20);
+  --mesh-2: rgba(122, 71, 43, 0.16);
+  --mesh-3: rgba(142, 115, 71, 0.14);
+  --mesh-4: rgba(217, 164, 65, 0.09);
+  --fx-accent: var(--dat);
+  --bong-colored: 0 14px 32px -10px rgba(139, 94, 60, 0.36);
+}
+
+body[data-nen="hong-tim"] {
+  --mesh-1: rgba(183, 110, 121, 0.20);
+  --mesh-2: rgba(158, 62, 75, 0.14);
+  --mesh-3: rgba(107, 92, 165, 0.12);
+  --mesh-4: rgba(217, 164, 65, 0.08);
+  --fx-accent: var(--hong-dam);
+  --bong-colored: 0 14px 32px -10px rgba(142, 71, 82, 0.34);
+}

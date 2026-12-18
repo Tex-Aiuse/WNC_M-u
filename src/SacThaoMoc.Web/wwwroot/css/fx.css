@@ -1,0 +1,303 @@
+/* ===== Phân lớp Z-index ===== */
+.site-header { z-index: var(--z-giao-dien); }
+.mobile-drawer { z-index: calc(var(--z-giao-dien) + 10); }
+.modal { z-index: calc(var(--z-giao-dien) + 20); }
+.toast-region { z-index: calc(var(--z-chatbox) + 10); }
+main, .site-footer { position: relative; z-index: var(--z-noi-dung); }
+
+/* ===== L0: Nền Mesh Gradient + Hạt giấy mộc (Grain) ===== */
+.fx-layer-l0 {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-nen);
+  pointer-events: none;
+  overflow: hidden;
+  background-color: var(--nen);
+  background-image:
+    radial-gradient(ellipse 65% 55% at 12% 10%, var(--mesh-1), transparent 70%),
+    radial-gradient(ellipse 55% 50% at 88% 16%, var(--mesh-2), transparent 68%),
+    radial-gradient(ellipse 60% 55% at 76% 86%, var(--mesh-3), transparent 70%),
+    radial-gradient(ellipse 50% 45% at 18% 82%, var(--mesh-4), transparent 72%);
+  transition: background-image 600ms var(--ease-vai), opacity 600ms var(--ease-vai);
+}
+
+.fx-layer-l0::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.045;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E");
+  mix-blend-mode: multiply;
+}
+
+/* ===== L1: Bóng lá trên tường & Đường đồng mức (Sổ tay) ===== */
+.fx-layer-l1 {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-trang-tri-sau);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-leaf-shadow {
+  position: absolute;
+  opacity: 0.075;
+  filter: blur(3px);
+  transform-origin: top right;
+  will-change: transform;
+  animation: fx-leaf-sway 9s ease-in-out infinite alternate;
+}
+
+.fx-leaf-shadow--1 {
+  top: -30px;
+  right: -20px;
+  width: min(360px, 46vw);
+}
+
+.fx-leaf-shadow--2 {
+  bottom: -40px;
+  left: -30px;
+  width: min(300px, 40vw);
+  opacity: 0.055;
+  transform-origin: bottom left;
+  animation-duration: 11.5s;
+  animation-delay: -3s;
+}
+
+@keyframes fx-leaf-sway {
+  from { transform: rotate(-1.5deg) translate3d(0, 0, 0); }
+  to { transform: rotate(2.2deg) translate3d(-8px, 6px, 0); }
+}
+
+.fx-topo-bg {
+  position: absolute;
+  inset: 0;
+  opacity: 0.065;
+  background-image: url("data:image/svg+xml,%3Csvg width='320' height='320' viewBox='0 0 320 320' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%238B5E3C' stroke-width='1'%3E%3Cpath d='M-20 80 Q 80 20 180 90 T 340 70'/%3E%3Cpath d='M-20 120 Q 90 55 190 125 T 340 110'/%3E%3Cpath d='M-20 165 Q 100 95 200 165 T 340 155'/%3E%3Cpath d='M-20 215 Q 110 145 210 210 T 340 205'/%3E%3Cpath d='M-20 265 Q 120 195 220 260 T 340 255'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 320px 320px;
+}
+
+/* ===== L3: Hạt phấn hoa & Quầng sáng mềm ===== */
+.fx-layer-l3 {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-trang-tri-truoc);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.fx-particles-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* ===== Thanh tiến trình cuộn (A6) ===== */
+.fx-scroll-progress {
+  position: fixed;
+  top: var(--chieu-cao-header);
+  left: 0;
+  right: 0;
+  height: 2.5px;
+  z-index: var(--z-giao-dien);
+  background: transparent;
+  pointer-events: none;
+}
+
+.fx-scroll-progress__bar {
+  height: 100%;
+  width: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, var(--cham), var(--nghe), var(--hong));
+  will-change: transform;
+}
+
+/* ===== Glassmorphism, Glow Orb, Shimmer & Bóng (A8) ===== */
+.fx-glass {
+  background: var(--glass-bg) !important;
+  backdrop-filter: blur(var(--glass-blur));
+  -webkit-backdrop-filter: blur(var(--glass-blur));
+  border-color: var(--glass-border) !important;
+  box-shadow: var(--bong-layered);
+}
+
+.fx-shadow-layered {
+  box-shadow: var(--bong-layered);
+}
+
+.fx-shadow-contact {
+  box-shadow: var(--bong-contact);
+}
+
+.fx-shadow-colored {
+  box-shadow: var(--bong-colored);
+}
+
+.fx-glow-wrap {
+  position: relative;
+}
+
+.fx-glow-orb {
+  position: relative;
+  z-index: 1;
+}
+
+.fx-glow-orb::before {
+  content: "";
+  position: absolute;
+  inset: -14px;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(circle, var(--glow-color, rgba(47, 74, 109, 0.28)), transparent 70%);
+  filter: blur(16px);
+  opacity: 0.72;
+  transition: background var(--t-vua) var(--ease-vai);
+  pointer-events: none;
+}
+
+/* ===== Spotlight & Spotlight Border (A4) ===== */
+[data-fx*="spotlight"] {
+  position: relative;
+  --spot-x: 50%;
+  --spot-y: 50%;
+  --spot-opacity: 0;
+}
+
+[data-fx*="spotlight"]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    260px circle at var(--spot-x) var(--spot-y),
+    rgba(217, 164, 65, 0.11),
+    transparent 65%
+  );
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+[data-fx*="spotlight"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: radial-gradient(
+    180px circle at var(--spot-x) var(--spot-y),
+    rgba(47, 74, 109, 0.42),
+    transparent 70%
+  );
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: var(--spot-opacity);
+  transition: opacity 220ms ease;
+  pointer-events: none;
+}
+
+/* ===== Ripple giọt thuốc nhuộm (A4) ===== */
+[data-fx*="ripple"] {
+  position: relative;
+  overflow: hidden;
+}
+
+.fx-ripple-drop {
+  position: absolute;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  opacity: 0.42;
+  pointer-events: none;
+  animation: fx-ripple-expand 560ms var(--ease-vai) forwards;
+}
+
+@keyframes fx-ripple-expand {
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0;
+  }
+}
+
+/* ===== Tilt 3D & Magnetic (A4) ===== */
+[data-fx*="tilt"],
+[data-fx*="magnetic"] {
+  will-change: transform;
+}
+
+/* ===== Mask Reveal ảnh & Marquee (A3, A7) ===== */
+.fx-mask-reveal {
+  clip-path: inset(0 0 0 0 round var(--bo-goc));
+}
+
+.fx-marquee {
+  overflow: hidden;
+  border-block: 1px solid var(--vien);
+  background: rgba(251, 248, 241, 0.72);
+  padding-block: var(--kc-3);
+}
+
+.fx-marquee__track {
+  display: flex;
+  width: max-content;
+  gap: var(--kc-8);
+  animation: fx-marquee-scroll 34s linear infinite;
+}
+
+.fx-marquee:hover .fx-marquee__track {
+  animation-play-state: paused;
+}
+
+.fx-marquee__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--kc-2);
+  white-space: nowrap;
+  font-size: var(--co-nho);
+  color: var(--muc-nhat);
+}
+
+.fx-marquee__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+@keyframes fx-marquee-scroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ===== Chế độ Hiệu ứng Nhẹ & Reduced Motion (A10) ===== */
+body.fx-light .fx-layer-l1,
+body.fx-light .fx-layer-l3,
+body.fx-light .fx-scroll-progress,
+body.fx-light .fx-glow-orb::before,
+body.fx-light [data-fx*="spotlight"]::before,
+body.fx-light [data-fx*="spotlight"]::after {
+  display: none !important;
+}
+
+body.fx-light .fx-marquee__track {
+  animation: none;
+}
+
+body.fx-light .fx-glass {
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+  background: var(--nen-noi) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-leaf-shadow,
+  .fx-marquee__track,
+  .fx-ripple-drop {
+    animation: none !important;
+  }
+  .fx-layer-l3,
+  .fx-scroll-progress {
+    display: none !important;
+  }
+}

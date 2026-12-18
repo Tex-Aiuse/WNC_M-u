@@ -21,6 +21,9 @@ function chonSwatch(idx) {
   HERO_SWATCHES.forEach((b, i) => b.classList.toggle('is-active', i === activeIdx));
   const btn = HERO_SWATCHES[activeIdx];
   vai.capNhat({ maHex: btn.dataset.hex, loaiSoi: btn.dataset.soi });
+  window.FX?.datNen(btn.dataset.nhom || '');
+  const clothBox = document.getElementById('hero-cloth');
+  if (clothBox) clothBox.style.setProperty('--glow-color', `${btn.dataset.hex}55`);
   if (clothLabel) clothLabel.textContent = `Nhóm: ${btn.dataset.ten}`;
 }
 
@@ -58,7 +61,7 @@ function renderCard(nl) {
   const muc = nl.mucBen || 'vua';
   const score = muc === 'cao' ? 84 : muc === 'vua' ? 60 : 34;
   return `
-    <a class="the-nguyen-lieu" href="/chi-tiet/${encodeURIComponent(nl.slug)}">
+    <a class="the-nguyen-lieu" data-fx="tilt spotlight reveal" href="/chi-tiet/${encodeURIComponent(nl.slug)}">
       <div class="the-nguyen-lieu__top">
         <span class="giot-mau" style="background: ${escapeHtml(nl.maHexGoc)};" aria-hidden="true"></span>
         <div>
@@ -108,6 +111,7 @@ async function taiNoiBat() {
 
     grid.innerHTML = (picked.length > 0 ? picked : items.slice(0, 4)).map(renderCard).join('');
     datTrangThai('featured-tt', 'ok');
+    window.FX?.quet(grid);
   } catch (err) {
     datTrangThai('featured-tt', 'loi', err.message);
   }

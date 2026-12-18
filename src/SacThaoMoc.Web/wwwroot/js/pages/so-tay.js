@@ -35,7 +35,7 @@ async function taiSoTay() {
     }
 
     grid.innerHTML = items.map(item => `
-      <article class="card notebook-card" data-id="${escapeHtml(item.id)}">
+      <article class="card notebook-card fx-shadow-layered" data-fx="tilt spotlight reveal" data-id="${escapeHtml(item.id)}">
         <div class="notebook-card__head">
           <span class="giot-mau giot-mau--sm" style="background:${escapeHtml(item.maHexDuDoan)};" aria-hidden="true"></span>
           <div>
@@ -58,6 +58,7 @@ async function taiSoTay() {
       </article>`).join('');
 
     datTrangThai('ok');
+    window.FX?.quet(grid);
   } catch (err) {
     datTrangThai('loi', err.message);
   }
