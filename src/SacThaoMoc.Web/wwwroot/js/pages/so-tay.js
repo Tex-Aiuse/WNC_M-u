@@ -1,4 +1,3 @@
-// TODO(M5): gắn CRUD sổ tay & thêm mẫu thử nghiệm thật theo cookie stm_anon (T-542, T-544)
 import { apiDelete, apiGet, apiPost } from '../shared/api.js';
 import { escapeHtml, formatDateVi, mucBenLabel, nhomMauLabel, tenCamMau, tenSoi } from '../shared/color.js';
 import { taoModal } from '../shared/modal.js';

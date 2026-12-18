@@ -138,11 +138,11 @@ GĐ0 Chuẩn bị → GĐ1 Database → GĐ2 API cơ sở → GĐ3 Giao diện k
 
 | ID | Việc | File được sửa | Commit | Xong khi | Cỡ | TT |
 |---|---|---|---|---|---|---|
-| T-541 | CRUD sổ tay theo `anon_id` (`GET/POST/DELETE /api/so-tay`, lọc `nhomMau`) | `SoTayController.cs`, `Core/Services/SoTayService.cs` | `feat(so-tay): lưu công thức nhuộm thành công vào sổ tay cá nhân` | Người A không thấy sổ tay người B | M | ☐ |
-| T-542 | Gắn trang: danh sách thẻ, lọc nhóm màu, xóa có xác nhận (UC7 cho sổ tay) | `js/pages/so-tay.js` | `feat(so-tay): hiển thị và lọc danh sách công thức đã lưu` | Rỗng → gợi ý đi dự đoán | M | ☐ |
-| T-543 | UC6: `POST /api/mau-thu-nghiem` + validate (tỷ lệ, giờ ngâm 1–24, số lần nhúng 1–6, hex hợp lệ), trạng thái `cho_duyet` | `MauThuNghiemController.cs`, `Core/Services/MauThuNghiemService.cs` | `feat(so-tay): thêm mẫu thử nghiệm mới kèm tỷ lệ và ghi chú thực tế` | Dữ liệu sai → 422 + thông báo từng trường | M | ☐ |
-| T-544 | Gắn modal thêm mẫu: kiểm tra phía client + hiển thị lỗi server | `so-tay.js` | `feat(so-tay): gắn modal thêm mẫu với kiểm tra dữ liệu` | Mẫu mới hiện trong sổ tay | M | ☐ |
-| T-545 | Giới hạn tốc độ ghi (10 lần/phút/anon), test | `Web/Middleware/*`, `tests/SoTayTests.cs` | `test(so-tay): thêm kiểm thử sổ tay và giới hạn ghi` | Vượt giới hạn → 429 | S | ☐ |
+| T-541 | CRUD sổ tay theo `anon_id` (`GET/POST/DELETE /api/so-tay`, lọc `nhomMau`) | `SoTayController.cs`, `Core/Services/SoTayService.cs` | `feat(so-tay): lưu công thức nhuộm thành công vào sổ tay cá nhân` | Người A không thấy sổ tay người B | M | ☑ |
+| T-542 | Gắn trang: danh sách thẻ, lọc nhóm màu, xóa có xác nhận (UC7 cho sổ tay) | `js/pages/so-tay.js` | `feat(so-tay): hiển thị và lọc danh sách công thức đã lưu` | Rỗng → gợi ý đi dự đoán | M | ☑ |
+| T-543 | UC6: `POST /api/mau-thu-nghiem` + validate (tỷ lệ, giờ ngâm 1–24, số lần nhúng 1–6, hex hợp lệ), trạng thái `cho_duyet` | `MauThuNghiemController.cs`, `Core/Services/MauThuNghiemService.cs` | `feat(so-tay): thêm mẫu thử nghiệm mới kèm tỷ lệ và ghi chú thực tế` | Dữ liệu sai → 422 + thông báo từng trường | M | ☑ |
+| T-544 | Gắn modal thêm mẫu: kiểm tra phía client + hiển thị lỗi server | `so-tay.js` | `feat(so-tay): gắn modal thêm mẫu với kiểm tra dữ liệu` | Mẫu mới hiện trong sổ tay | M | ☑ |
+| T-545 | Giới hạn tốc độ ghi (10 lần/phút/anon), test | `Web/Middleware/*`, `tests/SoTayTests.cs` | `test(so-tay): thêm kiểm thử sổ tay và giới hạn ghi` | Vượt giới hạn → 429 | S | ☑ |
 
 ### M6 · `feature/admin` · Quản trị (gộp vào M5 nếu nhóm 5 người)
 

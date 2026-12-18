@@ -22,10 +22,15 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped<ILookupRepository, LookupRepository>();
 builder.Services.AddScoped<INguyenLieuRepository, NguyenLieuRepository>();
+builder.Services.AddScoped<ISoTayRepository, SoTayRepository>();
+builder.Services.AddScoped<IMauThuNghiemRepository, MauThuNghiemRepository>();
 builder.Services.AddScoped<ICacheApiNgoaiRepository, CacheApiNgoaiRepository>();
 
 builder.Services.AddScoped<LookupService>();
 builder.Services.AddScoped<NguyenLieuService>();
+builder.Services.AddScoped<SoTayService>();
+builder.Services.AddScoped<MauThuNghiemService>();
+builder.Services.AddSingleton(_ => new WriteRateLimitStore(maxRequests: 10, window: TimeSpan.FromMinutes(1)));
 
 builder.Services.AddHttpClient<ApiNgoaiService>(client =>
 {
@@ -131,6 +136,7 @@ app.UseRouting();
 
 app.UseCors("DevCors");
 app.UseMiddleware<AnonIdMiddleware>();
+app.UseMiddleware<WriteRateLimitMiddleware>();
 app.UseAuthorization();
 
 app.MapControllers();
