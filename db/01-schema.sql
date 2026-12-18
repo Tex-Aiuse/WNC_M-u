@@ -187,3 +187,17 @@ create table cache_api_ngoai (
   het_han     timestamptz not null,
   la_du_phong boolean not null default false     -- true = dữ liệu nạp sẵn cho demo
 );
+
+-- ===== Bảo mật: chặn truy cập trực tiếp bằng anon key =====
+alter table nhom_mau          enable row level security;
+alter table loai_soi          enable row level security;
+alter table chat_cam_mau      enable row level security;
+alter table nguyen_lieu       enable row level security;
+alter table mau_thu_nghiem    enable row level security;
+alter table mo_hinh_ml        enable row level security;
+alter table ket_qua_du_doan   enable row level security;
+alter table so_tay_cong_thuc  enable row level security;
+alter table quan_tri_vien     enable row level security;
+alter table cache_api_ngoai   enable row level security;
+-- Không tạo policy: anon/authenticated không đọc được.
+-- Backend dùng connection string role postgres nên bỏ qua RLS.
